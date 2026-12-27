@@ -71,6 +71,12 @@ Open [http://localhost:8000/frontend/index.html](http://localhost:8000/frontend/
 
 Python 3 is needed for the local server. The dashboard's map and chart libraries and web fonts load from external CDNs, so those parts need an internet connection. The generated project data is already in the repository; you do not need to run the analysis pipeline to use the dashboard.
 
+## Deploy to GitHub Pages
+
+The repository includes a GitHub Actions workflow that publishes the static frontend and its precomputed data whenever a commit is pushed to `master`. It also supports a manual run from the Actions tab. The raw source tables, Python environment, and analysis scripts are not included in the published site artifact.
+
+To enable the first deployment, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Push the workflow to `master`; GitHub Actions will publish the site at [https://kiran-8287.github.io/crimescope/](https://kiran-8287.github.io/crimescope/). Future pushes to `master` deploy automatically. The root page redirects to the dashboard at `frontend/index.html`.
+
 ## Rebuild the data
 
 To download the source tables and regenerate analysis and map data, create a Python environment and install the dependencies:

@@ -9,3 +9,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# GitHub Pages deployment bundle
+_site/
