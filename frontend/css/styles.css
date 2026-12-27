@@ -123,7 +123,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   flex-shrink: 0;
 }
 .cs-brand:hover { text-decoration: none; }
-.cs-brand-mark { width: 28px; height: 28px; color: var(--accent); flex-shrink: 0; }
+.cs-brand-mark { width: 29px; height: 36px; object-fit: contain; flex-shrink: 0; }
 .cs-brand-wordmark {
   font-family: var(--font-display);
   font-size: 22px;
@@ -159,25 +159,6 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   height: 2px;
   background: var(--accent);
 }
-
-.cs-period-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-tint);
-  color: var(--text-secondary);
-  font-size: 12.2px;
-  font-weight: 500;
-  font-family: var(--mono);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-.cs-period-pill:hover { border-color: var(--accent); color: var(--accent); }
-.cs-period-pill svg { width: 14px; height: 14px; opacity: 0.78; }
 
 .cs-mobile-btn {
   display: none;
@@ -408,36 +389,26 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 
 .scroll-cue {
   display: inline-flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: 6px;
-  background: rgba(247, 244, 237, 0.86);
-  color: var(--text);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 13px;
+  gap: 7px;
+  padding: 5px 0 5px 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
 }
 .scroll-cue:hover { color: var(--accent); text-decoration: none; }
-.scroll-mouse {
-  width: 20px;
-  height: 30px;
-  border: 1.4px solid var(--text-secondary);
-  border-radius: 999px;
-  position: relative;
-}
-.scroll-mouse::after {
-  content: "";
-  width: 2.5px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--text-secondary);
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  transform: translateX(-50%);
+.scroll-arrow {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Homepage Sections */
@@ -1035,7 +1006,7 @@ tbody tr:hover td { background: var(--surface-hover); }
   #india-map { height: 440px; }
 }
 @media (max-width: 820px) {
-  .cs-nav, .cs-period-pill { display: none; }
+  .cs-nav { display: none; }
   .cs-mobile-btn { display: inline-flex; }
   .container, .main, .cs-header-inner, .cs-subnav, .cs-footer-grid, .cs-footer-bottom, .hero-inner { padding-left: 18px; padding-right: 18px; }
   .hero-scrim { background: linear-gradient(180deg, rgba(247,244,237,0.94) 0%, rgba(247,244,237,0.88) 70%, rgba(247,244,237,0.5) 100%); }

@@ -27,9 +27,7 @@
     document.head.appendChild(fav);
   }
 
-  const BRAND_SVG = `<svg class="cs-brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M16 3.5l2.5 3.6L21.5 9l-1 4.2L22.2 17l-4 4.5L16 28.5l-2.3-6.5L9.8 17l1.8-4.5L10.3 9l3.1-2z"/><circle cx="16" cy="15" r="2.2" fill="currentColor" stroke="none"/></svg>`;
-  const DB_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>`;
-
+  const BRAND_SVG = `<img class="cs-brand-mark" src="${root}/assets/logo-mark.svg" alt="" aria-hidden="true">`;
   const TOP_NAV = [
     { id: "home", label: "Home", href: `${root}/index.html` },
     { id: "explore", label: "Explore", href: `${pagesBase}/explore.html` },
@@ -154,10 +152,6 @@
         <nav class="cs-nav" aria-label="Primary navigation">
           ${TOP_NAV.map(n => `<a class="cs-nav-link ${n.id === section ? "active" : ""}" href="${n.href}">${n.label}</a>`).join("")}
         </nav>
-        <button type="button" class="cs-period-pill" id="cs-period-btn" title="View data scope & guide">
-          ${DB_SVG}
-          <span>NCRB Data · 2021–2024</span>
-        </button>
         <button type="button" class="cs-mobile-btn" id="cs-mobile-toggle" aria-expanded="false" aria-label="Toggle navigation menu">Menu</button>
       </div>
       <div class="cs-mobile-drawer" id="cs-mobile-drawer">
@@ -166,7 +160,6 @@
     `;
     document.body.insertBefore(header, document.body.firstChild);
 
-    header.querySelector("#cs-period-btn").addEventListener("click", openGlossary);
     const mobBtn = header.querySelector("#cs-mobile-toggle");
     const mobDrawer = header.querySelector("#cs-mobile-drawer");
     mobBtn.addEventListener("click", () => {

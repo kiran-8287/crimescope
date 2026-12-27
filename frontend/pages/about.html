@@ -34,14 +34,15 @@
 
     <section class="card section-spacer">
       <h2>Primary Data Sources</h2>
+      <p style="color:var(--text-secondary);">The source of record is NCRB’s annual <em>Crime in India</em> publication. CrimeScope’s processing pipeline reads the district tables from the <a href="https://github.com/reclaimchennai/NCRB/blob/main/data/tables_index.csv" target="_blank" rel="noopener">searchable CSV table index</a>, which catalogs extracted tables and links them to their source files. Browse NCRB’s official releases for <a href="https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2021" target="_blank" rel="noopener">2021</a>, <a href="https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2022" target="_blank" rel="noopener">2022</a>, <a href="https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2023" target="_blank" rel="noopener">2023</a>, and <a href="https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2024" target="_blank" rel="noopener">2024</a>.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Source</th><th>Coverage</th><th>Role in CrimeScope</th></tr></thead>
           <tbody>
-            <tr><td><strong>NCRB — Crime in India (IPC)</strong></td><td>2021–2023</td><td>District-wise Indian Penal Code recorded offences</td></tr>
-            <tr><td><strong>NCRB — Crime in India (BNS)</strong></td><td>2024</td><td>District-wise Bharatiya Nyaya Sanhita / IPC transition records</td></tr>
-            <tr><td><strong>NCRB — Crime in India (SLL)</strong></td><td>2021–2024</td><td>Special &amp; Local Laws recorded offences across four consistent years</td></tr>
-            <tr><td><strong>Modern India LGD Boundaries</strong></td><td>37 States/UTs · 820 Districts</td><td>GeoJSON state and district polygons from <code>datta07/INDIAN-SHAPEFILES</code></td></tr>
+            <tr><td><strong><a href="https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2021" target="_blank" rel="noopener">NCRB Crime in India (IPC)</a></strong></td><td>2021–2023</td><td>District-wise Indian Penal Code recorded offences</td></tr>
+            <tr><td><strong><a href="https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2024" target="_blank" rel="noopener">NCRB Crime in India (BNS)</a></strong></td><td>2024</td><td>District-wise Bharatiya Nyaya Sanhita recorded offences</td></tr>
+            <tr><td><strong><a href="https://www.ncrb.mha.gov.in/crime-in-india-all-previous-publications.html" target="_blank" rel="noopener">NCRB Crime in India (SLL)</a></strong></td><td>2021–2024</td><td>Special &amp; Local Laws recorded offences across four years</td></tr>
+            <tr><td><strong><a href="https://github.com/datta07/INDIAN-SHAPEFILES" target="_blank" rel="noopener">India administrative boundaries</a></strong></td><td>States/UTs and districts</td><td>GeoJSON boundary source: <code>datta07/INDIAN-SHAPEFILES</code></td></tr>
           </tbody>
         </table>
       </div>
