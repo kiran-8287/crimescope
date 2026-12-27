@@ -50,7 +50,7 @@ The **source of record** is NCRB's annual *Crime in India* publication. For repe
 
 | Dataset | Years | Use in CrimeScope | Source |
 | --- | --- | --- | --- |
-| NCRB IPC district tables | 2021–2023 | IPC maps, profiles, comparisons, and analysis | [NCRB annual publications](https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2023) · [searchable table index and extracted files](https://github.com/reclaimchennai/NCRB/blob/main/data/tables_index.csv) |
+| NCRB IPC district tables | 2021–2023 | IPC maps, profiles, comparisons, and analysis | [2021](https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2021) · [2022](https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2022) · [2023](https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2023) · [searchable table index and extracted files](https://github.com/reclaimchennai/NCRB/blob/main/data/tables_index.csv) |
 | NCRB BNS district tables | 2024 | BNS 2024 exploration and analysis | [NCRB 2024 publication](https://www.ncrb.mha.gov.in/crime-in-india-year-wise.html?year=2024) · [searchable table index and extracted files](https://github.com/reclaimchennai/NCRB/blob/main/data/tables_index.csv) |
 | NCRB SLL district tables | 2021–2024 | SLL totals, comparisons, and analysis | [NCRB previous publications](https://www.ncrb.mha.gov.in/crime-in-india-all-previous-publications.html) · [searchable table index and extracted files](https://github.com/reclaimchennai/NCRB/blob/main/data/tables_index.csv) |
 | India state and district boundaries | Map boundaries | India, state, and district maps | [datta07/INDIAN-SHAPEFILES](https://github.com/datta07/INDIAN-SHAPEFILES) |

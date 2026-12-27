@@ -3,7 +3,6 @@
 Reads real NCRB 2021-2024 IPC/BNS/SLL CSVs and local GeoJSON boundaries in data/geo/.
 Outputs:
   - analysis/output/explorer/india_states.geojson
-  - analysis/output/explorer/india_districts.geojson
   - analysis/output/explorer/index.json
   - analysis/output/explorer/states/<state_slug>.json
 """
@@ -659,6 +658,11 @@ def main() -> None:
         # Always keep the polygon inside its parent state's GeoJSON so NO district is missing!
         st_match = st_by_canon.get(cs)
         target_slug = rec["state_slug"] if rec else (st_match["state_slug"] if st_match else state_slug(s_raw))
+        # Only emit polygons that belong to a state represented in the explorer index.
+        # Unmatched source features can otherwise create unrequestable files such as
+        # `.geojson` or compound aliases that have no corresponding state page.
+        if target_slug not in state_slug_to_districts:
+            continue
         display_state = rec["state"] if rec else (st_match["state"] if st_match else s_raw.title())
         display_dist = rec["district"] if rec else d_raw.title()
 
