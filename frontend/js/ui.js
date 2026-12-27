@@ -150,12 +150,12 @@
           <span class="cs-brand-wordmark">Crime<span>Scope</span></span>
         </a>
         <nav class="cs-nav" aria-label="Primary navigation">
-          ${TOP_NAV.map(n => `<a class="cs-nav-link ${n.id === section ? "active" : ""}" href="${n.href}">${n.label}</a>`).join("")}
+          ${TOP_NAV.map(n => `<a class="cs-nav-link ${n.id === section ? "active" : ""}" href="${n.href}"${n.id === section ? ' aria-current="page"' : ""}>${n.label}</a>`).join("")}
         </nav>
-        <button type="button" class="cs-mobile-btn" id="cs-mobile-toggle" aria-expanded="false" aria-label="Toggle navigation menu">Menu</button>
+        <button type="button" class="cs-mobile-btn" id="cs-mobile-toggle" aria-expanded="false" aria-controls="cs-mobile-drawer" aria-label="Toggle navigation menu">Menu</button>
       </div>
       <div class="cs-mobile-drawer" id="cs-mobile-drawer">
-        ${TOP_NAV.map(n => `<a class="${n.id === section ? "active" : ""}" href="${n.href}">${n.label}</a>`).join("")}
+        ${TOP_NAV.map(n => `<a class="${n.id === section ? "active" : ""}" href="${n.href}"${n.id === section ? ' aria-current="page"' : ""}>${n.label}</a>`).join("")}
       </div>
     `;
     document.body.insertBefore(header, document.body.firstChild);
@@ -166,6 +166,19 @@
       const open = mobDrawer.classList.toggle("open");
       mobBtn.setAttribute("aria-expanded", String(open));
     });
+    mobDrawer.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        mobDrawer.classList.remove("open");
+        mobBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mobDrawer.classList.contains("open")) {
+        mobDrawer.classList.remove("open");
+        mobBtn.setAttribute("aria-expanded", "false");
+        mobBtn.focus();
+      }
+    });
 
     // Optional compact sub-navigation strip for Explore & Data Lab
     const subItems = section === "explore" ? EXPLORE_SUB : (section === "datalab" ? DATALAB_SUB : null);
@@ -174,7 +187,7 @@
       subWrap.className = "cs-subnav-wrap";
       subWrap.innerHTML = `
         <nav class="cs-subnav" aria-label="Section navigation">
-          ${subItems.map(it => `<a class="cs-subnav-link ${it.id === activeSubId ? "active" : ""}" href="${it.href}">${it.label}</a>`).join("")}
+          ${subItems.map(it => `<a class="cs-subnav-link ${it.id === activeSubId ? "active" : ""}" href="${it.href}"${it.id === activeSubId ? ' aria-current="page"' : ""}>${it.label}</a>`).join("")}
         </nav>
       `;
       header.insertAdjacentElement("afterend", subWrap);

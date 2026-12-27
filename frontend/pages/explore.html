@@ -24,7 +24,7 @@
       <!-- Global Search + Map Controls -->
       <div class="explorer-topbar">
         <div class="search-wrap">
-          <input id="global-search" type="search" placeholder="Search any state or district (e.g. Pune, Jaipur, Delhi, Bengaluru)…" autocomplete="off" />
+          <input id="global-search" type="search" aria-label="Search an Indian state or district" placeholder="Search any state or district (e.g. Pune, Jaipur, Delhi, Bengaluru)…" autocomplete="off" />
           <div id="search-results" class="autocomplete-list" style="display:none;"></div>
         </div>
         <div class="control-field" style="min-width:170px;">
@@ -71,7 +71,7 @@
               <button type="button" class="btn" id="btn-reset-india" style="padding:5px 10px; font-size:12px;">Reset India</button>
             </div>
           </div>
-          <div id="india-map"></div>
+          <div id="india-map" role="region" aria-label="Interactive choropleth map of recorded crime across India"></div>
           <div class="map-legend">
             <div class="legend-top-row">
               <span id="legend-caption" style="font-weight:600;color:var(--text);">Click a state to view districts · Esc to go back</span>
@@ -220,7 +220,12 @@
         }).setView([22.6, 80.5], 4.6);
 
         const smoothFit = (bounds, opts = {}) => {
-          map.flyToBounds(bounds, Object.assign({ padding: [26, 26], duration: 0.65, easeLinearity: 0.25 }, opts));
+          const fitOptions = Object.assign({ padding: [26, 26], duration: 0.65, easeLinearity: 0.25 }, opts);
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            map.fitBounds(bounds, Object.assign({}, fitOptions, { animate: false }));
+            return;
+          }
+          map.flyToBounds(bounds, fitOptions);
         };
         window.addEventListener("resize", () => {
           map.invalidateSize();
