@@ -101,7 +101,6 @@ analysis/output/v2/       Precomputed analysis data consumed by the data lab
 analysis/output/explorer/ Precomputed map and district data consumed by Explore
 scripts/                  NCRB downloader and reproducible analysis/build scripts
 screenshots/              README screenshots of the current dashboard
-.agents/skills/           Project UI design guidance and references
 ```
 
 ## Screenshot gallery
@@ -124,7 +123,3 @@ screenshots/              README screenshots of the current dashboard
 ![About and data sources](screenshots/17_about_sources.png)
 
 </details>
-
-## UI design guidance
-
-The project-specific [anti-slop UI skill](.agents/skills/anti-ai-slop-ui/SKILL.md) and [design references](.agents/skills/anti-ai-slop-ui/references/design-references.md) guide future interface work on layout, motion, accessibility, maps, and data visualizations.
