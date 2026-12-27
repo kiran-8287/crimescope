@@ -1,12 +1,7 @@
-/* CrimeScope Editorial UI v5 — Anti-AI-Slop Design System
-   Instant Explore / Behind the Scenes swap toggle, Source Serif 4 + IBM Plex Sans/Mono,
-   purposeful motion, zero gimmicks. */
+/* CrimeScope Shared Shell — Editorial Top Navigation, Sub-Nav, Footer, Bookmarks & Plotly Theme
+   Zero frameworks, zero build step. Keeps every real feature intact. */
 (function () {
-  const THEME_KEY = "crimescope_theme_v2";
-  const initialTheme = localStorage.getItem(THEME_KEY) || "light";
-  document.documentElement.setAttribute("data-theme", initialTheme);
-
-  // Load editorial journalism font pairing (never Inter)
+  // Auto-load Source Serif 4 + IBM Plex Sans + IBM Plex Mono
   if (!document.getElementById("cs-editorial-fonts")) {
     const pre = document.createElement("link");
     pre.rel = "preconnect";
@@ -15,7 +10,7 @@
     const link = document.createElement("link");
     link.id = "cs-editorial-fonts";
     link.rel = "stylesheet";
-    link.href = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap";
+    link.href = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap";
     document.head.appendChild(link);
   }
 
@@ -23,39 +18,41 @@
   const root = isSubpage ? ".." : ".";
   const pagesBase = isSubpage ? "." : "./pages";
 
-  // Crisp 15px stroke SVG icons
-  const ICONS = {
-    map: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>`,
-    compare: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg>`,
-    rankings: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
-    overview: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>`,
-    clean: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
-    outlier: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
-    wave: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-10"/><path d="M17 6h3v3"/></svg>`,
-    scatter: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="1.8"/><circle cx="16" cy="8" r="1.8"/><circle cx="11" cy="15" r="1.8"/><circle cx="17" cy="16" r="1.8"/></svg>`,
-    cluster: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="4.5"/><circle cx="16" cy="8.5" r="3"/><circle cx="16" cy="16" r="3"/></svg>`,
-    rules: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>`,
-    flask: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/></svg>`,
-    book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
-    info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
-  };
+  // Ensure favicon on all pages
+  if (!document.querySelector('link[rel="icon"]')) {
+    const fav = document.createElement("link");
+    fav.rel = "icon";
+    fav.type = "image/svg+xml";
+    fav.href = `${root}/assets/favicon.svg`;
+    document.head.appendChild(fav);
+  }
 
-  const EXPLORE_ITEMS = [
-    { id: "explorer", label: "India Map", href: `${root}/index.html`, icon: ICONS.map },
-    { id: "compare-districts", label: "Compare Districts", href: `${pagesBase}/compare-districts.html`, icon: ICONS.compare },
-    { id: "trends", label: "Rankings & States", href: `${pagesBase}/compare-trends.html`, icon: ICONS.rankings },
+  const BRAND_SVG = `<svg class="cs-brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M16 3.5l2.5 3.6L21.5 9l-1 4.2L22.2 17l-4 4.5L16 28.5l-2.3-6.5L9.8 17l1.8-4.5L10.3 9l3.1-2z"/><circle cx="16" cy="15" r="2.2" fill="currentColor" stroke="none"/></svg>`;
+  const DB_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>`;
+
+  const TOP_NAV = [
+    { id: "home", label: "Home", href: `${root}/index.html` },
+    { id: "explore", label: "Explore", href: `${pagesBase}/explore.html` },
+    { id: "datalab", label: "Data Lab", href: `${pagesBase}/process-overview.html` },
+    { id: "methodology", label: "Methodology", href: `${pagesBase}/methodology.html` },
+    { id: "about", label: "About", href: `${pagesBase}/about.html` },
   ];
 
-  const PROCESS_ITEMS = [
-    { id: "process-overview", label: "Overview", href: `${pagesBase}/process-overview.html`, icon: ICONS.overview },
-    { id: "quality", label: "Missing Values", href: `${pagesBase}/data-quality.html`, icon: ICONS.clean },
-    { id: "anomalies", label: "Outliers", href: `${pagesBase}/anomalies.html`, icon: ICONS.outlier },
-    { id: "transformations", label: "log1p & PCA", href: `${pagesBase}/transformations.html`, icon: ICONS.wave },
-    { id: "tsne", label: "t-SNE Embedding", href: `${pagesBase}/tsne.html`, icon: ICONS.scatter },
-    { id: "clustering", label: "Clustering", href: `${pagesBase}/clustering.html`, icon: ICONS.cluster },
-    { id: "rules", label: "Association Rules", href: `${pagesBase}/association-rules.html`, icon: ICONS.rules },
-    { id: "hypothesis", label: "Hypothesis Tests", href: `${pagesBase}/hypothesis-testing.html`, icon: ICONS.flask },
-    { id: "methodology", label: "Methodology", href: `${pagesBase}/methodology.html`, icon: ICONS.book },
+  const EXPLORE_SUB = [
+    { id: "map", label: "India Map", href: `${pagesBase}/explore.html` },
+    { id: "compare-districts", label: "Compare Districts", href: `${pagesBase}/compare-districts.html` },
+    { id: "trends", label: "Rankings & States", href: `${pagesBase}/compare-trends.html` },
+  ];
+
+  const DATALAB_SUB = [
+    { id: "process-overview", label: "Overview", href: `${pagesBase}/process-overview.html` },
+    { id: "quality", label: "Data Quality", href: `${pagesBase}/data-quality.html` },
+    { id: "anomalies", label: "Outliers", href: `${pagesBase}/anomalies.html` },
+    { id: "transformations", label: "log1p & PCA", href: `${pagesBase}/transformations.html` },
+    { id: "tsne", label: "t-SNE", href: `${pagesBase}/tsne.html` },
+    { id: "clustering", label: "Clustering", href: `${pagesBase}/clustering.html` },
+    { id: "rules", label: "Association Rules", href: `${pagesBase}/association-rules.html` },
+    { id: "hypothesis", label: "Hypothesis Tests", href: `${pagesBase}/hypothesis-testing.html` },
   ];
 
   // Bookmarks
@@ -78,24 +75,7 @@
       toast(`Saved ${item.district}`);
     }
     try { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list)); } catch {}
-    renderSavedSlot();
     return list;
-  }
-
-  function renderSavedSlot() {
-    const slot = document.getElementById("cs-sidebar-saved");
-    if (!slot) return;
-    const saved = getBookmarks();
-    if (!saved.length) { slot.innerHTML = ""; return; }
-    slot.innerHTML = `
-      <div class="nav-group-label" style="margin-top:12px;">Saved</div>
-      ${saved.map(b => `
-        <a class="sidebar-saved-item" href="${root}/index.html#state=${b.state_slug}&district=${encodeURIComponent(b.geo_key)}">
-          <span class="saved-dot"></span>
-          <span class="saved-name">${b.district}</span>
-        </a>
-      `).join("")}
-    `;
   }
 
   // Toast notifications
@@ -118,52 +98,7 @@
     }, duration);
   }
 
-  // Theme
-  function getTheme() {
-    return document.documentElement.getAttribute("data-theme") || "light";
-  }
-  function getPlotColors() {
-    const dark = getTheme() === "dark";
-    return {
-      grid: dark ? "#2c2b27" : "#e6e3dc",
-      line: dark ? "#3f3e38" : "#cbc6ba",
-      text: dark ? "#d6d3cb" : "#2e2e2a",
-      title: dark ? "#eceae4" : "#171715",
-      tick: dark ? "#9e9a90" : "#5a5852",
-    };
-  }
-  function rethemeAllPlots() {
-    if (!window.Plotly) return;
-    const c = getPlotColors();
-    document.querySelectorAll(".js-plotly-plot").forEach(el => {
-      try {
-        window.Plotly.relayout(el, {
-          paper_bgcolor: "rgba(0,0,0,0)",
-          plot_bgcolor: "rgba(0,0,0,0)",
-          "font.color": c.text,
-          "xaxis.gridcolor": c.grid,
-          "xaxis.linecolor": c.line,
-          "xaxis.tickfont.color": c.tick,
-          "xaxis.title.font.color": c.title,
-          "yaxis.gridcolor": c.grid,
-          "yaxis.linecolor": c.line,
-          "yaxis.tickfont.color": c.tick,
-          "yaxis.title.font.color": c.title,
-        });
-      } catch {}
-    });
-  }
-  function setTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    try { localStorage.setItem(THEME_KEY, theme); } catch {}
-    document.querySelectorAll(".theme-seg-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.themeChoice === theme);
-    });
-    rethemeAllPlots();
-    window.dispatchEvent(new CustomEvent("crimescope-theme-change", { detail: { theme } }));
-  }
-
-  // Glossary modal
+  // Glossary Modal
   function ensureGlossaryModal() {
     if (document.getElementById("glossary-modal")) return;
     const modal = document.createElement("div");
@@ -173,25 +108,21 @@
     modal.innerHTML = `
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
         <div class="modal-header">
-          <h2 id="glossary-title" style="margin:0;">How to Read This Data</h2>
+          <h2 id="glossary-title">How to Read NCRB Data</h2>
           <button type="button" class="btn" id="glossary-close">Close</button>
         </div>
         <div class="modal-body">
           <div class="glossary-row">
             <strong>Recorded Cases ≠ Crime Rate</strong>
-            <p>All figures are registered FIR counts reported by NCRB. Larger districts record more cases; higher counts can also reflect higher reporting. Without annual district population denominators, CrimeScope does not compute rates per lakh or safety scores.</p>
+            <p>All numbers are registered FIR counts published by NCRB. Larger districts naturally record more cases, and higher totals can reflect stronger reporting. Without annual district population figures, CrimeScope never computes safety scores or rates per lakh.</p>
           </div>
           <div class="glossary-row">
             <strong>IPC (2021–2023) vs BNS (2024)</strong>
-            <p>India replaced the Indian Penal Code (IPC) with the Bharatiya Nyaya Sanhita (BNS) in 2024. Because offence definitions changed, 2023 IPC and 2024 BNS totals are never joined into a single trend line.</p>
-          </div>
-          <div class="glossary-row">
-            <strong>Special &amp; Local Laws (SLL)</strong>
-            <p>Offences under specific acts outside IPC/BNS (Arms, NDPS, Excise, Dowry Prohibition, IT Act). Tracked consistently across 2021–2024.</p>
+            <p>India replaced the Indian Penal Code (IPC) with the Bharatiya Nyaya Sanhita (BNS) in 2024. Because statutory offence definitions changed, 2023 IPC and 2024 BNS are kept strictly separate.</p>
           </div>
           <div class="glossary-row" style="border-bottom:none;padding-bottom:0;margin-bottom:0;">
-            <strong>Unmapped / Newly Split Districts</strong>
-            <p>Recently split districts missing from the base boundary map are listed cleanly inside each state view so every NCRB record remains accessible.</p>
+            <strong>Special &amp; Local Laws (SLL)</strong>
+            <p>Offences under specific acts outside IPC/BNS (Arms, NDPS, Excise, Dowry Prohibition, IT Act). Tracked consistently across 2021–2024.</p>
           </div>
         </div>
       </div>
@@ -207,140 +138,148 @@
     document.getElementById("glossary-modal").style.display = "flex";
   }
 
-  // Mobile drawer
-  function mountMobileBar(sidebarEl) {
-    if (document.getElementById("cs-mobile-topbar")) return;
-    const bar = document.createElement("div");
-    bar.id = "cs-mobile-topbar";
-    bar.className = "mobile-topbar";
-    bar.innerHTML = `
-      <span class="brand-name">CrimeScope</span>
-      <button type="button" class="btn" id="cs-menu-btn" style="padding:5px 10px;">Menu</button>
+  // Unified Header + Optional Sub-Nav + Footer
+  function mountShell(section, activeSubId) {
+    if (document.getElementById("cs-global-header")) return;
+
+    const header = document.createElement("header");
+    header.id = "cs-global-header";
+    header.className = "cs-header";
+    header.innerHTML = `
+      <div class="cs-header-inner">
+        <a href="${root}/index.html" class="cs-brand" aria-label="CrimeScope Home">
+          ${BRAND_SVG}
+          <span class="cs-brand-wordmark">Crime<span>Scope</span></span>
+        </a>
+        <nav class="cs-nav" aria-label="Primary navigation">
+          ${TOP_NAV.map(n => `<a class="cs-nav-link ${n.id === section ? "active" : ""}" href="${n.href}">${n.label}</a>`).join("")}
+        </nav>
+        <button type="button" class="cs-period-pill" id="cs-period-btn" title="View data scope & guide">
+          ${DB_SVG}
+          <span>NCRB Data · 2021–2024</span>
+        </button>
+        <button type="button" class="cs-mobile-btn" id="cs-mobile-toggle" aria-expanded="false" aria-label="Toggle navigation menu">Menu</button>
+      </div>
+      <div class="cs-mobile-drawer" id="cs-mobile-drawer">
+        ${TOP_NAV.map(n => `<a class="${n.id === section ? "active" : ""}" href="${n.href}">${n.label}</a>`).join("")}
+      </div>
     `;
-    const backdrop = document.createElement("div");
-    backdrop.className = "mobile-backdrop";
-    document.body.insertBefore(bar, document.body.firstChild);
-    document.body.appendChild(backdrop);
-    const toggle = (open) => {
-      sidebarEl.classList.toggle("open", open);
-      backdrop.classList.toggle("open", open);
-    };
-    bar.querySelector("#cs-menu-btn").addEventListener("click", () => toggle(!sidebarEl.classList.contains("open")));
-    backdrop.addEventListener("click", () => toggle(false));
-  }
+    document.body.insertBefore(header, document.body.firstChild);
 
-  // Sidebar with instant Explore | Behind the Scenes MODE SWAP
-  function mountSidebar(activeId) {
-    const el = document.getElementById("sidebar");
-    if (!el) return;
-    const dark = getTheme() === "dark";
-    const isProcess = PROCESS_ITEMS.some(i => i.id === activeId);
-    let currentMode = isProcess ? "process" : "explore";
+    header.querySelector("#cs-period-btn").addEventListener("click", openGlossary);
+    const mobBtn = header.querySelector("#cs-mobile-toggle");
+    const mobDrawer = header.querySelector("#cs-mobile-drawer");
+    mobBtn.addEventListener("click", () => {
+      const open = mobDrawer.classList.toggle("open");
+      mobBtn.setAttribute("aria-expanded", String(open));
+    });
 
-    const renderLink = (it) => {
-      const cls = it.id === activeId ? "nav-link active" : "nav-link";
-      return `<a class="${cls}" href="${it.href}"><span class="nav-icon">${it.icon}</span><span class="nav-text">${it.label}</span></a>`;
-    };
+    // Optional compact sub-navigation strip for Explore & Data Lab
+    const subItems = section === "explore" ? EXPLORE_SUB : (section === "datalab" ? DATALAB_SUB : null);
+    if (subItems) {
+      const subWrap = document.createElement("div");
+      subWrap.className = "cs-subnav-wrap";
+      subWrap.innerHTML = `
+        <nav class="cs-subnav" aria-label="Section navigation">
+          ${subItems.map(it => `<a class="cs-subnav-link ${it.id === activeSubId ? "active" : ""}" href="${it.href}">${it.label}</a>`).join("")}
+        </nav>
+      `;
+      header.insertAdjacentElement("afterend", subWrap);
+    }
 
-    const renderModeContent = (mode) => {
-      if (mode === "explore") {
-        return `
-          <div class="mode-pane">
-            <div class="nav-group-label">Public Explorer</div>
-            ${EXPLORE_ITEMS.map(renderLink).join("")}
-            <div id="cs-sidebar-saved"></div>
+    // Editorial Footer
+    if (!document.getElementById("cs-global-footer")) {
+      const footer = document.createElement("footer");
+      footer.id = "cs-global-footer";
+      footer.className = "cs-footer";
+      footer.innerHTML = `
+        <div class="cs-footer-grid">
+          <div>
+            <a href="${root}/index.html" class="cs-brand" style="margin-bottom:10px;">
+              ${BRAND_SVG}
+              <span class="cs-brand-wordmark">Crime<span>Scope</span></span>
+            </a>
+            <p style="font-size:13.2px; color:var(--text-secondary); max-width:34ch; margin:8px 0 0;">
+              See the patterns. Understand the data. An independent geospatial exploration and statistical analysis project using official NCRB district records (2021–2024).
+            </p>
           </div>
-        `;
-      }
-      return `
-        <div class="mode-pane">
-          <div class="nav-group-label">Behind the Scenes</div>
-          ${PROCESS_ITEMS.map(renderLink).join("")}
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="${pagesBase}/explore.html">India District Map</a></li>
+              <li><a href="${pagesBase}/compare-districts.html">Compare Districts</a></li>
+              <li><a href="${pagesBase}/compare-trends.html">Rankings &amp; States</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Data Lab</h4>
+            <ul>
+              <li><a href="${pagesBase}/data-quality.html">Data Quality</a></li>
+              <li><a href="${pagesBase}/anomalies.html">Outlier Detection</a></li>
+              <li><a href="${pagesBase}/transformations.html">log1p &amp; PCA</a></li>
+              <li><a href="${pagesBase}/tsne.html">t-SNE Explorer</a></li>
+              <li><a href="${pagesBase}/clustering.html">Clustering</a></li>
+              <li><a href="${pagesBase}/association-rules.html">Association Rules</a></li>
+              <li><a href="${pagesBase}/hypothesis-testing.html">Hypothesis Tests</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Project</h4>
+            <ul>
+              <li><a href="${pagesBase}/methodology.html">Methodology</a></li>
+              <li><a href="${pagesBase}/about.html">About CrimeScope</a></li>
+              <li><a href="https://github.com/reclaimchennai/NCRB" target="_blank" rel="noopener">NCRB Source Index</a></li>
+              <li><button type="button" id="cs-footer-guide" style="background:none;border:none;padding:0;color:var(--text-secondary);font:inherit;cursor:pointer;">Data Reading Guide</button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="cs-footer-bottom">
+          <span>CrimeScope · Recorded counts only (not population-adjusted crime rates or safety rankings).</span>
+          <span>Data: National Crime Records Bureau (IPC 2021–23, BNS 2024, SLL 2021–24)</span>
         </div>
       `;
-    };
-
-    el.innerHTML = `
-      <div class="brand">
-        <a href="${root}/index.html" class="brand-anchor">
-          <div class="brand-name">CrimeScope</div>
-          <div class="brand-sub">NCRB District Atlas · 2021–24</div>
-        </a>
-      </div>
-
-      <!-- Top-Level Mode Swap: Explore <-> Behind the Scenes -->
-      <div class="mode-switch" role="tablist" aria-label="Dashboard mode">
-        <button type="button" role="tab" aria-selected="${currentMode === "explore"}" class="mode-btn ${currentMode === "explore" ? "active" : ""}" data-mode="explore">Explore</button>
-        <button type="button" role="tab" aria-selected="${currentMode === "process"}" class="mode-btn ${currentMode === "process" ? "active" : ""}" data-mode="process">Behind the Scenes</button>
-      </div>
-
-      <nav class="nav-group" id="cs-mode-nav">
-        ${renderModeContent(currentMode)}
-      </nav>
-
-      <div class="sidebar-bottom">
-        <div class="theme-segmented" role="group" aria-label="Theme">
-          <button type="button" class="theme-seg-btn ${!dark ? "active" : ""}" data-theme-choice="light">Light</button>
-          <button type="button" class="theme-seg-btn ${dark ? "active" : ""}" data-theme-choice="dark">Dark</button>
-        </div>
-        <button type="button" class="sidebar-guide-btn" id="btn-open-glossary">
-          <span class="nav-icon">${ICONS.info}</span>
-          <span>Data Guide</span>
-        </button>
-      </div>
-    `;
-
-    renderSavedSlot();
-
-    // Instant swap between Explore and Behind the Scenes
-    el.querySelectorAll(".mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const next = btn.dataset.mode;
-        if (next === currentMode) return;
-        currentMode = next;
-        el.querySelectorAll(".mode-btn").forEach(b => {
-          const act = b.dataset.mode === next;
-          b.classList.toggle("active", act);
-          b.setAttribute("aria-selected", String(act));
-        });
-        const navSlot = el.querySelector("#cs-mode-nav");
-        navSlot.innerHTML = renderModeContent(next);
-        if (next === "explore") renderSavedSlot();
-      });
-    });
-
-    el.querySelector("#btn-open-glossary").addEventListener("click", openGlossary);
-    el.querySelectorAll(".theme-seg-btn").forEach(btn => {
-      btn.addEventListener("click", () => setTheme(btn.dataset.themeChoice));
-    });
-    mountMobileBar(el);
+      document.body.appendChild(footer);
+      footer.querySelector("#cs-footer-guide").addEventListener("click", openGlossary);
+    }
   }
 
+  // Backward-compatible wrapper so every existing page automatically gets the new global top nav & footer
+  function mountSidebar(activeId) {
+    const exploreIds = new Set(["explorer", "compare-districts", "trends"]);
+    if (activeId === "methodology") return mountShell("methodology", "");
+    if (activeId === "about") return mountShell("about", "");
+    if (exploreIds.has(activeId)) {
+      const mapped = activeId === "explorer" ? "map" : activeId;
+      return mountShell("explore", mapped);
+    }
+    return mountShell("datalab", activeId);
+  }
+
+  // Restrained editorial Plotly palette (terracotta, slate blue, sage, ochre)
   const CLUSTER_PALETTE = [
-    "#0f5c54", "#1d4ed8", "#9f2b1c", "#b45309", "#475569",
-    "#0f766e", "#6d28d9", "#0369a1", "#78716c", "#be123c",
+    "#A94025", "#536F82", "#55765C", "#C66A43", "#706A61",
+    "#3B5568", "#8C331C", "#6E8B74", "#D99A79", "#24211E",
   ];
 
   function mergeLayout(extra) {
-    const c = getPlotColors();
     const base = {
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
-      font: { family: "IBM Plex Sans, -apple-system, Segoe UI, sans-serif", size: 12, color: c.text },
-      margin: { t: 26, r: 22, b: 50, l: 58 },
+      font: { family: "IBM Plex Sans, -apple-system, Segoe UI, sans-serif", size: 12, color: "#4D4841" },
+      margin: { t: 28, r: 22, b: 50, l: 58 },
       xaxis: {
-        gridcolor: c.grid,
-        zerolinecolor: c.line,
-        linecolor: c.line,
-        tickfont: { color: c.tick },
-        title: { font: { color: c.title, size: 12.2 } },
+        gridcolor: "#E5E0D6",
+        zerolinecolor: "#C5BDB0",
+        linecolor: "#C5BDB0",
+        tickfont: { color: "#706A61" },
+        title: { font: { color: "#24211E", size: 12.2 } },
       },
       yaxis: {
-        gridcolor: c.grid,
-        zerolinecolor: c.line,
-        linecolor: c.line,
-        tickfont: { color: c.tick },
-        title: { font: { color: c.title, size: 12.2 } },
+        gridcolor: "#E5E0D6",
+        zerolinecolor: "#C5BDB0",
+        linecolor: "#C5BDB0",
+        tickfont: { color: "#706A61" },
+        title: { font: { color: "#24211E", size: 12.2 } },
       },
     };
     const out = Object.assign({}, base, extra || {});
@@ -351,8 +290,8 @@
   }
 
   window.CrimeScopeUI = {
-    mountSidebar, openGlossary, toast,
-    getTheme, setTheme,
+    mountShell, mountSidebar, openGlossary, toast,
+    getTheme: () => "light",
     getBookmarks, isBookmarked, toggleBookmark,
     mergeLayout, CLUSTER_PALETTE,
   };

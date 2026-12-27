@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — CrimeScope</title>
+  <meta name="description" content="About CrimeScope, its NCRB data sources, design philosophy, and commitment to responsible public-data journalism." />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <main class="main">
+    <header class="page-header">
+      <div class="page-eyebrow">About · CrimeScope</div>
+      <h1>See the patterns. Understand the data.</h1>
+      <p>CrimeScope is an independent geospatial exploration and statistical analysis project examining NCRB district-wise recorded crime data across India from 2021 to 2024.</p>
+    </header>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <h2>Purpose</h2>
+        <p style="color:var(--text-secondary);">Public crime records are often buried inside hundreds of wide spreadsheet tables split by state and year. CrimeScope turns those verified National Crime Records Bureau (NCRB) tables into a fast, transparent interface anyone can inspect — from a citizen checking their home district to a researcher reviewing hypothesis tests and clustering diagnostics.</p>
+      </section>
+      <section class="card">
+        <h2>Design &amp; Engineering Principles</h2>
+        <ul class="explainer-list">
+          <li><strong>Zero frameworks, zero build step:</strong> Built with vanilla HTML, CSS, JavaScript, Leaflet.js, and Plotly.js so it runs cleanly from any static server.</li>
+          <li><strong>Real data only:</strong> No mocked figures, no placeholder districts, and no fabricated spatial weights.</li>
+          <li><strong>Editorial clarity:</strong> Restraint over decoration — warm paper neutrals, legible typography, and purposeful visualization.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card section-spacer">
+      <h2>Primary Data Sources</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Source</th><th>Coverage</th><th>Role in CrimeScope</th></tr></thead>
+          <tbody>
+            <tr><td><strong>NCRB — Crime in India (IPC)</strong></td><td>2021–2023</td><td>District-wise Indian Penal Code recorded offences</td></tr>
+            <tr><td><strong>NCRB — Crime in India (BNS)</strong></td><td>2024</td><td>District-wise Bharatiya Nyaya Sanhita / IPC transition records</td></tr>
+            <tr><td><strong>NCRB — Crime in India (SLL)</strong></td><td>2021–2024</td><td>Special &amp; Local Laws recorded offences across four consistent years</td></tr>
+            <tr><td><strong>Modern India LGD Boundaries</strong></td><td>37 States/UTs · 820 Districts</td><td>GeoJSON state and district polygons from <code>datta07/INDIAN-SHAPEFILES</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="callout section-spacer">
+      <strong>Important Disclaimer:</strong> CrimeScope reports <em>recorded police cases (FIRs)</em>, not total crime incidence, personal risk, or safety rankings. Higher case counts commonly reflect larger resident populations and stronger reporting practices.
+    </div>
+  </main>
+  <script>window.addEventListener("DOMContentLoaded", () => CrimeScopeUI.mountShell("about"));</script>
+</body>
+</html>

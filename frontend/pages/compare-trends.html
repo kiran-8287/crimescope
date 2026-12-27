@@ -111,7 +111,7 @@
               <td class="num">${CrimeScopeAPI.fmtNum(d.sll_2024)}</td>
               <td class="num">${d.change_21_23_pct != null ? `${d.change_21_23_pct > 0 ? "+" : ""}${d.change_21_23_pct}%` : "—"}</td>
               <td>${badgeHtml(d)}</td>
-              <td><a class="btn" style="padding:3px 9px;font-size:12px;" href="../index.html#state=${d.state_slug}&district=${encodeURIComponent(d.geo_key)}">Open Map</a></td>
+              <td><a class="btn" style="padding:3px 9px;font-size:12px;" href="./explore.html#state=${d.state_slug}&district=${encodeURIComponent(d.geo_key)}">Open Map</a></td>
             </tr>
           `).join("");
           return rows;

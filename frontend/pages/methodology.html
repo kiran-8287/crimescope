@@ -4,52 +4,91 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Methodology — CrimeScope</title>
+  <meta name="description" content="Complete technical methodology covering NCRB sources, data cleaning, missingness, outliers, PCA, t-SNE, clustering, association rules, and hypothesis testing." />
   <link rel="stylesheet" href="../css/styles.css" />
   <script src="../js/api.js" defer></script>
   <script src="../js/ui.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside id="sidebar" class="sidebar"></aside>
-    <main class="main">
-      <header class="page-header">
-        <div class="page-eyebrow">Behind the Scenes · Reference</div>
-        <h1>Methodology</h1>
-        <p>Data sources, cleaning rules, transformations, clustering, pattern mining, and statistical testing standards used across CrimeScope.</p>
-      </header>
+  <main class="main">
+    <header class="page-header">
+      <div class="page-eyebrow">Technical Documentation</div>
+      <h1>Methodology &amp; Reproducibility</h1>
+      <p>How CrimeScope ingests, cleans, transforms, models, and interprets district-wise NCRB recorded crime data from 2021 to 2024.</p>
+    </header>
 
-      <section class="card">
-        <h2>Data Sources &amp; Coverage</h2>
-        <ul class="explainer-list">
-          <li><strong>IPC (2021–2023):</strong> District-wise NCRB Indian Penal Code reported counts across all Indian states/UTs.</li>
-          <li><strong>BNS (2024):</strong> District-wise NCRB Bharatiya Nyaya Sanhita / IPC transition tables. Never trended directly against 2023 IPC totals.</li>
-          <li><strong>SLL (2021–2024):</strong> District-wise NCRB Special &amp; Local Laws reported counts across all four years.</li>
-          <li><strong>Reporting Units:</strong> Administrative districts are separated from city police commissionerates, railway (GRP) units, special units, and aggregate total rows.</li>
-          <li><strong>Count Semantics:</strong> All numbers are <em>recorded counts</em>, not population-adjusted rates or safety rankings.</li>
-        </ul>
-      </section>
+    <div class="doc-grid">
+      <nav class="doc-toc" aria-label="Table of contents">
+        <div class="doc-toc-title">Contents</div>
+        <a href="#s1">1. Data Sources &amp; Coverage</a>
+        <a href="#s2">2. Reporting Units &amp; IPC/BNS</a>
+        <a href="#s3">3. Missing Values Policy</a>
+        <a href="#s4">4. Outlier Detection</a>
+        <a href="#s5">5. log1p &amp; PCA</a>
+        <a href="#s6">6. t-SNE Embeddings</a>
+        <a href="#s7">7. Clustering (K-Means &amp; Ward)</a>
+        <a href="#s8">8. Association Rules</a>
+        <a href="#s9">9. Hypothesis Testing</a>
+        <a href="#s10">10. Limitations &amp; Reproduction</a>
+      </nav>
 
-      <section class="card section-spacer">
-        <h2>Analytical Pipeline</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Stage</th><th>Method</th><th>Key Safeguard</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Missing Values</strong></td><td>Audit per feature &amp; dataset; Kruskal–Wallis (MAR) &amp; volume correlation tests (MAR/MNAR)</td><td>Explicit zeros stay 0; blank cells are never silently zero-filled</td></tr>
-              <tr><td><strong>Outlier Detection</strong></td><td>IQR (1.5×), raw Z-score (ddof=1), and <code>log1p</code>-MAD modified Z-score</td><td>Distinguishes rare-event zero-inflated flags from high-volume districts</td></tr>
-              <tr><td><strong>Transformation &amp; PCA</strong></td><td><code>log1p(x)</code> + StandardScaler + full SVD PCA spectrum</td><td>Full explained variance &amp; scree curve (no 2-component cap)</td></tr>
-              <tr><td><strong>t-SNE</strong></td><td>Exact 2D t-SNE (PCA init, perplexity 30, seed 42) strictly per law family</td><td>Never mixes IPC/BNS/SLL; coordinates are never fed into K-Means</td></tr>
-              <tr><td><strong>Clustering</strong></td><td>K-Means++ (<code>n_init=20</code>, <code>k=2…10</code>) &amp; SciPy Ward linkage</td><td>Evaluates Elbow, Silhouette, Davies–Bouldin, Calinski–Harabasz; true ΔSSE Ward</td></tr>
-              <tr><td><strong>Association Rules</strong></td><td>Pairwise Support, Confidence, Lift (count ≥ 10)</td><td>Excludes official/parent totals to prevent trivial hierarchy rules</td></tr>
-              <tr><td><strong>Hypothesis Testing</strong></td><td>HT-01 (Wilcoxon/Paired t), HT-02 (Friedman), HT-03 (Spearman/Pearson), HT-04 (Welch ANOVA), HT-05 (Moran's I)</td><td>Benjamini–Hochberg FDR correction; HT-05 marked unavailable without verified GeoJSON boundaries</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
-  <script>window.addEventListener("DOMContentLoaded", () => CrimeScopeUI.mountSidebar("methodology"));</script>
+      <div>
+        <section class="doc-section" id="s1">
+          <h2>1. Data Sources &amp; Coverage</h2>
+          <p>CrimeScope analyzes official district-wise tables from the National Crime Records Bureau (<em>Crime in India</em>) covering 2021–2024 across three statutory families: <strong>IPC (2021–2023)</strong>, <strong>BNS (2024)</strong>, and <strong>SLL (2021–2024)</strong>. Geographic boundaries use the 37-state/UT, 820-district modern LGD GeoJSON dataset, simplified via iterative Ramer–Douglas–Peucker (~50 m precision for per-state district layers).</p>
+        </section>
+
+        <section class="doc-section" id="s2">
+          <h2>2. Reporting Units &amp; IPC / BNS Transition</h2>
+          <p>Source tables mix administrative districts with city police commissionerates, railway (GRP) units, special cells, and aggregate total rows. CrimeScope separates aggregate rows from district-level sums and restricts primary cross-district modeling to administrative districts. Because India transitioned from the Indian Penal Code (IPC) to the Bharatiya Nyaya Sanhita (BNS) in 2024, 2023 IPC totals and 2024 BNS totals are <strong>never</strong> connected as a single continuous trend line.</p>
+        </section>
+
+        <section class="doc-section" id="s3">
+          <h2>3. Missing Values Policy</h2>
+          <p>Explicit zeros in NCRB tables remain <code>0</code>. Blank or unparseable cells remain explicit <code>NaN</code> values and are <strong>never silently replaced with zero</strong>. Missingness is audited per feature and tested for state-level dependence (Kruskal–Wallis, MAR proxy) and total-volume dependence (point-biserial correlation, MAR/MNAR proxy). Positional continuation headers (<code>col_3…col_N</code>) across multi-fragment state tables are aligned 1-for-1 onto named <code>t1</code> headers prior to analysis.</p>
+        </section>
+
+        <section class="doc-section" id="s4">
+          <h2>4. Outlier Detection</h2>
+          <p>Because recorded crime counts are heavily right-skewed and zero-inflated, CrimeScope compares three methods side-by-side: <strong>IQR (1.5×)</strong>, <strong>raw Z-score (<code>ddof=1</code>)</strong>, and <strong><code>log1p</code>-MAD modified Z-score (≥ 3.5)</strong>. Raw Z-scores flag tiny counts on near-zero categories as extreme spikes; high-volume districts are retained and log-transformed rather than deleted.</p>
+        </section>
+
+        <section class="doc-section" id="s5">
+          <h2>5. log1p Transformation &amp; PCA</h2>
+          <p>Leaf and component crime counts (excluding overlapping parent totals) are transformed with <code>log1p(x) = ln(1 + x)</code> to safely handle zeros and compress heavy right tails, then standardized to zero mean and unit variance. Full SVD-based PCA computes the complete eigenvalue spectrum, explained variance ratios, cumulative variance thresholds (70%/80%/90%/95%), and feature loadings.</p>
+        </section>
+
+        <section class="doc-section" id="s6">
+          <h2>6. t-SNE Embeddings</h2>
+          <p>Exact 2D t-SNE embeddings (PCA initialization, perplexity 30, fixed seed <code>42</code>) are generated separately for <strong>BNS (2024)</strong>, <strong>IPC (2021–2023)</strong>, and <strong>SLL (2021–2024)</strong> — totaling 6,708 district-year observations. t-SNE is used strictly for visual exploration of local neighbourhoods and is <strong>never</strong> fed as input into K-Means clustering.</p>
+        </section>
+
+        <section class="doc-section" id="s7">
+          <h2>7. Clustering (K-Means++ &amp; Ward Linkage)</h2>
+          <p>Vectorized K-Means++ (<code>n_init = 20</code>, <code>seed = 42</code>) is evaluated for <em>k</em> = 2…10 using inertia (elbow), Silhouette score, Davies–Bouldin index, and Calinski–Harabasz score. Ward hierarchical clustering uses SciPy's true minimum <code>ΔSSE</code> increase (<code>SSE(A ∪ B) − SSE(A) − SSE(B)</code>). Clusters represent descriptive similarities in recorded offence profiles — not safety or risk classifications.</p>
+        </section>
+
+        <section class="doc-section" id="s8">
+          <h2>8. Association Rules</h2>
+          <p>Pairwise district-level rules are mined on 2024 BNS leaf categories (presence threshold: count ≥ 10), reporting <strong>Support</strong>, <strong>Confidence</strong>, <strong>Consequent Baseline</strong>, and <strong>Lift</strong>. Official and parent subtotals are excluded to prevent trivial hierarchy rules. Rules describe profile co-presence, not shared incidents or causation.</p>
+        </section>
+
+        <section class="doc-section" id="s9">
+          <h2>9. Hypothesis Testing (HT-01 to HT-05)</h2>
+          <p>Five research questions are evaluated at <code>α = 0.05</code> with <strong>Benjamini–Hochberg FDR</strong> correction across executed tests: <strong>HT-01</strong> (2021 vs 2023 IPC paired t / Wilcoxon), <strong>HT-02</strong> (2021–2024 SLL Friedman test), <strong>HT-03</strong> (2024 BNS Spearman/Pearson correlation), <strong>HT-04</strong> (Welch's ANOVA / Kruskal–Wallis across major states), and <strong>HT-05</strong> (Global Moran's I, honestly marked unavailable without matched polygon weights inside the statistical script).</p>
+        </section>
+
+        <section class="doc-section" id="s10" style="border-bottom:none;">
+          <h2>10. Limitations &amp; Reproduction</h2>
+          <p>Counts reflect police-registered cases without annual resident population denominators. Name matching across years and boundary files is operational. Unmatched boundary polygons remain clickable on the map and explicitly state that no analysis is available. To reproduce locally:</p>
+          <pre style="background:var(--bg-alt); border:1px solid var(--border); padding:13px 16px; border-radius:4px; font-family:var(--mono); font-size:12.5px; overflow-x:auto;">.venv\Scripts\python.exe scripts/download_all_ncrb.py
+.venv\Scripts\python.exe scripts/crimescope_pipeline.py
+.venv\Scripts\python.exe scripts/build_explorer_data.py
+python -m http.server 8000</pre>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>window.addEventListener("DOMContentLoaded", () => CrimeScopeUI.mountShell("methodology"));</script>
 </body>
 </html>

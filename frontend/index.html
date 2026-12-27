@@ -3,801 +3,389 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CrimeScope — Interactive India District Crime Explorer</title>
+  <title>CrimeScope — Crime in India, examined district by district</title>
+  <meta name="description" content="Explore NCRB district-wise recorded crime patterns across India (2021–2024) through interactive maps, statistical analysis, and transparent methodology." />
+  <meta property="og:title" content="CrimeScope — India District Crime Explorer" />
+  <meta property="og:description" content="See the patterns. Understand the data. Geospatial crime exploration and statistical analysis across India." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./css/styles.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
   <script src="./js/api.js" defer></script>
   <script src="./js/ui.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside id="sidebar" class="sidebar"></aside>
-    <main class="main">
-      <header class="page-header" style="margin-bottom:14px; padding-bottom:12px;">
-        <div class="page-eyebrow">NCRB District Data · 2021–2024</div>
-        <h1>India District Crime Explorer</h1>
-        <p>Select any state to zoom in on its districts, then click a district for recorded case counts, annual trends, offence breakdowns, and comparable districts across India. Methodology and statistical tests are under <strong>Behind the Scenes</strong>.</p>
-      </header>
-
-      <!-- Global Search + Map Controls -->
-      <div class="explorer-topbar">
-        <div class="search-wrap">
-          <input id="global-search" type="search" placeholder="Search any state or district (e.g. Pune, Jaipur, Delhi, Bengaluru)…" autocomplete="off" />
-          <div id="search-results" class="autocomplete-list" style="display:none;"></div>
+  <main>
+    <!-- EDITORIAL HERO -->
+    <section class="hero" aria-label="Introduction">
+      <img src="./assets/hero-india-gate.jpg" alt="Sepia architectural view of India Gate in New Delhi against warm ivory paper and a muted terracotta circle" class="hero-art" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">An Independent Data Exploration Project · India</div>
+          <h1 class="hero-title">Crime in India,<br/>examined <em>district by district.</em></h1>
+          <p class="hero-sub">Explore recorded crime patterns across India through interactive maps, statistical analysis, and transparent methodology.</p>
+          <div class="hero-actions">
+            <a href="./pages/explore.html" class="hero-cta-primary">Explore the Map <span aria-hidden="true">→</span></a>
+            <a href="./pages/process-overview.html" class="hero-cta-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/></svg>
+              Dive into Data Lab
+            </a>
+          </div>
         </div>
-        <div class="control-field" style="min-width:170px;">
-          <label for="law-year-select">Dataset / Year</label>
-          <select id="law-year-select">
-            <option value="bns_2024" selected>BNS 2024 (Latest)</option>
-            <option value="ipc_2023">IPC 2023</option>
-            <option value="ipc_2022">IPC 2022</option>
-            <option value="ipc_2021">IPC 2021</option>
-            <option value="sll_2024">SLL 2024</option>
-            <option value="sll_2023">SLL 2023</option>
-            <option value="sll_2022">SLL 2022</option>
-            <option value="sll_2021">SLL 2021</option>
-          </select>
-        </div>
-        <div class="control-field" style="min-width:190px;">
-          <label for="topic-select">Map Colour Metric (2024)</label>
-          <select id="topic-select">
-            <option value="total" selected>Total Recorded Crimes</option>
-            <option value="women_child">Women &amp; Child Offences</option>
-            <option value="theft">Theft (All Types)</option>
-            <option value="vehicle_theft">Vehicle / Auto Theft</option>
-            <option value="murder">Murder</option>
-            <option value="robbery">Robbery</option>
-            <option value="kidnapping">Kidnapping &amp; Abduction</option>
-            <option value="assault_hurt">Assault / Hurt</option>
-            <option value="cheating_fraud">Cheating &amp; Fraud</option>
-          </select>
-        </div>
-      </div>
 
-      <!-- Quick jump & saved watchlist chips -->
-      <div class="chip-row" id="quick-chips"></div>
-
-      <!-- Main 2-column Map + Context Panel -->
-      <div class="explorer-grid">
-        <section class="map-card">
-          <div class="map-header">
-            <div class="breadcrumb" id="map-breadcrumb">
-              <span class="current">India</span>
+        <div class="hero-stats-row">
+          <div class="hero-stats" aria-label="Dataset coverage">
+            <div class="hero-stat">
+              <div class="hero-stat-num" id="stat-states">36</div>
+              <div class="hero-stat-label">States &amp; UTs</div>
             </div>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <button type="button" class="btn" id="btn-step-back" style="display:none; padding:5px 10px; font-size:12px;">← Back</button>
-              <button type="button" class="btn" id="btn-reset-india" style="padding:5px 10px; font-size:12px;">Reset India</button>
+            <div class="hero-stat">
+              <div class="hero-stat-num" id="stat-districts">860</div>
+              <div class="hero-stat-label">Districts</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num" id="stat-records">6,708</div>
+              <div class="hero-stat-label">District-Year Records</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">2021–24</div>
+              <div class="hero-stat-label">Data Coverage</div>
             </div>
           </div>
-          <div id="india-map"></div>
-          <div class="map-legend">
-            <div class="legend-top-row">
-              <span id="legend-caption" style="font-weight:600;color:var(--text);">Click a state to view districts · Esc to go back</span>
-              <div class="palette-switcher" id="palette-switcher" aria-label="Map colour palette">
-                <button type="button" class="palette-btn active" data-pal="heat">Intensity</button>
-                <button type="button" class="palette-btn" data-pal="ocean">Ocean Blue</button>
-                <button type="button" class="palette-btn" data-pal="emerald">Teal</button>
+          <a href="#perspectives" class="scroll-cue" aria-label="Scroll to explore">
+            <span class="scroll-mouse" aria-hidden="true"></span>
+            <span>Scroll to explore</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION A: TWO PERSPECTIVES -->
+    <section class="home-section" id="perspectives">
+      <div class="container">
+        <div class="section-kicker">01 · Platform Structure</div>
+        <h2 class="section-title">Explore the data from different perspectives.</h2>
+        <p class="section-lead">CrimeScope pairs a public geospatial atlas for everyday exploration with a transparent analytical lab documenting every statistical method.</p>
+
+        <div class="perspectives-grid">
+          <div class="perspective-col">
+            <div class="section-kicker" style="margin-bottom:6px;">Public Atlas</div>
+            <h3>Explore</h3>
+            <p>Navigate India from national totals down to individual state and district profiles using official NCRB boundaries.</p>
+            <ul class="editorial-list">
+              <li>India → State → District maps</li>
+              <li>District crime profiles</li>
+              <li>Side-by-side comparisons</li>
+              <li>National &amp; state rankings</li>
+              <li>Instant search &amp; bookmarks</li>
+              <li>CSV export &amp; print view</li>
+            </ul>
+            <a href="./pages/explore.html" class="btn btn-primary">Open Explore →</a>
+          </div>
+          <div class="perspective-col">
+            <div class="section-kicker" style="margin-bottom:6px;">Research Environment</div>
+            <h3>Data Lab</h3>
+            <p>Inspect the full analytical pipeline behind the numbers — from missing-value audits to formal hypothesis testing.</p>
+            <ul class="editorial-list">
+              <li>Data quality &amp; missingness</li>
+              <li>IQR, Z-score &amp; MAD outliers</li>
+              <li>log1p &amp; full SVD PCA</li>
+              <li>t-SNE crime-mix embeddings</li>
+              <li>K-Means++ &amp; Ward clustering</li>
+              <li>Rules &amp; hypothesis tests</li>
+            </ul>
+            <a href="./pages/process-overview.html" class="btn">Enter Data Lab →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: LIVE INTERACTIVE INDIA MAP PREVIEW -->
+    <section class="home-section home-section-alt" id="map-preview">
+      <div class="container">
+        <div class="section-kicker">02 · Live Geospatial Preview</div>
+        <h2 class="section-title">National crime distribution at a glance.</h2>
+        <p class="section-lead">Real NCRB recorded counts across all Indian states and UTs. Switch dataset or offence category, hover to inspect, or click any state to open its district map.</p>
+
+        <div class="preview-map-shell">
+          <div class="map-card">
+            <div class="map-header">
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <select id="pv-law" aria-label="Dataset and year">
+                  <option value="bns_2024" selected>BNS 2024 (Latest)</option>
+                  <option value="ipc_2023">IPC 2023</option>
+                  <option value="ipc_2022">IPC 2022</option>
+                  <option value="ipc_2021">IPC 2021</option>
+                  <option value="sll_2024">SLL 2024</option>
+                  <option value="sll_2023">SLL 2023</option>
+                </select>
+                <select id="pv-topic" aria-label="Crime category">
+                  <option value="total" selected>Total Recorded Crimes</option>
+                  <option value="women_child">Women &amp; Child Offences</option>
+                  <option value="theft">Theft (All Types)</option>
+                  <option value="murder">Murder</option>
+                  <option value="robbery">Robbery</option>
+                  <option value="kidnapping">Kidnapping &amp; Abduction</option>
+                  <option value="cheating_fraud">Cheating &amp; Fraud</option>
+                </select>
               </div>
+              <a href="./pages/explore.html" class="btn btn-primary" style="padding:5.5px 12px; font-size:12.2px;">Full District Explorer →</a>
             </div>
-            <div class="legend-swatches" id="legend-swatches"></div>
+            <div id="home-preview-map"></div>
+            <div class="map-legend">
+              <div class="legend-top-row">
+                <span id="pv-legend-caption" style="color:var(--text); font-weight:500;">Quantile choropleth · Click any state to open its districts</span>
+              </div>
+              <div class="legend-swatches" id="pv-legend-swatches"></div>
+            </div>
           </div>
-        </section>
 
-        <!-- Dynamic Right Panel (National / State / District summary) -->
-        <aside class="side-panel" id="side-panel">
-          <div class="snapshot-card">
-            <div class="ht-id">Loading</div>
-            <p>Loading verified NCRB boundaries and crime data…</p>
-          </div>
-        </aside>
+          <aside class="side-panel">
+            <div class="snapshot-card">
+              <div class="ht-id" id="pv-snap-label">National Snapshot</div>
+              <p id="pv-snap-text">Loading real NCRB state totals…</p>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:4px;">Highest-Volume States / UTs</h3>
+              <div class="card-sub">Click a state to jump straight into its district view</div>
+              <div class="peer-list" id="pv-top-states"></div>
+            </div>
+          </aside>
+        </div>
       </div>
+    </section>
 
-      <!-- Expanded District / State Deep-Dive Charts -->
-      <div id="detail-section" class="section-spacer"></div>
-      <div id="unmapped-section" class="section-spacer"></div>
-      <div id="error-container"></div>
-    </main>
-  </div>
+    <!-- SECTION C: ANALYTICAL PIPELINE -->
+    <section class="home-section">
+      <div class="container">
+        <div class="section-kicker">03 · Analytical Pipeline</div>
+        <h2 class="section-title">How raw NCRB tables become verifiable insight.</h2>
+        <p class="section-lead">Every chart and statistical test runs on reproducible scripts over verified 2021–2024 district fragments.</p>
+
+        <div class="pipeline-track">
+          <div class="pipeline-step">
+            <div class="pipeline-num">STAGE 01</div>
+            <h3>Data Preprocessing</h3>
+            <p>Header alignment, unit-type separation, duplicate checks, and explicit MCAR/MAR/MNAR missingness audits.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-num">STAGE 02</div>
+            <h3>Dimensionality Reduction</h3>
+            <p><code>log1p</code> skew reduction, full SVD PCA variance spectrum, and separate per-law-family t-SNE embeddings.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-num">STAGE 03</div>
+            <h3>Clustering</h3>
+            <p>K-Means++ across <em>k</em> = 2…10 with Silhouette/DB/CH evaluation, paired with corrected Ward ΔSSE linkage.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-num">STAGE 04</div>
+            <h3>Pattern Mining</h3>
+            <p>District-level Support, Confidence, and Lift rules excluding parent totals to prevent tautologies.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-num">STAGE 05</div>
+            <h3>Statistical Inference</h3>
+            <p>Formal hypothesis tests (HT-01 to HT-05) with non-parametric fallbacks and Benjamini–Hochberg FDR correction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION D: DATA TRANSPARENCY -->
+    <section class="home-section home-section-alt">
+      <div class="container">
+        <div class="section-kicker">04 · Responsible Interpretation</div>
+        <h2 class="section-title">Built for clarity, not sensationalism.</h2>
+        <div class="safeguards-grid">
+          <div class="safeguard-item">
+            <h4>NCRB recorded counts only</h4>
+            <p>Figures represent police-registered FIRs published by the National Crime Records Bureau, not total unrecorded crime.</p>
+          </div>
+          <div class="safeguard-item">
+            <h4>IPC and BNS kept separate</h4>
+            <p>Because India transitioned from IPC to BNS in 2024, 2023 and 2024 totals are never plotted as one continuous trend.</p>
+          </div>
+          <div class="safeguard-item">
+            <h4>No fabricated statistics</h4>
+            <p>Every number, chart, and test decision comes directly from verified project outputs. Blocked tests remain explicitly marked.</p>
+          </div>
+          <div class="safeguard-item">
+            <h4>No safety scores</h4>
+            <p>Without annual district resident population denominators, CrimeScope never computes crime rates per lakh or ranks districts "safe".</p>
+          </div>
+          <div class="safeguard-item">
+            <h4>Missing values stay visible</h4>
+            <p>Explicit zeros remain zero; blank source cells are audited transparently rather than silently replaced with zero.</p>
+          </div>
+          <div class="safeguard-item">
+            <h4>Clusters are descriptive profiles</h4>
+            <p>K-Means and Ward groupings summarize similarities in recorded offence mix — they do not measure risk or causation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION E: METHODOLOGY & DATA LAB INDEX -->
+    <section class="home-section" style="border-bottom:none;">
+      <div class="container">
+        <div class="section-kicker">05 · Research Index</div>
+        <h2 class="section-title">Explore the Data Lab modules.</h2>
+        <div class="method-links-grid">
+          <a href="./pages/data-quality.html" class="method-link-card">
+            <span class="method-link-tag">Audit</span>
+            <span class="method-link-title">Data Quality</span>
+            <span class="method-link-desc">Missingness, duplicates &amp; unit filtering</span>
+          </a>
+          <a href="./pages/anomalies.html" class="method-link-card">
+            <span class="method-link-tag">Cleaning</span>
+            <span class="method-link-title">Outlier Detection</span>
+            <span class="method-link-desc">IQR, Z-score &amp; log1p-MAD comparison</span>
+          </a>
+          <a href="./pages/transformations.html" class="method-link-card">
+            <span class="method-link-tag">Scaling</span>
+            <span class="method-link-title">log1p &amp; PCA</span>
+            <span class="method-link-desc">Skewness &amp; full explained variance</span>
+          </a>
+          <a href="./pages/tsne.html" class="method-link-card">
+            <span class="method-link-tag">Embedding</span>
+            <span class="method-link-title">t-SNE Explorer</span>
+            <span class="method-link-desc">6,708 district-year crime profiles</span>
+          </a>
+          <a href="./pages/clustering.html" class="method-link-card">
+            <span class="method-link-tag">Unsupervised</span>
+            <span class="method-link-title">Clustering</span>
+            <span class="method-link-desc">K-Means++ (k=2…10) &amp; Ward ΔSSE</span>
+          </a>
+          <a href="./pages/association-rules.html" class="method-link-card">
+            <span class="method-link-tag">Mining</span>
+            <span class="method-link-title">Association Rules</span>
+            <span class="method-link-desc">Support, confidence &amp; lift patterns</span>
+          </a>
+          <a href="./pages/hypothesis-testing.html" class="method-link-card">
+            <span class="method-link-tag">Inference</span>
+            <span class="method-link-title">Hypothesis Tests</span>
+            <span class="method-link-desc">HT-01 to HT-05 with BH-FDR</span>
+          </a>
+          <a href="./pages/methodology.html" class="method-link-card">
+            <span class="method-link-tag">Reference</span>
+            <span class="method-link-title">Methodology</span>
+            <span class="method-link-desc">Sources, equations &amp; limitations</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script>
     window.addEventListener("DOMContentLoaded", async () => {
-      CrimeScopeUI.mountSidebar("explorer");
+      CrimeScopeUI.mountShell("home");
 
-      // MapChart-grade discrete 6-step sequential palettes (high visual separation!)
-      const PALETTES = {
-        heat:    ["#fef3c7", "#fde047", "#fb923c", "#f97316", "#dc2626", "#7f1d1d"], // Amber -> Crimson (classic crime intensity)
-        ocean:   ["#e0f2fe", "#93c5fd", "#60a5fa", "#2563eb", "#1d4ed8", "#1e3a8a"], // Crisp MapChart blue
-        emerald: ["#e6f4f1", "#99d5cc", "#4fb3a5", "#0f766e", "#115e59", "#134e4a"], // Clean editorial teal
-      };
-      let activePalette = "heat";
-
+      const RAMP = ["#F3E4D7", "#E5C1A6", "#D99A79", "#C66A43", "#A94025", "#6E2312"];
       const fmtCompact = (n) => {
         if (!Number.isFinite(n)) return "0";
         if (n >= 100000) return `${(n / 100000).toFixed(n >= 1000000 ? 1 : 2)}L`;
         if (n >= 1000) return `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k`;
         return String(Math.round(n));
       };
-
-      // Quantile-based discrete bins so low/mid/high regions are clearly distinguishable
-      const buildQuantileScale = (rawVals) => {
+      const buildScale = (rawVals) => {
         const vals = rawVals.filter(v => Number.isFinite(v) && v > 0).sort((a, b) => a - b);
-        const colors = PALETTES[activePalette];
-        if (!vals.length) {
-          return { cuts: [0], color: () => "#e2e8f0", labels: [{ color: "#e2e8f0", text: "No data" }] };
-        }
-        const q = (p) => {
-          const idx = Math.min(vals.length - 1, Math.max(0, Math.floor(p * (vals.length - 1))));
-          return vals[idx];
-        };
-        const rawCuts = [q(0.18), q(0.36), q(0.55), q(0.74), q(0.90)];
-        // Deduplicate ascending breakpoints cleanly
+        if (!vals.length) return { color: () => "#E5E0D6", labels: [] };
+        const q = (p) => vals[Math.min(vals.length - 1, Math.max(0, Math.floor(p * (vals.length - 1))))];
         const cuts = [];
-        for (const c of rawCuts) {
+        for (const c of [q(0.18), q(0.36), q(0.55), q(0.74), q(0.90)]) {
           if (!cuts.length || c > cuts[cuts.length - 1]) cuts.push(c);
         }
-        const activeColors = colors.slice(0, cuts.length + 1);
+        const cols = RAMP.slice(0, cuts.length + 1);
         const color = (v) => {
-          if (!Number.isFinite(v) || v <= 0) return "#f1f5f9";
-          for (let i = 0; i < cuts.length; i++) {
-            if (v <= cuts[i]) return activeColors[i];
-          }
-          return activeColors[activeColors.length - 1];
+          if (!Number.isFinite(v) || v <= 0) return "#EDE8DD";
+          for (let i = 0; i < cuts.length; i++) if (v <= cuts[i]) return cols[i];
+          return cols[cols.length - 1];
         };
-        const labels = activeColors.map((col, i) => {
-          if (i === 0) return { color: col, text: `≤ ${fmtCompact(cuts[0])}` };
-          if (i === cuts.length) return { color: col, text: `> ${fmtCompact(cuts[cuts.length - 1])}` };
-          return { color: col, text: `${fmtCompact(cuts[i - 1])}–${fmtCompact(cuts[i])}` };
-        });
-        return { cuts, color, labels };
-      };
-
-      const renderLegend = (scale, caption) => {
-        document.getElementById("legend-caption").textContent = caption;
-        document.getElementById("legend-swatches").innerHTML =
-          scale.labels.map(l => `<span class="legend-item"><span class="legend-swatch" style="background:${l.color};"></span>${l.text}</span>`).join("") +
-          `<span class="legend-item"><span class="legend-swatch" style="background:#e2e8f0;"></span>Unmapped / 0</span>`;
-      };
-
-      const loadJsonPath = async (url) => {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error(`Failed to load ${url} (${res.status})`);
-        return await res.json();
+        const labels = cols.map((col, i) => ({
+          color: col,
+          text: i === 0 ? `≤ ${fmtCompact(cuts[0])}` : i === cols.length - 1 ? `> ${fmtCompact(cuts[cuts.length - 1])}` : `${fmtCompact(cuts[i - 1])}–${fmtCompact(cuts[i])}`,
+        }));
+        return { color, labels };
       };
 
       try {
         const [indexData, statesGeo] = await Promise.all([
-          loadJsonPath("../analysis/output/explorer/index.json").catch(() => loadJsonPath("./analysis/output/explorer/index.json")),
-          loadJsonPath("../analysis/output/explorer/india_states.geojson").catch(() => loadJsonPath("./analysis/output/explorer/india_states.geojson")),
+          fetch("../analysis/output/explorer/index.json").then(r => r.ok ? r.json() : fetch("./analysis/output/explorer/index.json").then(x => x.json())),
+          fetch("../analysis/output/explorer/india_states.geojson").then(r => r.ok ? r.json() : fetch("./analysis/output/explorer/india_states.geojson").then(x => x.json())),
         ]);
 
+        // Populate hero stats from actual loaded data
+        document.getElementById("stat-states").textContent = CrimeScopeAPI.fmtNum(indexData.total_states);
+        document.getElementById("stat-districts").textContent = CrimeScopeAPI.fmtNum(indexData.total_districts);
+
         const statesBySlug = Object.fromEntries(indexData.states.map(s => [s.state_slug, s]));
-        const districtsByKey = Object.fromEntries(indexData.districts.map(d => [d.geo_key, d]));
-        const districtsByState = {};
-        for (const d of indexData.districts) {
-          (districtsByState[d.state_slug] ||= []).push(d);
-        }
-        const stateGeoCache = {};
-        const getStateGeo = async (slug) => {
-          if (stateGeoCache[slug]) return stateGeoCache[slug];
-          const data = await loadJsonPath(`../analysis/output/explorer/geo/${slug}.geojson`)
-            .catch(() => loadJsonPath(`./analysis/output/explorer/geo/${slug}.geojson`))
-            .catch(() => ({ type: "FeatureCollection", features: [] }));
-          stateGeoCache[slug] = data;
-          return data;
+        const map = L.map("home-preview-map", {
+          preferCanvas: false, zoomControl: true, scrollWheelZoom: false,
+          zoomSnap: 0.1, zoomDelta: 0.5, attributionControl: false, minZoom: 3.6, maxZoom: 7,
+        }).setView([22.6, 80.5], 4.4);
+
+        const selLaw = document.getElementById("pv-law");
+        const selTopic = document.getElementById("pv-topic");
+        let layer = null;
+
+        const valOf = (st) => {
+          if (!st) return 0;
+          if (selLaw.value === "bns_2024" && selTopic.value !== "total" && st.topics) return Number(st.topics[selTopic.value] || 0);
+          return Number(st[selLaw.value] || 0);
         };
-        const stateDetailCache = {};
-        const getStateDetail = async (slug) => {
-          if (stateDetailCache[slug]) return stateDetailCache[slug];
-          const url = `./analysis/output/explorer/states/${slug}.json`;
-          const data = await loadJsonPath(url);
-          stateDetailCache[slug] = data;
-          return data;
+        const labelOf = () => {
+          if (selLaw.value === "bns_2024" && selTopic.value !== "total") return `${selTopic.options[selTopic.selectedIndex].text} (BNS 2024)`;
+          return selLaw.options[selLaw.selectedIndex].text;
         };
 
-        // App State
-        let level = "india"; // "india" | "state" | "district"
-        let activeStateSlug = null;
-        let activeGeoKey = null;
-        let activeLawYear = "bns_2024";
-        let activeTopic = "total";
-        let activeLens = "all"; // inside district view
-        let currentLayer = null;
-        let stateOutlineLayer = null;
+        const render = () => {
+          selTopic.disabled = selLaw.value !== "bns_2024";
+          const scale = buildScale(indexData.states.map(valOf));
+          document.getElementById("pv-legend-caption").textContent = `${labelOf()} · Quantile scale`;
+          document.getElementById("pv-legend-swatches").innerHTML = scale.labels.map(l =>
+            `<span class="legend-item"><span class="legend-swatch" style="background:${l.color};"></span>${l.text}</span>`
+          ).join("");
 
-        // Leaflet map with crisp SVG renderer & silky fractional zoom
-        const map = L.map("india-map", {
-          preferCanvas: false,
-          zoomControl: true,
-          scrollWheelZoom: true,
-          wheelPxPerZoomLevel: 120,
-          zoomSnap: 0.1,
-          zoomDelta: 0.5,
-          attributionControl: false,
-          minZoom: 3.5,
-          maxZoom: 11,
-        }).setView([22.6, 80.5], 4.6);
-
-        const smoothFit = (bounds, opts = {}) => {
-          map.flyToBounds(bounds, Object.assign({ padding: [26, 26], duration: 0.65, easeLinearity: 0.25 }, opts));
-        };
-        window.addEventListener("resize", () => {
-          map.invalidateSize();
-        });
-
-        const elLaw = document.getElementById("law-year-select");
-        const elTopic = document.getElementById("topic-select");
-        const elBread = document.getElementById("map-breadcrumb");
-        const elBack = document.getElementById("btn-step-back");
-        const elReset = document.getElementById("btn-reset-india");
-        const elPanel = document.getElementById("side-panel");
-        const elDetail = document.getElementById("detail-section");
-        const elUnmapped = document.getElementById("unmapped-section");
-        const elSearch = document.getElementById("global-search");
-        const elResults = document.getElementById("search-results");
-
-        const metricValue = (rec) => {
-          if (!rec) return 0;
-          if (activeLawYear === "bns_2024" && activeTopic !== "total" && rec.topics) {
-            return Number(rec.topics[activeTopic] || 0);
-          }
-          return Number(rec[activeLawYear] || 0);
-        };
-        const metricLabel = () => {
-          if (activeLawYear === "bns_2024" && activeTopic !== "total") {
-            return `${indexData.topic_labels[activeTopic]} (BNS 2024)`;
-          }
-          return elLaw.options[elLaw.selectedIndex].text;
-        };
-        const trendBadgeHtml = (badge, pct) => {
-          if (badge === "Rising") return `<span class="badge badge-rising">▲ Rising ${pct > 0 ? "+" : ""}${pct}% (2021–23)</span>`;
-          if (badge === "Falling") return `<span class="badge badge-falling">▼ Falling ${pct}% (2021–23)</span>`;
-          if (badge === "Stable") return `<span class="badge badge-stable">● Stable ${pct > 0 ? "+" : ""}${pct}% (2021–23)</span>`;
-          return `<span class="badge badge-fail">New / Unmatched 2021–23</span>`;
-        };
-
-        const updateHash = () => {
-          const params = new URLSearchParams();
-          params.set("law", activeLawYear);
-          if (activeTopic !== "total") params.set("topic", activeTopic);
-          if (activeStateSlug) params.set("state", activeStateSlug);
-          if (activeGeoKey) params.set("district", activeGeoKey);
-          history.replaceState(null, "", `#${params.toString()}`);
-        };
-
-        const renderQuickChips = () => {
-          const saved = CrimeScopeUI.getBookmarks();
-          const defaults = [
-            { label: "Delhi", state: "delhi", key: "delhi|north west" },
-            { label: "Pune", state: "maharashtra", key: "maharashtra|pune" },
-            { label: "Bengaluru Urban", state: "karnataka", key: "karnataka|bengaluru urban" },
-            { label: "Jaipur", state: "rajasthan", key: "rajasthan|jaipur" },
-            { label: "Chennai", state: "tamil_nadu", key: "tamil nadu|chennai" },
-            { label: "Lucknow", state: "uttar_pradesh", key: "uttar pradesh|lucknow" },
-          ].filter(c => districtsByKey[c.key]);
-
-          let html = "";
-          if (saved.length) {
-            html += `<span style="font-size:11.5px;font-weight:600;color:var(--text-muted);">Saved:</span>`;
-            html += saved.map(b => `<button type="button" class="chip chip-star" data-state="${b.state_slug}" data-key="${b.geo_key}">★ ${CrimeScopeAPI.escapeHtml(b.district)}</button>`).join("");
-          }
-          html += `<span style="font-size:11.5px;font-weight:600;color:var(--text-muted);margin-left:${saved.length ? "8px" : "0"};">Quick jump:</span>`;
-          html += defaults.map(c => `<button type="button" class="chip" data-state="${c.state}" data-key="${c.key}">${CrimeScopeAPI.escapeHtml(c.label)}</button>`).join("");
-          const row = document.getElementById("quick-chips");
-          row.innerHTML = html;
-          row.querySelectorAll("button").forEach(btn => {
-            btn.addEventListener("click", () => openDistrict(btn.dataset.state, btn.dataset.key));
-          });
-        };
-
-        const clearLayers = () => {
-          if (currentLayer) { map.removeLayer(currentLayer); currentLayer = null; }
-          if (stateOutlineLayer) { map.removeLayer(stateOutlineLayer); stateOutlineLayer = null; }
-        };
-
-        const updateBreadcrumb = () => {
-          let html = `<button type="button" id="bc-india">India</button>`;
-          if (activeStateSlug && statesBySlug[activeStateSlug]) {
-            const st = statesBySlug[activeStateSlug];
-            if (level === "state") {
-              html += ` <span>/</span> <span class="current">${CrimeScopeAPI.escapeHtml(st.state)}</span>`;
-            } else {
-              html += ` <span>/</span> <button type="button" id="bc-state">${CrimeScopeAPI.escapeHtml(st.state)}</button>`;
-            }
-          }
-          if (level === "district" && activeGeoKey && districtsByKey[activeGeoKey]) {
-            html += ` <span>/</span> <span class="current">${CrimeScopeAPI.escapeHtml(districtsByKey[activeGeoKey].district)}</span>`;
-          }
-          elBread.innerHTML = html;
-          const b1 = document.getElementById("bc-india");
-          if (b1) b1.addEventListener("click", openIndia);
-          const b2 = document.getElementById("bc-state");
-          if (b2) b2.addEventListener("click", () => openState(activeStateSlug));
-          elBack.style.display = level === "india" ? "none" : "inline-flex";
-        };
-
-        // === LEVEL 1: INDIA MAP ===
-        const openIndia = () => {
-          level = "india";
-          activeStateSlug = null;
-          activeGeoKey = null;
-          updateHash();
-          updateBreadcrumb();
-          clearLayers();
-          elDetail.innerHTML = "";
-          elUnmapped.innerHTML = "";
-
-          const scale = buildQuantileScale(indexData.states.map(s => metricValue(s)));
-          renderLegend(scale, `${metricLabel()} · Quantile scale (click any state to view districts)`);
-          const isDark = CrimeScopeUI.getTheme() === "dark";
-          const borderCol = isDark ? "#0f172a" : "#ffffff";
-
-          currentLayer = L.geoJSON(statesGeo, {
-            style: (feat) => {
-              const st = statesBySlug[feat.properties.state_slug];
-              return {
-                fillColor: st ? scale.color(metricValue(st)) : "#e2e8f0",
-                weight: 1.0,
-                color: borderCol,
-                fillOpacity: 0.94,
-              };
+          if (layer) map.removeLayer(layer);
+          layer = L.geoJSON(statesGeo, {
+            style: (f) => {
+              const st = statesBySlug[f.properties.state_slug];
+              return { fillColor: st ? scale.color(valOf(st)) : "#E5E0D6", weight: 0.9, color: "#FFFFFF", fillOpacity: 0.95 };
             },
-            onEachFeature: (feat, layer) => {
-              const slug = feat.properties.state_slug;
+            onEachFeature: (f, l) => {
+              const slug = f.properties.state_slug;
               const st = statesBySlug[slug];
-              const name = st ? st.state : feat.properties.name;
-              const tip = st
-                ? `<b>${CrimeScopeAPI.escapeHtml(name)}</b><br>${metricLabel()}: <b>${CrimeScopeAPI.fmtNum(metricValue(st))}</b><br>${st.n_districts} admin districts · Click to zoom in`
-                : `<b>${CrimeScopeAPI.escapeHtml(name)}</b>`;
-              layer.bindTooltip(tip, { className: "cs-tooltip", sticky: true });
-              layer.on({
-                mouseover: (e) => { e.target.setStyle({ weight: 2.2, color: isDark ? "#f8fafc" : "#0f172a", fillOpacity: 1 }); e.target.bringToFront(); },
-                mouseout: (e) => { currentLayer.resetStyle(e.target); },
-                click: () => { if (st) openState(slug); },
+              if (!st) return;
+              l.bindTooltip(`<b>${CrimeScopeAPI.escapeHtml(st.state)}</b><br>${labelOf()}: <b>${CrimeScopeAPI.fmtNum(valOf(st))}</b><br>Click to explore districts`, { className: "cs-tooltip", sticky: true });
+              l.on({
+                mouseover: (e) => { e.target.setStyle({ weight: 2, color: "#24211E", fillOpacity: 1 }); e.target.bringToFront(); },
+                mouseout: (e) => { layer.resetStyle(e.target); },
+                click: () => { window.location.href = `./pages/explore.html#law=${selLaw.value}&state=${slug}`; },
               });
             },
           }).addTo(map);
-          smoothFit(currentLayer.getBounds(), { padding: [18, 18], duration: 0.6 });
+          map.fitBounds(layer.getBounds(), { padding: [14, 14] });
 
-          // National side panel
-          const natTotal = indexData.states.reduce((a, s) => a + metricValue(s), 0);
-          const topSt = [...indexData.states].sort((a, b) => metricValue(b) - metricValue(a)).slice(0, 8);
-          elPanel.innerHTML = `
-            <div class="snapshot-card">
-              <div class="ht-id">National Snapshot · ${CrimeScopeAPI.escapeHtml(metricLabel())}</div>
-              <p>Across <strong>${indexData.total_states} states/UTs</strong> and <strong>${indexData.total_districts} administrative districts</strong>, NCRB recorded <strong>${CrimeScopeAPI.fmtNum(natTotal)}</strong> cases. Click any state on the map to zoom in and explore its districts.</p>
-            </div>
-            <div class="card">
-              <h2>Top States / UTs</h2>
-              <div class="card-sub">Click any row to open its district map</div>
-              <div class="peer-list">
-                ${topSt.map((s, i) => `
-                  <div class="peer-item" style="cursor:pointer;" data-open-state="${s.state_slug}">
-                    <span><b>#${i + 1}</b> ${CrimeScopeAPI.escapeHtml(s.state)} <span class="muted">(${s.n_districts} dist.)</span></span>
-                    <span class="num" style="font-weight:700;color:var(--accent);">${CrimeScopeAPI.fmtNum(metricValue(s))}</span>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-            <div class="callout" style="margin:0;">
-              <strong>Note:</strong> Higher case counts often reflect larger population and stronger reporting — not necessarily higher personal risk.
-            </div>
-          `;
-          elPanel.querySelectorAll("[data-open-state]").forEach(el => {
-            el.addEventListener("click", () => openState(el.dataset.openState));
-          });
+          const total = indexData.states.reduce((a, s) => a + valOf(s), 0);
+          document.getElementById("pv-snap-label").textContent = `National Snapshot · ${labelOf()}`;
+          document.getElementById("pv-snap-text").innerHTML = `NCRB recorded <strong>${CrimeScopeAPI.fmtNum(total)}</strong> cases across <strong>${indexData.total_states} states/UTs</strong> and <strong>${indexData.total_districts} administrative districts</strong>.`;
+
+          const top = [...indexData.states].sort((a, b) => valOf(b) - valOf(a)).slice(0, 6);
+          document.getElementById("pv-top-states").innerHTML = top.map((s, i) => `
+            <a class="peer-item" href="./pages/explore.html#law=${selLaw.value}&state=${s.state_slug}" style="color:inherit;text-decoration:none;">
+              <span><b>#${i + 1}</b> ${CrimeScopeAPI.escapeHtml(s.state)}</span>
+              <span class="num" style="color:var(--accent);font-weight:600;">${CrimeScopeAPI.fmtNum(valOf(s))}</span>
+            </a>
+          `).join("");
         };
 
-        // === LEVEL 2: HIGHLIGHTED STATE WITH ULTRA-SHARP DISTRICTS ===
-        const openState = async (slug, focusGeoKey = null) => {
-          const st = statesBySlug[slug];
-          if (!st) return;
-          level = focusGeoKey ? "district" : "state";
-          activeStateSlug = slug;
-          activeGeoKey = focusGeoKey;
-          updateHash();
-          updateBreadcrumb();
-          clearLayers();
-
-          const stDistricts = districtsByState[slug] || [];
-          const scale = buildQuantileScale(stDistricts.map(d => metricValue(d)));
-          renderLegend(scale, `${st.state} · ${metricLabel()} · Click a district to zoom in`);
-          const isDark = CrimeScopeUI.getTheme() === "dark";
-          const borderCol = isDark ? "#0f172a" : "#ffffff";
-
-          // Lazy-load ultra-sharp district polygons for this state only (no mismatched state ghost outline!)
-          const stateDistGeo = await getStateGeo(slug);
-          const distFeats = stateDistGeo.features || [];
-
-          if (distFeats.length) {
-            currentLayer = L.geoJSON({ type: "FeatureCollection", features: distFeats }, {
-              style: (feat) => {
-                const rec = feat.properties.geo_key ? districtsByKey[feat.properties.geo_key] : null;
-                const isSelected = focusGeoKey && feat.properties.geo_key === focusGeoKey;
-                return {
-                  fillColor: rec ? scale.color(metricValue(rec)) : "#e2e8f0",
-                  weight: isSelected ? 2.4 : 0.9,
-                  color: isSelected ? (isDark ? "#f8fafc" : "#171715") : borderCol,
-                  fillOpacity: isSelected ? 1.0 : 0.93,
-                };
-              },
-              onEachFeature: (feat, layer) => {
-                const gk = feat.properties.geo_key;
-                const rec = gk ? districtsByKey[gk] : null;
-                const label = rec ? rec.district : feat.properties.district;
-                const tip = rec
-                  ? `<b>${CrimeScopeAPI.escapeHtml(label)}</b><br>${metricLabel()}: <b>${CrimeScopeAPI.fmtNum(metricValue(rec))}</b><br>State Rank: #${rec.state_rank} of ${rec.state_district_count}`
-                  : `<b>${CrimeScopeAPI.escapeHtml(label)}</b><br><span style="opacity:0.8;">No analysis done for this district · Click for details</span>`;
-                layer.bindTooltip(tip, { className: "cs-tooltip", sticky: true });
-                layer.on({
-                  mouseover: (e) => { e.target.setStyle({ weight: 2.2, color: isDark ? "#f8fafc" : "#171715", fillOpacity: 1 }); e.target.bringToFront(); },
-                  mouseout: (e) => { currentLayer.resetStyle(e.target); },
-                  click: () => {
-                    if (rec) {
-                      openDistrict(slug, gk);
-                    } else {
-                      // Zoom into the district and clearly show that no analysis is available
-                      smoothFit(layer.getBounds(), { padding: [54, 54], maxZoom: 10, duration: 0.7 });
-                      layer.bringToFront();
-                      elBread.innerHTML = `<button type="button" id="bc-india">India</button> <span>/</span> <button type="button" id="bc-state">${CrimeScopeAPI.escapeHtml(st.state)}</button> <span>/</span> <span class="current">${CrimeScopeAPI.escapeHtml(label)}</span>`;
-                      document.getElementById("bc-india").addEventListener("click", openIndia);
-                      document.getElementById("bc-state").addEventListener("click", () => openState(slug));
-                      elDetail.innerHTML = "";
-                      elPanel.innerHTML = `
-                        <div class="snapshot-card" style="border-top-color:var(--warn);">
-                          <div class="ht-id" style="color:var(--warn);">${CrimeScopeAPI.escapeHtml(st.state)} · Boundary Only</div>
-                          <h2 style="margin:6px 0 4px; font-size:21px;">${CrimeScopeAPI.escapeHtml(label)}</h2>
-                          <p><strong>No analysis is available for this district in this project.</strong></p>
-                          <p style="margin-top:8px;">This geographic boundary is drawn for completeness, but there is no matching 2024 NCRB administrative-district record (it may be reported under a police commissionerate, a combined unit, or a different administrative name).</p>
-                          <div class="panel-actions">
-                            <button type="button" class="btn btn-primary" id="btn-back-state">Back to ${CrimeScopeAPI.escapeHtml(st.state)}</button>
-                            <button type="button" class="btn" id="btn-back-india">India Map</button>
-                          </div>
-                        </div>
-                      `;
-                      document.getElementById("btn-back-state").addEventListener("click", () => openState(slug));
-                      document.getElementById("btn-back-india").addEventListener("click", openIndia);
-                    }
-                  },
-                });
-              },
-            }).addTo(map);
-          } else {
-            // Fallback to state outline only if no district polygon exists
-            const stFeat = statesGeo.features.find(f => f.properties.state_slug === slug);
-            if (stFeat) {
-              stateOutlineLayer = L.geoJSON(stFeat, {
-                style: { fillColor: isDark ? "#1e293b" : "#f1f5f9", fillOpacity: 0.65, color: isDark ? "#4db6a9" : "#0f5c54", weight: 1.6 },
-              }).addTo(map);
-            }
-          }
-
-          if (focusGeoKey && currentLayer) {
-            let zoomed = false;
-            currentLayer.eachLayer(layer => {
-              if (layer.feature.properties.geo_key === focusGeoKey) {
-                layer.bringToFront();
-                smoothFit(layer.getBounds(), { padding: [54, 54], maxZoom: 10, duration: 0.7 });
-                zoomed = true;
-              }
-            });
-            if (!zoomed) smoothFit(currentLayer.getBounds(), { padding: [26, 26] });
-          } else if (currentLayer) {
-            smoothFit(currentLayer.getBounds(), { padding: [28, 28], duration: 0.65 });
-          } else if (stateOutlineLayer) {
-            smoothFit(stateOutlineLayer.getBounds(), { padding: [28, 28], duration: 0.65 });
-          }
-
-          // Unmapped / newly split districts inside this state
-          const unmapped = stDistricts.filter(d => !d.has_polygon).sort((a, b) => metricValue(b) - metricValue(a));
-          if (unmapped.length) {
-            elUnmapped.innerHTML = `
-              <div class="card">
-                <h3>All ${unmapped.length} Additional / Newly Split Districts in ${CrimeScopeAPI.escapeHtml(st.state)}</h3>
-                <div class="card-sub">These NCRB districts are newer or renamed relative to the base boundary file. Every single one is clickable for full crime stats:</div>
-                <div class="district-pill-list">
-                  ${unmapped.map(d => `<button type="button" class="chip" data-pick-dist="${d.geo_key}">${CrimeScopeAPI.escapeHtml(d.district)} (${CrimeScopeAPI.fmtNum(metricValue(d))})</button>`).join("")}
-                </div>
-              </div>
-            `;
-            elUnmapped.querySelectorAll("[data-pick-dist]").forEach(btn => {
-              btn.addEventListener("click", () => openDistrict(slug, btn.dataset.pickDist));
-            });
-          } else {
-            elUnmapped.innerHTML = "";
-          }
-
-          if (!focusGeoKey) {
-            // Render State Summary panel
-            const sorted = [...stDistricts].sort((a, b) => metricValue(b) - metricValue(a));
-            const stSum = sorted.reduce((a, d) => a + metricValue(d), 0);
-            elDetail.innerHTML = "";
-            elPanel.innerHTML = `
-              <div class="snapshot-card">
-                <div class="ht-id">State Overview · ${CrimeScopeAPI.escapeHtml(metricLabel())}</div>
-                <p><strong>${CrimeScopeAPI.escapeHtml(st.state)}</strong> recorded <strong>${CrimeScopeAPI.fmtNum(stSum)}</strong> cases across <strong>${st.n_districts} administrative districts</strong> (median district: <strong>${CrimeScopeAPI.fmtNum(st.median_district)}</strong> in BNS 2024). Highest: <strong>${CrimeScopeAPI.escapeHtml(sorted[0]?.district || "—")}</strong>.</p>
-              </div>
-              <div class="card">
-                <h2>Top 10 Districts in ${CrimeScopeAPI.escapeHtml(st.state)}</h2>
-                <div class="card-sub">Click any district to zoom in and open its full profile</div>
-                <div class="peer-list">
-                  ${sorted.slice(0, 10).map((d, i) => `
-                    <div class="peer-item" style="cursor:pointer;" data-pick-dist="${d.geo_key}">
-                      <span><b>#${i + 1}</b> ${CrimeScopeAPI.escapeHtml(d.district)} ${d.has_polygon ? "" : '<span class="muted" style="font-size:10.5px;">(no polygon)</span>'}</span>
-                      <span class="num" style="font-weight:700;color:var(--accent);">${CrimeScopeAPI.fmtNum(metricValue(d))}</span>
-                    </div>
-                  `).join("")}
-                </div>
-              </div>
-            `;
-            elPanel.querySelectorAll("[data-pick-dist]").forEach(el => {
-              el.addEventListener("click", () => openDistrict(slug, el.dataset.pickDist));
-            });
-          }
-        };
-
-        // === LEVEL 3: DISTRICT PROFILE ===
-        const openDistrict = async (slug, geoKey) => {
-          await openState(slug, geoKey);
-          const rec = districtsByKey[geoKey];
-          if (!rec) return;
-
-          const detailMap = await getStateDetail(slug);
-          const d = detailMap[geoKey] || rec;
-          const saved = CrimeScopeUI.isBookmarked(geoKey);
-
-          elPanel.innerHTML = `
-            <div class="snapshot-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="ht-id">${CrimeScopeAPI.escapeHtml(d.state)} · District Profile</span>
-                ${trendBadgeHtml(d.trend_badge, d.change_21_23_pct)}
-              </div>
-              <h2 style="margin:6px 0 4px; font-size:21px;">${CrimeScopeAPI.escapeHtml(d.district)}</h2>
-              <p>
-                In <strong>BNS 2024</strong>, <strong>${CrimeScopeAPI.escapeHtml(d.district)}</strong> recorded <strong>${CrimeScopeAPI.fmtNum(d.bns_2024)}</strong> cases — ranked <strong>#${d.state_rank} of ${d.state_district_count}</strong> districts in ${CrimeScopeAPI.escapeHtml(d.state)}
-                (${d.ratio_to_median != null ? `<strong>${d.ratio_to_median}×</strong> the state median` : "state median unavailable"}).
-                Most common reported category: <strong>${CrimeScopeAPI.escapeHtml(d.top_category)}</strong>.
-                ${d.change_21_23_pct != null ? `Under IPC (2021–2023), cases changed by <strong>${d.change_21_23_pct > 0 ? "+" : ""}${d.change_21_23_pct}%</strong>.` : ""}
-              </p>
-              <div class="panel-actions">
-                <button type="button" class="btn ${saved ? "" : "btn-primary"}" id="btn-bookmark">${saved ? "★ Saved" : "☆ Save"}</button>
-                <a class="btn" href="./pages/compare-districts.html?a=${encodeURIComponent(geoKey)}">Compare</a>
-                <button type="button" class="btn" id="btn-share-link">Copy Link</button>
-                <button type="button" class="btn" id="btn-dl-dist">CSV</button>
-                <button type="button" class="btn" onclick="window.print()">Print</button>
-              </div>
-            </div>
-
-            <div class="grid grid-2">
-              <div class="kpi-card">
-                <div class="kpi-label">BNS 2024 Total</div>
-                <div class="kpi-value">${CrimeScopeAPI.fmtNum(d.bns_2024)}</div>
-                <div class="kpi-note">State median: ${CrimeScopeAPI.fmtNum(d.state_median)}</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">SLL 2024 Total</div>
-                <div class="kpi-value">${CrimeScopeAPI.fmtNum(d.sll_2024)}</div>
-                <div class="kpi-note">Special &amp; Local Laws</div>
-              </div>
-            </div>
-
-            <div class="card">
-              <h3>Most Similar Crime-Mix Districts</h3>
-              <div class="card-sub">Based on crime-category proportions (cosine similarity)</div>
-              <div class="peer-list">
-                ${(d.peers || []).map(p => `
-                  <div class="peer-item">
-                    <span><b>${CrimeScopeAPI.escapeHtml(p.district)}</b> <span class="muted">(${CrimeScopeAPI.escapeHtml(p.state)})</span></span>
-                    <div style="display:flex;gap:6px;align-items:center;">
-                      <span class="badge badge-teal">${Math.round(p.similarity * 100)}%</span>
-                      <button type="button" class="btn" data-peer-state="${p.state_slug}" data-peer-key="${p.geo_key}">View</button>
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          `;
-
-          document.getElementById("btn-bookmark").addEventListener("click", () => {
-            CrimeScopeUI.toggleBookmark({ geo_key: geoKey, district: d.district, state: d.state, state_slug: slug });
-            renderQuickChips();
-            openDistrict(slug, geoKey);
-          });
-          document.getElementById("btn-share-link").addEventListener("click", async () => {
-            try {
-              await navigator.clipboard.writeText(window.location.href);
-              CrimeScopeUI.toast("Shareable district link copied!");
-            } catch {
-              CrimeScopeUI.toast("Copy the URL from your address bar");
-            }
-          });
-          document.getElementById("btn-dl-dist").addEventListener("click", () => {
-            const rows = (d.top_categories || []).map(c => ({
-              state: d.state, district: d.district, year: 2024, law_family: "BNS",
-              section: c.section, category: c.name, legal_reference: c.legal, recorded_cases: c.value,
-            }));
-            CrimeScopeAPI.downloadCsv(`crimescope_${slug}_${d.district.toLowerCase().replace(/[^a-z0-9]+/g, "_")}.csv`, rows);
-            CrimeScopeUI.toast(`Downloaded ${d.district} CSV`);
-          });
-          elPanel.querySelectorAll("[data-peer-key]").forEach(btn => {
-            btn.addEventListener("click", () => openDistrict(btn.dataset.peerState, btn.dataset.peerKey));
-          });
-
-          // Deep-dive charts below map
-          elDetail.innerHTML = `
-            <div class="grid grid-2">
-              <section class="card">
-                <h2>Year-by-Year Trend (2021–2024)</h2>
-                <div class="card-sub">IPC (2021–2023) is plotted as a connected line. BNS (2024) is shown separately because the legal code changed.</div>
-                <div id="dist-trend-plot" class="plot-box" style="min-height:310px;"></div>
-              </section>
-              <section class="card">
-                <h2>Broad Crime-Type Breakdown (2024 BNS)</h2>
-                <div class="card-sub">Grouped by official NCRB major section</div>
-                <div id="dist-sec-plot" class="plot-box" style="min-height:310px;"></div>
-              </section>
-            </div>
-            <section class="card section-spacer">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                <div>
-                  <h2 style="margin:0;">Top Reported Crime Categories (2024 BNS)</h2>
-                  <div class="card-sub" style="margin:2px 0 0;">Readable offence labels (hover any bar for the official BNS/IPC section)</div>
-                </div>
-                <div class="chip-row" style="margin:0;" id="lens-chips">
-                  <button type="button" class="chip ${activeLens === "all" ? "active" : ""}" data-lens="all">All</button>
-                  <button type="button" class="chip ${activeLens === "women" ? "active" : ""}" data-lens="women">Women &amp; Child</button>
-                  <button type="button" class="chip ${activeLens === "property" ? "active" : ""}" data-lens="property">Property</button>
-                  <button type="button" class="chip ${activeLens === "body" ? "active" : ""}" data-lens="body">Human Body</button>
-                </div>
-              </div>
-              <div id="dist-cat-plot" class="plot-box" style="min-height:390px;"></div>
-            </section>
-            ${(d.unusual_high && d.unusual_high.length) ? `
-              <section class="card section-spacer">
-                <h2>Categories Well Above National Typical Range (≥3× Median)</h2>
-                <div class="card-sub">Factual comparison to the national district median (not a safety or error label).</div>
-                <div class="table-wrap">
-                  <table>
-                    <thead><tr><th>Category</th><th class="num">This District</th><th class="num">National Median</th><th class="num">Ratio</th></tr></thead>
-                    <tbody>
-                      ${d.unusual_high.map(u => `<tr><td>${CrimeScopeAPI.escapeHtml(u.name)}</td><td class="num">${CrimeScopeAPI.fmtNum(u.value)}</td><td class="num">${CrimeScopeAPI.fmtNum(u.national_median, 1)}</td><td class="num" style="font-weight:700;color:var(--warn);">${u.ratio}×</td></tr>`).join("")}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            ` : ""}
-          `;
-
-          // 1. Trend Plot
-          Plotly.newPlot("dist-trend-plot", [
-            { x: ["2021", "2022", "2023"], y: [d.ipc_2021, d.ipc_2022, d.ipc_2023], name: "IPC (2021–23)", type: "scatter", mode: "lines+markers", line: { color: "#0f766e", width: 2.5 }, marker: { size: 8 } },
-            { x: ["2024"], y: [d.bns_2024], name: "BNS (2024)", type: "bar", marker: { color: "#6d28d9" }, width: 0.45 },
-            { x: ["2021", "2022", "2023", "2024"], y: [d.sll_2021, d.sll_2022, d.sll_2023, d.sll_2024], name: "SLL (2021–24)", type: "scatter", mode: "lines+markers", line: { color: "#2563eb", width: 2, dash: "dot" }, marker: { size: 6 } },
-          ], CrimeScopeUI.mergeLayout({ height: 310, yaxis: { title: "Recorded Cases" }, legend: { orientation: "h", y: -0.22 } }), { responsive: true });
-
-          // 2. Section Breakdown
-          const secs = (d.sections || []).slice(0, 7).reverse();
-          Plotly.newPlot("dist-sec-plot", [{
-            y: secs.map(s => s.section.replace("Offences ", "")),
-            x: secs.map(s => s.value),
-            type: "bar",
-            orientation: "h",
-            marker: { color: "#2563eb" },
-          }], CrimeScopeUI.mergeLayout({ height: 310, margin: { t: 16, r: 20, b: 42, l: 170 }, xaxis: { title: "Cases (2024 BNS)" } }), { responsive: true });
-
-          // 3. Top Categories with topic lens
-          const drawCats = () => {
-            let list = d.top_categories || [];
-            if (activeLens === "women") list = list.filter(c => c.section.toLowerCase().includes("women"));
-            else if (activeLens === "property") list = list.filter(c => c.section.toLowerCase().includes("property"));
-            else if (activeLens === "body") list = list.filter(c => c.section.toLowerCase().includes("human body"));
-            const top = list.slice(0, 12).reverse();
-            if (!top.length) {
-              document.getElementById("dist-cat-plot").innerHTML = `<div class="loading">No categories recorded in this filter.</div>`;
-              return;
-            }
-            Plotly.newPlot("dist-cat-plot", [{
-              y: top.map(c => c.name),
-              x: top.map(c => c.value),
-              type: "bar",
-              orientation: "h",
-              marker: { color: "#0f766e" },
-              text: top.map(c => c.legal || c.section),
-              hovertemplate: "<b>%{y}</b><br>Cases: %{x:,.0f}<br>%{text}<extra></extra>",
-            }], CrimeScopeUI.mergeLayout({ height: Math.max(260, top.length * 30 + 60), margin: { t: 12, r: 26, b: 44, l: 215 }, xaxis: { title: "Recorded Cases (2024 BNS)" } }), { responsive: true });
-          };
-          drawCats();
-          elDetail.querySelectorAll("#lens-chips button").forEach(btn => {
-            btn.addEventListener("click", () => {
-              activeLens = btn.dataset.lens;
-              elDetail.querySelectorAll("#lens-chips button").forEach(b => b.classList.toggle("active", b === btn));
-              drawCats();
-            });
-          });
-        };
-
-        // Autocomplete global search
-        elSearch.addEventListener("input", () => {
-          const q = elSearch.value.trim().toLowerCase();
-          if (q.length < 2) { elResults.style.display = "none"; return; }
-          const stHits = indexData.states.filter(s => s.state.toLowerCase().includes(q)).slice(0, 4);
-          const dtHits = indexData.districts.filter(d => `${d.district} ${d.state}`.toLowerCase().includes(q)).slice(0, 10);
-          if (!stHits.length && !dtHits.length) {
-            elResults.innerHTML = `<div class="ac-item"><span class="muted">No matching state or district found.</span></div>`;
-            elResults.style.display = "block";
-            return;
-          }
-          elResults.innerHTML =
-            stHits.map(s => `<div class="ac-item" data-type="state" data-slug="${s.state_slug}"><span><b>${CrimeScopeAPI.escapeHtml(s.state)}</b> <span class="ac-sub">State / UT</span></span><span class="badge badge-blue">State</span></div>`).join("") +
-            dtHits.map(d => `<div class="ac-item" data-type="dist" data-slug="${d.state_slug}" data-key="${d.geo_key}"><span><b>${CrimeScopeAPI.escapeHtml(d.district)}</b> <span class="ac-sub">${CrimeScopeAPI.escapeHtml(d.state)}</span></span><span class="num">${CrimeScopeAPI.fmtNum(d.bns_2024)}</span></div>`).join("");
-          elResults.style.display = "block";
-          elResults.querySelectorAll(".ac-item").forEach(it => {
-            it.addEventListener("click", () => {
-              elResults.style.display = "none";
-              elSearch.value = "";
-              if (it.dataset.type === "state") openState(it.dataset.slug);
-              else if (it.dataset.type === "dist") openDistrict(it.dataset.slug, it.dataset.key);
-            });
-          });
-        });
-        document.addEventListener("click", (e) => {
-          if (!elSearch.contains(e.target) && !elResults.contains(e.target)) elResults.style.display = "none";
-        });
-
-        // Palette switcher + re-render borders cleanly on Light/Dark toggle
-        const rerenderCurrentView = () => {
-          if (level === "india") openIndia();
-          else if (level === "state") openState(activeStateSlug);
-          else openDistrict(activeStateSlug, activeGeoKey);
-        };
-        document.querySelectorAll("#palette-switcher .palette-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            activePalette = btn.dataset.pal;
-            document.querySelectorAll("#palette-switcher .palette-btn").forEach(b => b.classList.toggle("active", b === btn));
-            rerenderCurrentView();
-          });
-        });
-        window.addEventListener("crimescope-theme-change", rerenderCurrentView);
-
-        // Controls
-        elLaw.addEventListener("change", () => {
-          activeLawYear = elLaw.value;
-          elTopic.disabled = activeLawYear !== "bns_2024";
-          rerenderCurrentView();
-        });
-        elTopic.addEventListener("change", () => {
-          activeTopic = elTopic.value;
-          rerenderCurrentView();
-        });
-        elReset.addEventListener("click", openIndia);
-        elBack.addEventListener("click", () => {
-          if (level === "district") openState(activeStateSlug);
-          else openIndia();
-        });
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && (!document.getElementById("glossary-modal") || document.getElementById("glossary-modal").style.display === "none")) {
-            if (level === "district") openState(activeStateSlug);
-            else if (level === "state") openIndia();
-          }
-        });
-
-        // Restore URL hash state if shared
-        renderQuickChips();
-        const hp = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-        if (hp.get("law")) { activeLawYear = hp.get("law"); elLaw.value = activeLawYear; }
-        if (hp.get("topic")) { activeTopic = hp.get("topic"); elTopic.value = activeTopic; }
-        elTopic.disabled = activeLawYear !== "bns_2024";
-
-        if (hp.get("state") && hp.get("district") && districtsByKey[hp.get("district")]) {
-          openDistrict(hp.get("state"), hp.get("district"));
-        } else if (hp.get("state") && statesBySlug[hp.get("state")]) {
-          openState(hp.get("state"));
-        } else {
-          openIndia();
-        }
+        selLaw.addEventListener("change", render);
+        selTopic.addEventListener("change", render);
+        render();
       } catch (err) {
-        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+        document.getElementById("pv-snap-text").textContent = `Unable to load map preview: ${err.message}`;
       }
     });
   </script>

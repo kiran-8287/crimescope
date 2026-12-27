@@ -90,7 +90,7 @@
               <div class="ht-id" style="color:${idx === 0 ? "var(--accent)" : "var(--blue)"};">${CrimeScopeAPI.escapeHtml(d.state)}</div>
               <h2 style="margin:4px 0 6px;">${CrimeScopeAPI.escapeHtml(d.district)}</h2>
               <p><strong>${CrimeScopeAPI.fmtNum(d.bns_2024)}</strong> BNS 2024 cases · Rank <strong>#${d.state_rank}/${d.state_district_count}</strong> in state · Top: <strong>${CrimeScopeAPI.escapeHtml(d.top_category)}</strong></p>
-              <div class="panel-actions"><a class="btn" href="../index.html#state=${d.state_slug}&district=${encodeURIComponent(d.geo_key)}">View on Map</a></div>
+              <div class="panel-actions"><a class="btn" href="./explore.html#state=${d.state_slug}&district=${encodeURIComponent(d.geo_key)}">View on Map</a></div>
             </div>
           `).join("");
 
