@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>log1p &amp; PCA Transformations — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div class="page-eyebrow">Behind the Scenes · Feature Space</div>
+        <h1>log1p &amp; PCA</h1>
+        <p>Before-and-after skewness checks for log1p scaling alongside the full PCA variance spectrum, cumulative scree curve, and principal-component loadings.</p>
+      </header>
+
+      <div id="pca-kpis" class="grid grid-4"></div>
+
+      <section class="card section-spacer">
+        <h2>PCA Scree Plot &amp; Cumulative Explained Variance (First 30 Components)</h2>
+        <div class="card-sub">Full component spectrum showing how many principal components are needed to retain 70%, 80%, 90%, and 95% of variance.</div>
+        <div id="plot-scree" class="plot-box"></div>
+      </section>
+
+      <div class="grid grid-2 section-spacer">
+        <section class="card">
+          <h2>PC1 vs PC2 Scatterplot (2024 BNS)</h2>
+          <div id="plot-pca-2d" class="plot-box"></div>
+        </section>
+        <section class="card">
+          <h2>Top PC1 Loadings (Volume Axis)</h2>
+          <div id="plot-loadings" class="plot-box"></div>
+        </section>
+      </div>
+
+      <section class="card section-spacer">
+        <h2>log1p Transformation — Before vs After Histograms</h2>
+        <div class="controls">
+          <div class="control-field" style="min-width:280px;">
+            <label for="hist-select">Select skewed crime feature</label>
+            <select id="hist-select"></select>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div id="plot-hist-raw" class="plot-box"></div>
+          <div id="plot-hist-log" class="plot-box"></div>
+        </div>
+      </section>
+
+      <section class="card section-spacer">
+        <h2>Skewness Reduction Table (Top 25 Features)</h2>
+        <div class="table-wrap">
+          <table id="skew-table">
+            <thead><tr><th>Feature</th><th class="num">Mean Raw</th><th class="num">Max Raw</th><th class="num">Skew (Before)</th><th class="num">Skew (After log1p)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="error-container"></div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      CrimeScopeUI.mountSidebar("transformations");
+      try {
+        const d = await CrimeScopeAPI.loadJson("transformations_pca");
+        const p = d.pca;
+        document.getElementById("pca-kpis").innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">Matrix Shape</div><div class="kpi-value">${p.n_regions} × ${p.n_features}</div><div class="kpi-note">${d.matrix_log.median_imputed_cells_in_model_matrix} median-imputed cells</div></div>
+          <div class="kpi-card"><div class="kpi-label">PC1 + PC2 Explained</div><div class="kpi-value">${p.pc1_plus_pc2_pct}%</div><div class="kpi-note">PC1 ${p.pc1_pct}% · PC2 ${p.pc2_pct}%</div></div>
+          <div class="kpi-card"><div class="kpi-label">PCs for 80% Variance</div><div class="kpi-value">${p.components_for_80pct}</div><div class="kpi-note">90%: ${p.components_for_90pct} · 95%: ${p.components_for_95pct}</div></div>
+          <div class="kpi-card"><div class="kpi-label">corr(PC1, log1p total)</div><div class="kpi-value">${p.pc1_log_total_corr != null ? p.pc1_log_total_corr.toFixed(3) : "—"}</div><div class="kpi-note">PC1 strongly tracks volume</div></div>
+        `;
+
+        const xs = p.explained_variance_ratio.map((_, i) => `PC${i + 1}`);
+        Plotly.newPlot("plot-scree", [
+          { x: xs, y: p.explained_variance_ratio.map(v => v * 100), type: "bar", name: "Individual (%)", marker: { color: "#0f766e" } },
+          { x: xs, y: p.cumulative_variance_ratio.map(v => v * 100), type: "scatter", mode: "lines+markers", name: "Cumulative (%)", yaxis: "y2", line: { color: "#2563eb", width: 2.2 } },
+        ], CrimeScopeUI.mergeLayout({
+          height: 360,
+          yaxis: { title: "Individual Variance (%)" },
+          yaxis2: { title: "Cumulative Variance (%)", overlaying: "y", side: "right", range: [0, 105], showgrid: false },
+          legend: { orientation: "h", y: 1.12 },
+        }), { responsive: true });
+
+        Plotly.newPlot("plot-pca-2d", [{
+          x: p.points.map(pt => pt.pc1),
+          y: p.points.map(pt => pt.pc2),
+          type: "scattergl",
+          mode: "markers",
+          text: p.points.map(pt => `${pt.district_name} (${pt.state})`),
+          hovertemplate: "%{text}<br>PC1=%{x:.2f}, PC2=%{y:.2f}<extra></extra>",
+          marker: { size: 5.5, color: "#0f766e", opacity: 0.65 },
+        }], CrimeScopeUI.mergeLayout({
+          height: 360,
+          xaxis: { title: `PC1 (${p.pc1_pct}% variance)` },
+          yaxis: { title: `PC2 (${p.pc2_pct}% variance)` },
+        }), { responsive: true });
+
+        const loads = p.loadings_pc1_top15.slice().reverse();
+        Plotly.newPlot("plot-loadings", [{
+          y: loads.map(l => l.feature),
+          x: loads.map(l => l.loading),
+          type: "bar",
+          orientation: "h",
+          marker: { color: loads.map(l => l.loading >= 0 ? "#0f766e" : "#6d28d9") },
+        }], CrimeScopeUI.mergeLayout({
+          height: 360,
+          margin: { t: 20, r: 24, b: 44, l: 175 },
+          xaxis: { title: "Loading on PC1" },
+        }), { responsive: true });
+
+        // Histograms
+        const hists = d.histograms || [];
+        const sel = document.getElementById("hist-select");
+        sel.innerHTML = hists.map((h, i) => `<option value="${i}">${CrimeScopeAPI.escapeHtml(h.feature)} (skew ${h.skew_before.toFixed(2)} → ${h.skew_after.toFixed(2)})</option>`).join("");
+        function drawHist() {
+          const h = hists[Number(sel.value) || 0];
+          if (!h) return;
+          Plotly.newPlot("plot-hist-raw", [{
+            x: h.raw_bins.slice(0, -1),
+            y: h.raw_counts,
+            type: "bar",
+            marker: { color: "#64748b" },
+          }], CrimeScopeUI.mergeLayout({
+            height: 300,
+            title: { text: `Before log1p (skew = ${h.skew_before.toFixed(2)})`, font: { size: 13 } },
+            xaxis: { title: "Raw Reported Count" },
+            yaxis: { title: "Districts" },
+          }), { responsive: true });
+          Plotly.newPlot("plot-hist-log", [{
+            x: h.log_bins.slice(0, -1),
+            y: h.log_counts,
+            type: "bar",
+            marker: { color: "#0f766e" },
+          }], CrimeScopeUI.mergeLayout({
+            height: 300,
+            title: { text: `After log1p (skew = ${h.skew_after.toFixed(2)})`, font: { size: 13 } },
+            xaxis: { title: "log1p(Count)" },
+            yaxis: { title: "Districts" },
+          }), { responsive: true });
+        }
+        sel.addEventListener("change", drawHist);
+        drawHist();
+
+        document.querySelector("#skew-table tbody").innerHTML = (d.skewness_summary || []).slice(0, 25).map(r => `
+          <tr>
+            <td>${CrimeScopeAPI.escapeHtml(r.feature)}</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(r.mean_raw, 1)}</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(r.max_raw)}</td>
+            <td class="num">${r.skew_before.toFixed(3)}</td>
+            <td class="num">${r.skew_after.toFixed(3)}</td>
+          </tr>
+        `).join("");
+      } catch (err) {
+        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

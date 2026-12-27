@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>t-SNE Profile Explorer — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div class="page-eyebrow">Behind the Scenes · Embedding</div>
+        <h1>t-SNE Profile Explorer</h1>
+        <p id="unit-subtitle">Loading district-year observation metadata…</p>
+      </header>
+
+      <section class="card">
+        <div class="controls">
+          <div class="control-field" style="flex: 1; min-width: 190px;">
+            <label for="search-district">Search district</label>
+            <input id="search-district" type="search" placeholder="e.g. Pune, Jaipur, Patna…" />
+          </div>
+          <div class="control-field">
+            <label for="filter-law">Law family</label>
+            <select id="filter-law"></select>
+          </div>
+          <div class="control-field">
+            <label for="filter-year">Year</label>
+            <select id="filter-year"></select>
+          </div>
+          <div class="control-field">
+            <label for="filter-state">State / UT</label>
+            <select id="filter-state"></select>
+          </div>
+          <div class="control-field">
+            <label for="color-by">Colour by</label>
+            <select id="color-by">
+              <option value="cluster">Cluster (K-Means)</option>
+              <option value="year">Year</option>
+              <option value="state">State / UT</option>
+              <option value="law_family">Law family</option>
+            </select>
+          </div>
+          <button id="btn-reset" class="btn" type="button">Reset axes</button>
+          <button id="btn-download" class="btn btn-primary" type="button">Download CSV</button>
+        </div>
+
+        <div id="cluster-toggles" class="cluster-pills"></div>
+        <div id="tsne-status" class="card-sub"></div>
+        <div id="tsne-plot" class="plot-box-lg"></div>
+      </section>
+
+      <section class="card section-spacer">
+        <h2>Understanding District Crime Profile Similarities</h2>
+        <p style="margin-top:6px; color: var(--text-secondary);">
+          Each point represents a district observation positioned according to similarities in its crime-category profile. Points located close together generally have more similar local neighbourhoods in the original high-dimensional feature space. Different colours represent the selected grouping variable.
+        </p>
+        <h3 style="margin-top:14px;">Key Limitations</h3>
+        <ul class="explainer-list">
+          <li>t-SNE is a visualisation technique, not a clustering algorithm.</li>
+          <li>Distances between distant groups should not be interpreted as exact original-space distances.</li>
+          <li>The axes have no direct crime-related meaning.</li>
+          <li>The embedding can change with perplexity and random initialisation.</li>
+          <li>Similarity does not establish causation or geographical proximity.</li>
+        </ul>
+      </section>
+
+      <section class="card section-spacer">
+        <h2>Embedding Parameters (Reproducibility)</h2>
+        <div class="table-wrap">
+          <table id="embedding-meta-table">
+            <thead>
+              <tr>
+                <th>Law family</th>
+                <th>Years</th>
+                <th class="num">Observations</th>
+                <th class="num">Features</th>
+                <th class="num">Perplexity</th>
+                <th>Init</th>
+                <th>Learning rate</th>
+                <th class="num">Seed</th>
+                <th class="num">KL Divergence</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="error-container"></div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      CrimeScopeUI.mountSidebar("tsne");
+      try {
+        const data = await CrimeScopeAPI.loadJson("tsne");
+        const allPoints = data.points || [];
+        document.getElementById("unit-subtitle").textContent =
+          `Unit of observation: ${data.unit_of_observation}. Generated strictly from standardised log1p crime features within each law family (t-SNE coordinates are never fed back into K-Means).`;
+
+        // Populate metadata table
+        const tbody = document.querySelector("#embedding-meta-table tbody");
+        tbody.innerHTML = (data.embeddings || []).map(e => `
+          <tr>
+            <td><span class="badge badge-teal">${CrimeScopeAPI.escapeHtml(e.law_family)}</span></td>
+            <td>${e.years.join(", ")}</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(e.n_observations)}</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(e.n_features)}</td>
+            <td class="num">${e.perplexity}</td>
+            <td>${CrimeScopeAPI.escapeHtml(e.init)}</td>
+            <td>${CrimeScopeAPI.escapeHtml(e.learning_rate)}</td>
+            <td class="num">${e.random_state}</td>
+            <td class="num">${e.kl_divergence != null ? e.kl_divergence.toFixed(4) : "—"}</td>
+          </tr>
+        `).join("");
+
+        // Populate filter dropdowns
+        const laws = [...new Set(allPoints.map(p => p.law_family))].sort();
+        const years = [...new Set(allPoints.map(p => p.year))].sort();
+        const states = [...new Set(allPoints.map(p => p.state))].sort();
+        const clusters = [...new Set(allPoints.map(p => p.cluster))].sort();
+
+        const selLaw = document.getElementById("filter-law");
+        const selYear = document.getElementById("filter-year");
+        const selState = document.getElementById("filter-state");
+        const selColor = document.getElementById("color-by");
+        const inpSearch = document.getElementById("search-district");
+
+        selLaw.innerHTML = laws.map(l => `<option value="${l}">${l}</option>`).join("") + `<option value="ALL">All (separate embeddings)</option>`;
+        selLaw.value = laws.includes("BNS") ? "BNS" : laws[0];
+
+        selYear.innerHTML = `<option value="ALL">All years</option>` + years.map(y => `<option value="${y}">${y}</option>`).join("");
+        selState.innerHTML = `<option value="ALL">All states / UTs</option>` + states.map(s => `<option value="${CrimeScopeAPI.escapeHtml(s)}">${CrimeScopeAPI.escapeHtml(s)}</option>`).join("");
+
+        const hiddenClusters = new Set();
+        const pillsEl = document.getElementById("cluster-toggles");
+        function renderPills() {
+          pillsEl.innerHTML = `<span style="font-size:11.5px;font-weight:600;color:var(--text-muted);margin-right:4px;">Clusters:</span>` +
+            clusters.map((c, idx) => {
+              const col = CrimeScopeUI.CLUSTER_PALETTE[idx % CrimeScopeUI.CLUSTER_PALETTE.length];
+              const off = hiddenClusters.has(c) ? "off" : "";
+              return `<button type="button" class="pill-toggle ${off}" data-cluster="${CrimeScopeAPI.escapeHtml(c)}">
+                <span class="pill-swatch" style="background:${col};"></span>${CrimeScopeAPI.escapeHtml(c)}
+              </button>`;
+            }).join("");
+          pillsEl.querySelectorAll("button").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const c = btn.getAttribute("data-cluster");
+              if (hiddenClusters.has(c)) hiddenClusters.delete(c);
+              else hiddenClusters.add(c);
+              renderPills();
+              renderPlot();
+            });
+          });
+        }
+        renderPills();
+
+        let lastFiltered = [];
+        function getFiltered() {
+          const law = selLaw.value;
+          const yr = selYear.value;
+          const st = selState.value;
+          const q = inpSearch.value.trim().toLowerCase();
+          return allPoints.filter(p => {
+            if (law !== "ALL" && p.law_family !== law) return false;
+            if (yr !== "ALL" && String(p.year) !== yr) return false;
+            if (st !== "ALL" && p.state !== st) return false;
+            if (hiddenClusters.has(p.cluster)) return false;
+            if (q && !`${p.district_name} ${p.state} ${p.observation_id}`.toLowerCase().includes(q)) return false;
+            return true;
+          });
+        }
+
+        function renderPlot() {
+          const pts = getFiltered();
+          lastFiltered = pts;
+          const colorKey = selColor.value;
+          const note = selLaw.value === "ALL"
+            ? " (note: IPC, BNS, and SLL embeddings were computed separately and overlaid only for inspection)"
+            : ` · Law family: ${selLaw.value}`;
+          document.getElementById("tsne-status").textContent =
+            `Showing ${CrimeScopeAPI.fmtNum(pts.length)} of ${CrimeScopeAPI.fmtNum(allPoints.length)} district-year observations${note}.`;
+
+          const groups = new Map();
+          for (const p of pts) {
+            const g = String(p[colorKey] ?? "Unknown");
+            if (!groups.has(g)) groups.set(g, []);
+            groups.get(g).push(p);
+          }
+
+          const keys = [...groups.keys()].sort();
+          const traces = keys.map((k, idx) => {
+            const arr = groups.get(k);
+            const color = colorKey === "cluster"
+              ? CrimeScopeUI.CLUSTER_PALETTE[clusters.indexOf(k) % CrimeScopeUI.CLUSTER_PALETTE.length]
+              : CrimeScopeUI.CLUSTER_PALETTE[idx % CrimeScopeUI.CLUSTER_PALETTE.length];
+            return {
+              name: k,
+              type: "scattergl",
+              mode: "markers",
+              x: arr.map(p => p.tsne_1),
+              y: arr.map(p => p.tsne_2),
+              text: arr.map(p =>
+                `<b>${CrimeScopeAPI.escapeHtml(p.district_name)}</b><br>` +
+                `State: ${CrimeScopeAPI.escapeHtml(p.state)}<br>` +
+                `Year: ${p.year} · Law family: ${CrimeScopeAPI.escapeHtml(p.law_family)}<br>` +
+                `Observation ID: ${CrimeScopeAPI.escapeHtml(p.observation_id)}<br>` +
+                `K-Means Cluster: ${CrimeScopeAPI.escapeHtml(p.cluster)}`
+              ),
+              hovertemplate: "%{text}<extra></extra>",
+              marker: {
+                size: 6.5,
+                color: color,
+                opacity: 0.72,
+                line: { width: 0.4, color: "#ffffff" },
+              },
+            };
+          });
+
+          Plotly.newPlot("tsne-plot", traces, CrimeScopeUI.mergeLayout({
+            height: 540,
+            hovermode: "closest",
+            margin: { t: 24, r: 24, b: 56, l: 64 },
+            xaxis: { title: "t-SNE Component 1", gridcolor: "#e2e8f0", zeroline: false },
+            yaxis: { title: "t-SNE Component 2", gridcolor: "#e2e8f0", zeroline: false },
+            legend: { orientation: "h", y: -0.18, x: 0, font: { size: 11.5 } },
+          }), { responsive: true, displaylogo: false });
+        }
+
+        [selLaw, selYear, selState, selColor].forEach(el => el.addEventListener("change", renderPlot));
+        inpSearch.addEventListener("input", renderPlot);
+        document.getElementById("btn-reset").addEventListener("click", () => {
+          Plotly.relayout("tsne-plot", { "xaxis.autorange": true, "yaxis.autorange": true });
+        });
+        document.getElementById("btn-download").addEventListener("click", () => {
+          CrimeScopeAPI.downloadCsv(
+            `crimescope_tsne_${selLaw.value.toLowerCase()}.csv`,
+            lastFiltered,
+            ["observation_id", "district_name", "state", "year", "law_family", "cluster", "tsne_1", "tsne_2"]
+          );
+        });
+
+        renderPlot();
+      } catch (err) {
+        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

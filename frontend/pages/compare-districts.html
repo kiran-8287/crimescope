@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare Two Districts — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div class="page-eyebrow">Explore · District Comparison</div>
+        <h1>Compare Two Districts</h1>
+        <p>Compare recorded case totals, 2021–2023 IPC trends, SLL totals, state rank, and offence mix between any two Indian administrative districts.</p>
+      </header>
+
+      <section class="card">
+        <div class="grid grid-2">
+          <div class="control-field">
+            <label for="sel-a">District A</label>
+            <select id="sel-a"></select>
+          </div>
+          <div class="control-field">
+            <label for="sel-b">District B</label>
+            <select id="sel-b"></select>
+          </div>
+        </div>
+      </section>
+
+      <div id="cmp-kpis" class="grid grid-2 section-spacer"></div>
+
+      <div class="grid grid-2 section-spacer">
+        <section class="card">
+          <h2>Topic Breakdown (2024 BNS)</h2>
+          <div id="plot-topics" class="plot-box"></div>
+        </section>
+        <section class="card">
+          <h2>Annual Trend Comparison (IPC 2021–23 &amp; BNS 2024)</h2>
+          <div id="plot-trends" class="plot-box"></div>
+        </section>
+      </div>
+
+      <section class="card section-spacer">
+        <h2>Side-by-Side Summary Table</h2>
+        <div class="table-wrap">
+          <table id="cmp-table">
+            <thead><tr><th>Metric</th><th class="num" id="th-a">District A</th><th class="num" id="th-b">District B</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="error-container"></div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      CrimeScopeUI.mountSidebar("compare-districts");
+      try {
+        const res = await fetch("../../analysis/output/explorer/index.json", { cache: "no-store" });
+        const data = await res.json();
+        const dists = [...data.districts].sort((a, b) => a.state.localeCompare(b.state) || a.district.localeCompare(b.district));
+        const byKey = Object.fromEntries(dists.map(d => [d.geo_key, d]));
+
+        const selA = document.getElementById("sel-a");
+        const selB = document.getElementById("sel-b");
+        const opts = dists.map(d => `<option value="${d.geo_key}">${CrimeScopeAPI.escapeHtml(d.district)} (${CrimeScopeAPI.escapeHtml(d.state)})</option>`).join("");
+        selA.innerHTML = opts;
+        selB.innerHTML = opts;
+
+        const qp = new URLSearchParams(window.location.search);
+        selA.value = qp.get("a") && byKey[qp.get("a")] ? qp.get("a") : (byKey["maharashtra|pune"] ? "maharashtra|pune" : dists[0].geo_key);
+        selB.value = qp.get("b") && byKey[qp.get("b")] ? qp.get("b") : (byKey["rajasthan|jaipur"] ? "rajasthan|jaipur" : dists[1].geo_key);
+
+        const render = () => {
+          const a = byKey[selA.value];
+          const b = byKey[selB.value];
+          if (!a || !b) return;
+          document.getElementById("th-a").textContent = `${a.district} (${a.state})`;
+          document.getElementById("th-b").textContent = `${b.district} (${b.state})`;
+
+          document.getElementById("cmp-kpis").innerHTML = [a, b].map((d, idx) => `
+            <div class="snapshot-card" style="${idx === 1 ? "border-color:#bfdbfe;background:linear-gradient(180deg,#eff6ff 0%,#fff 100%);" : ""}">
+              <div class="ht-id" style="color:${idx === 0 ? "var(--accent)" : "var(--blue)"};">${CrimeScopeAPI.escapeHtml(d.state)}</div>
+              <h2 style="margin:4px 0 6px;">${CrimeScopeAPI.escapeHtml(d.district)}</h2>
+              <p><strong>${CrimeScopeAPI.fmtNum(d.bns_2024)}</strong> BNS 2024 cases · Rank <strong>#${d.state_rank}/${d.state_district_count}</strong> in state · Top: <strong>${CrimeScopeAPI.escapeHtml(d.top_category)}</strong></p>
+              <div class="panel-actions"><a class="btn" href="../index.html#state=${d.state_slug}&district=${encodeURIComponent(d.geo_key)}">View on Map</a></div>
+            </div>
+          `).join("");
+
+          const topics = Object.keys(data.topic_labels).filter(k => k !== "total");
+          Plotly.newPlot("plot-topics", [
+            { name: a.district, x: topics.map(t => data.topic_labels[t]), y: topics.map(t => a.topics[t] || 0), type: "bar", marker: { color: "#0f766e" } },
+            { name: b.district, x: topics.map(t => data.topic_labels[t]), y: topics.map(t => b.topics[t] || 0), type: "bar", marker: { color: "#2563eb" } },
+          ], CrimeScopeUI.mergeLayout({ barmode: "group", height: 350, xaxis: { tickangle: -28 }, margin: { t: 20, r: 20, b: 100, l: 60 }, legend: { orientation: "h", y: 1.12 } }), { responsive: true });
+
+          Plotly.newPlot("plot-trends", [
+            { name: `${a.district} (IPC)`, x: ["2021", "2022", "2023"], y: [a.ipc_2021, a.ipc_2022, a.ipc_2023], type: "scatter", mode: "lines+markers", line: { color: "#0f766e", width: 2.5 } },
+            { name: `${b.district} (IPC)`, x: ["2021", "2022", "2023"], y: [b.ipc_2021, b.ipc_2022, b.ipc_2023], type: "scatter", mode: "lines+markers", line: { color: "#2563eb", width: 2.5 } },
+            { name: `${a.district} (BNS 24)`, x: ["2024"], y: [a.bns_2024], type: "bar", marker: { color: "#0f766e", opacity: 0.7 } },
+            { name: `${b.district} (BNS 24)`, x: ["2024"], y: [b.bns_2024], type: "bar", marker: { color: "#2563eb", opacity: 0.7 } },
+          ], CrimeScopeUI.mergeLayout({ barmode: "group", height: 350, yaxis: { title: "Recorded Cases" }, legend: { orientation: "h", y: -0.22 } }), { responsive: true });
+
+          const rows = [
+            ["BNS 2024 Total", CrimeScopeAPI.fmtNum(a.bns_2024), CrimeScopeAPI.fmtNum(b.bns_2024)],
+            ["SLL 2024 Total", CrimeScopeAPI.fmtNum(a.sll_2024), CrimeScopeAPI.fmtNum(b.sll_2024)],
+            ["IPC 2021 → 2023 Change", a.change_21_23_pct != null ? `${a.change_21_23_pct > 0 ? "+" : ""}${a.change_21_23_pct}%` : "—", b.change_21_23_pct != null ? `${b.change_21_23_pct > 0 ? "+" : ""}${b.change_21_23_pct}%` : "—"],
+            ["Rank in State", `#${a.state_rank} of ${a.state_district_count}`, `#${b.state_rank} of ${b.state_district_count}`],
+            ["Ratio to State Median", a.ratio_to_median != null ? `${a.ratio_to_median}×` : "—", b.ratio_to_median != null ? `${b.ratio_to_median}×` : "—"],
+            ["Top Reported Category", a.top_category, b.top_category],
+            ["Crime Profile Group", a.cluster, b.cluster],
+          ];
+          document.querySelector("#cmp-table tbody").innerHTML = rows.map(([k, va, vb]) => `
+            <tr><td style="font-weight:600;color:var(--text-secondary);">${k}</td><td class="num">${CrimeScopeAPI.escapeHtml(va)}</td><td class="num">${CrimeScopeAPI.escapeHtml(vb)}</td></tr>
+          `).join("");
+        };
+
+        selA.addEventListener("change", render);
+        selB.addEventListener("change", render);
+        render();
+      } catch (err) {
+        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

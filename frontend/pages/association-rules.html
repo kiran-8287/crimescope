@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Association Rules — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div class="page-eyebrow">Behind the Scenes · Co-Occurrence</div>
+        <h1>Association Rules</h1>
+        <p>District-level co-presence rules mined on 2024 BNS leaf categories, excluding official and parent totals to avoid trivial hierarchy pairs.</p>
+      </header>
+
+      <div id="ar-kpis" class="grid grid-4"></div>
+      <div id="ar-note" class="callout section-spacer"></div>
+
+      <section class="card section-spacer">
+        <h2>Support vs Confidence (Coloured by Lift)</h2>
+        <div id="plot-ar" class="plot-box"></div>
+      </section>
+
+      <section class="card section-spacer">
+        <h2>Top Discovered Rules</h2>
+        <div class="controls">
+          <div class="control-field" style="flex:1;min-width:200px;">
+            <label for="ar-search">Filter rules</label>
+            <input id="ar-search" type="search" placeholder="Search antecedent or consequent…" />
+          </div>
+          <button id="btn-ar-csv" class="btn btn-primary" type="button">Download CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table id="ar-table">
+            <thead>
+              <tr>
+                <th>Antecedent (If)</th>
+                <th>Consequent (Then)</th>
+                <th class="num">Joint</th>
+                <th class="num">Support</th>
+                <th class="num">Confidence</th>
+                <th class="num">Baseline</th>
+                <th class="num">Lift</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="error-container"></div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      CrimeScopeUI.mountSidebar("rules");
+      try {
+        const d = await CrimeScopeAPI.loadJson("association_rules");
+        const rules = d.top_rules || [];
+        document.getElementById("ar-kpis").innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">Transactions (N)</div><div class="kpi-value">${d.n_transactions}</div><div class="kpi-note">${d.excluded_empty_districts} empty dropped (count ≥ ${d.min_cases_threshold})</div></div>
+          <div class="kpi-card"><div class="kpi-label">Frequent Items</div><div class="kpi-value">${d.n_frequent_items}</div><div class="kpi-note">Min support ≥ ${d.min_support}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Rules Discovered</div><div class="kpi-value">${d.n_rules_found}</div><div class="kpi-note">Conf ≥ ${d.min_confidence}, Lift ≥ ${d.min_lift}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Top Lift</div><div class="kpi-value">${rules.length ? rules[0].lift.toFixed(2) : "—"}</div><div class="kpi-note">Strength vs baseline prevalence</div></div>
+        `;
+        document.getElementById("ar-note").innerHTML = `<strong>Interpretation:</strong> ${CrimeScopeAPI.escapeHtml(d.interpretation)}`;
+
+        Plotly.newPlot("plot-ar", [{
+          x: rules.map(r => r.support),
+          y: rules.map(r => r.confidence),
+          mode: "markers",
+          type: "scatter",
+          text: rules.map(r => `${r.antecedent} → ${r.consequent}<br>Lift: ${r.lift.toFixed(3)}`),
+          hovertemplate: "%{text}<br>Support: %{x:.3f}, Conf: %{y:.3f}<extra></extra>",
+          marker: {
+            size: rules.map(r => Math.max(8, r.lift * 5)),
+            color: rules.map(r => r.lift),
+            colorscale: "Teal",
+            showscale: true,
+            colorbar: { title: "Lift" },
+            opacity: 0.85,
+          },
+        }], CrimeScopeUI.mergeLayout({
+          height: 360,
+          xaxis: { title: "Support" },
+          yaxis: { title: "Confidence" },
+        }), { responsive: true });
+
+        const inp = document.getElementById("ar-search");
+        function render() {
+          const q = inp.value.trim().toLowerCase();
+          const f = rules.filter(r => !q || `${r.antecedent} ${r.consequent}`.toLowerCase().includes(q));
+          document.querySelector("#ar-table tbody").innerHTML = f.map(r => `
+            <tr>
+              <td>${CrimeScopeAPI.escapeHtml(r.antecedent)}</td>
+              <td>${CrimeScopeAPI.escapeHtml(r.consequent)}</td>
+              <td class="num">${r.joint_count}</td>
+              <td class="num">${r.support.toFixed(4)}</td>
+              <td class="num">${r.confidence.toFixed(4)}</td>
+              <td class="num">${r.consequent_baseline.toFixed(4)}</td>
+              <td class="num" style="font-weight:700;color:var(--accent);">${r.lift.toFixed(3)}</td>
+            </tr>
+          `).join("");
+          return f;
+        }
+        render();
+        inp.addEventListener("input", render);
+        document.getElementById("btn-ar-csv").addEventListener("click", () => {
+          CrimeScopeAPI.downloadCsv("crimescope_association_rules.csv", render());
+        });
+      } catch (err) {
+        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

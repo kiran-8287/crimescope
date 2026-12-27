@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outliers &amp; Anomalies — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div class="page-eyebrow">Behind the Scenes · Outliers</div>
+        <h1>Outliers &amp; Anomalies</h1>
+        <p>Comparison of IQR, Z-score, and log1p-MAD outlier detection across 2024 BNS districts, separating sparse rare-category flags from high-volume districts.</p>
+      </header>
+
+      <div id="out-kpis" class="grid grid-4"></div>
+      <div id="out-rec" class="callout section-spacer"></div>
+
+      <section class="card section-spacer">
+        <h2>Box Plots — Top 10 Highest-Median Crime Categories (log1p Scale)</h2>
+        <div class="card-sub">Log-transformed to make the full interquartile range and upper tail readable.</div>
+        <div id="plot-box" class="plot-box" style="min-height:430px;"></div>
+      </section>
+
+      <div class="grid grid-2 section-spacer">
+        <section class="card">
+          <h2>Rare-Category Z-Score Flags (Zero-Inflated Spikes)</h2>
+          <div class="card-sub">Tiny counts inflated by near-zero variance — NOT data errors or high crime.</div>
+          <div class="table-wrap">
+            <table id="rare-table">
+              <thead><tr><th>Feature</th><th>District</th><th class="num">Val</th><th class="num">Zeros %</th><th class="num">Raw Z</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card">
+          <h2>High-Volume Outliers</h2>
+          <div class="card-sub">Genuinely large recorded counts far above the national district baseline.</div>
+          <div class="table-wrap">
+            <table id="high-table">
+              <thead><tr><th>Feature</th><th>District</th><th class="num">Val</th><th class="num">Mean</th><th class="num">Raw Z</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="card section-spacer">
+        <h2>Method Comparison by Feature</h2>
+        <div class="table-wrap">
+          <table id="cmp-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="num">Zeros %</th>
+                <th class="num">Median</th>
+                <th class="num">Max</th>
+                <th class="num">IQR Flags</th>
+                <th class="num">Z ≥ 2.5</th>
+                <th class="num">Z ≥ 3.0</th>
+                <th class="num">log1p MAD</th>
+                <th class="num">Skew (Raw → log1p)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="error-container"></div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      CrimeScopeUI.mountSidebar("anomalies");
+      try {
+        const d = await CrimeScopeAPI.loadJson("outliers_audit");
+        document.getElementById("out-kpis").innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">IQR (1.5×) Flags</div><div class="kpi-value">${CrimeScopeAPI.fmtNum(d.total_iqr_flags)}</div><div class="kpi-note">Robust to extreme skew</div></div>
+          <div class="kpi-card"><div class="kpi-label">Raw Z ≥ 2.5 Flags</div><div class="kpi-value">${CrimeScopeAPI.fmtNum(d.total_z25_flags)}</div><div class="kpi-note">Inflated on sparse features</div></div>
+          <div class="kpi-card"><div class="kpi-label">Raw Z ≥ 3.0 Flags</div><div class="kpi-value">${CrimeScopeAPI.fmtNum(d.total_z30_flags)}</div><div class="kpi-note">Stricter threshold</div></div>
+          <div class="kpi-card"><div class="kpi-label">log1p-MAD Flags</div><div class="kpi-value">${CrimeScopeAPI.fmtNum(d.total_log_mad_flags)}</div><div class="kpi-note">Modified Z ≥ 3.5 after log1p</div></div>
+        `;
+        document.getElementById("out-rec").innerHTML = `<strong>Recommendation:</strong> ${CrimeScopeAPI.escapeHtml(d.recommended_method)}`;
+
+        const boxes = (d.boxplot_top10 || []).map((b, i) => ({
+          name: b.feature,
+          y: b.raw_values_sample.map(v => Math.log1p(Math.max(0, v))),
+          type: "box",
+          marker: { color: CrimeScopeUI.CLUSTER_PALETTE[i % CrimeScopeUI.CLUSTER_PALETTE.length] },
+        }));
+        Plotly.newPlot("plot-box", boxes, CrimeScopeUI.mergeLayout({
+          height: 430,
+          showlegend: false,
+          xaxis: { tickangle: -28 },
+          yaxis: { title: "log1p(Recorded Cases)" },
+          margin: { t: 20, r: 20, b: 130, l: 64 },
+        }), { responsive: true });
+
+        document.querySelector("#rare-table tbody").innerHTML = (d.rare_flag_examples || []).map(r => `
+          <tr>
+            <td>${CrimeScopeAPI.escapeHtml(r.feature)}</td>
+            <td>${CrimeScopeAPI.escapeHtml(r.district)} (${CrimeScopeAPI.escapeHtml(r.state)})</td>
+            <td class="num">${r.value}</td>
+            <td class="num">${r.zero_pct}%</td>
+            <td class="num">${r.z_score.toFixed(2)}</td>
+          </tr>
+        `).join("") || `<tr><td colspan="5" class="muted">None found.</td></tr>`;
+
+        document.querySelector("#high-table tbody").innerHTML = (d.high_volume_examples || []).map(r => `
+          <tr>
+            <td>${CrimeScopeAPI.escapeHtml(r.feature)}</td>
+            <td>${CrimeScopeAPI.escapeHtml(r.district)} (${CrimeScopeAPI.escapeHtml(r.state)})</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(r.value)}</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(r.mean, 1)}</td>
+            <td class="num">${r.z_score.toFixed(2)}</td>
+          </tr>
+        `).join("") || `<tr><td colspan="5" class="muted">None found.</td></tr>`;
+
+        document.querySelector("#cmp-table tbody").innerHTML = (d.features || []).map(f => `
+          <tr>
+            <td>${CrimeScopeAPI.escapeHtml(f.feature)}</td>
+            <td class="num">${f.zero_pct}%</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(f.median, 1)}</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(f.max)}</td>
+            <td class="num">${f.iqr_outliers}</td>
+            <td class="num">${f.z25_outliers}</td>
+            <td class="num">${f.z30_outliers}</td>
+            <td class="num">${f.log_mad_outliers}</td>
+            <td class="num">${f.skew_raw.toFixed(2)} → ${f.skew_log1p.toFixed(2)}</td>
+          </tr>
+        `).join("");
+      } catch (err) {
+        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

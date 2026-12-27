@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methodology — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div class="page-eyebrow">Behind the Scenes · Reference</div>
+        <h1>Methodology</h1>
+        <p>Data sources, cleaning rules, transformations, clustering, pattern mining, and statistical testing standards used across CrimeScope.</p>
+      </header>
+
+      <section class="card">
+        <h2>Data Sources &amp; Coverage</h2>
+        <ul class="explainer-list">
+          <li><strong>IPC (2021–2023):</strong> District-wise NCRB Indian Penal Code reported counts across all Indian states/UTs.</li>
+          <li><strong>BNS (2024):</strong> District-wise NCRB Bharatiya Nyaya Sanhita / IPC transition tables. Never trended directly against 2023 IPC totals.</li>
+          <li><strong>SLL (2021–2024):</strong> District-wise NCRB Special &amp; Local Laws reported counts across all four years.</li>
+          <li><strong>Reporting Units:</strong> Administrative districts are separated from city police commissionerates, railway (GRP) units, special units, and aggregate total rows.</li>
+          <li><strong>Count Semantics:</strong> All numbers are <em>recorded counts</em>, not population-adjusted rates or safety rankings.</li>
+        </ul>
+      </section>
+
+      <section class="card section-spacer">
+        <h2>Analytical Pipeline</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Stage</th><th>Method</th><th>Key Safeguard</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Missing Values</strong></td><td>Audit per feature &amp; dataset; Kruskal–Wallis (MAR) &amp; volume correlation tests (MAR/MNAR)</td><td>Explicit zeros stay 0; blank cells are never silently zero-filled</td></tr>
+              <tr><td><strong>Outlier Detection</strong></td><td>IQR (1.5×), raw Z-score (ddof=1), and <code>log1p</code>-MAD modified Z-score</td><td>Distinguishes rare-event zero-inflated flags from high-volume districts</td></tr>
+              <tr><td><strong>Transformation &amp; PCA</strong></td><td><code>log1p(x)</code> + StandardScaler + full SVD PCA spectrum</td><td>Full explained variance &amp; scree curve (no 2-component cap)</td></tr>
+              <tr><td><strong>t-SNE</strong></td><td>Exact 2D t-SNE (PCA init, perplexity 30, seed 42) strictly per law family</td><td>Never mixes IPC/BNS/SLL; coordinates are never fed into K-Means</td></tr>
+              <tr><td><strong>Clustering</strong></td><td>K-Means++ (<code>n_init=20</code>, <code>k=2…10</code>) &amp; SciPy Ward linkage</td><td>Evaluates Elbow, Silhouette, Davies–Bouldin, Calinski–Harabasz; true ΔSSE Ward</td></tr>
+              <tr><td><strong>Association Rules</strong></td><td>Pairwise Support, Confidence, Lift (count ≥ 10)</td><td>Excludes official/parent totals to prevent trivial hierarchy rules</td></tr>
+              <tr><td><strong>Hypothesis Testing</strong></td><td>HT-01 (Wilcoxon/Paired t), HT-02 (Friedman), HT-03 (Spearman/Pearson), HT-04 (Welch ANOVA), HT-05 (Moran's I)</td><td>Benjamini–Hochberg FDR correction; HT-05 marked unavailable without verified GeoJSON boundaries</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>window.addEventListener("DOMContentLoaded", () => CrimeScopeUI.mountSidebar("methodology"));</script>
+</body>
+</html>

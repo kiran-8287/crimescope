@@ -1,0 +1,320 @@
+{
+  "generated_at": "2026-12-27T15:44:25.537606+00:00",
+  "ipc_bns_annual": [
+    {
+      "year": 2021,
+      "law_family": "IPC",
+      "n_districts": 807,
+      "total_cases": 3339082.0
+    },
+    {
+      "year": 2022,
+      "law_family": "IPC",
+      "n_districts": 832,
+      "total_cases": 3272226.0
+    },
+    {
+      "year": 2023,
+      "law_family": "IPC",
+      "n_districts": 855,
+      "total_cases": 3440185.0
+    },
+    {
+      "year": 2024,
+      "law_family": "BNS",
+      "n_districts": 860,
+      "total_cases": 3225304.0
+    }
+  ],
+  "sll_annual": [
+    {
+      "year": 2021,
+      "law_family": "SLL",
+      "n_districts": 807,
+      "total_cases": 2191659.0
+    },
+    {
+      "year": 2022,
+      "law_family": "SLL",
+      "n_districts": 832,
+      "total_cases": 2062105.0
+    },
+    {
+      "year": 2023,
+      "law_family": "SLL",
+      "n_districts": 855,
+      "total_cases": 2251800.0
+    },
+    {
+      "year": 2024,
+      "law_family": "SLL",
+      "n_districts": 860,
+      "total_cases": 2132609.0
+    }
+  ],
+  "state_summary_2024": [
+    {
+      "state": "Uttar Pradesh",
+      "n_districts": 75,
+      "total_cases": 424903.0,
+      "median_cases": 4726.0,
+      "mean_cases": 5665.373333
+    },
+    {
+      "state": "Maharashtra",
+      "n_districts": 45,
+      "total_cases": 362813.0,
+      "median_cases": 6358.0,
+      "mean_cases": 8062.511111
+    },
+    {
+      "state": "Madhya Pradesh",
+      "n_districts": 57,
+      "total_cases": 270086.0,
+      "median_cases": 3963.0,
+      "mean_cases": 4738.350877
+    },
+    {
+      "state": "Delhi",
+      "n_districts": 18,
+      "total_cases": 262782.0,
+      "median_cases": 16898.0,
+      "mean_cases": 14599.0
+    },
+    {
+      "state": "Bihar",
+      "n_districts": 42,
+      "total_cases": 234570.0,
+      "median_cases": 4909.0,
+      "mean_cases": 5585.0
+    },
+    {
+      "state": "Rajasthan",
+      "n_districts": 59,
+      "total_cases": 204654.0,
+      "median_cases": 3363.0,
+      "mean_cases": 3468.711864
+    },
+    {
+      "state": "Tamil Nadu",
+      "n_districts": 41,
+      "total_cases": 179645.0,
+      "median_cases": 4080.0,
+      "mean_cases": 4381.585366
+    },
+    {
+      "state": "Kerala",
+      "n_districts": 19,
+      "total_cases": 179342.0,
+      "median_cases": 8956.0,
+      "mean_cases": 9439.052632
+    },
+    {
+      "state": "Odisha",
+      "n_districts": 36,
+      "total_cases": 171103.0,
+      "median_cases": 4573.0,
+      "mean_cases": 4752.861111
+    },
+    {
+      "state": "West Bengal",
+      "n_districts": 35,
+      "total_cases": 156586.0,
+      "median_cases": 3831.0,
+      "mean_cases": 4473.885714
+    },
+    {
+      "state": "Gujarat",
+      "n_districts": 36,
+      "total_cases": 121662.0,
+      "median_cases": 3323.5,
+      "mean_cases": 3379.5
+    },
+    {
+      "state": "Andhra Pradesh",
+      "n_districts": 26,
+      "total_cases": 114770.0,
+      "median_cases": 4555.5,
+      "mean_cases": 4414.230769
+    },
+    {
+      "state": "Haryana",
+      "n_districts": 25,
+      "total_cases": 111870.0,
+      "median_cases": 3874.0,
+      "mean_cases": 4474.8
+    },
+    {
+      "state": "Karnataka",
+      "n_districts": 32,
+      "total_cases": 94089.0,
+      "median_cases": 2633.0,
+      "mean_cases": 2940.28125
+    },
+    {
+      "state": "Chhattisgarh",
+      "n_districts": 33,
+      "total_cases": 71979.0,
+      "median_cases": 1495.0,
+      "mean_cases": 2181.181818
+    },
+    {
+      "state": "Telangana",
+      "n_districts": 20,
+      "total_cases": 60728.0,
+      "median_cases": 2568.0,
+      "mean_cases": 3036.4
+    },
+    {
+      "state": "Punjab",
+      "n_districts": 32,
+      "total_cases": 47322.0,
+      "median_cases": 1350.0,
+      "mean_cases": 1478.8125
+    },
+    {
+      "state": "Jharkhand",
+      "n_districts": 24,
+      "total_cases": 46261.0,
+      "median_cases": 1226.0,
+      "mean_cases": 1927.541667
+    },
+    {
+      "state": "Assam",
+      "n_districts": 38,
+      "total_cases": 32781.0,
+      "median_cases": 738.0,
+      "mean_cases": 862.657895
+    },
+    {
+      "state": "Jammu & Kashmir",
+      "n_districts": 29,
+      "total_cases": 22485.0,
+      "median_cases": 621.0,
+      "mean_cases": 775.344828
+    },
+    {
+      "state": "Uttarakhand",
+      "n_districts": 13,
+      "total_cases": 15617.0,
+      "median_cases": 277.0,
+      "mean_cases": 1201.307692
+    },
+    {
+      "state": "Himachal Pradesh",
+      "n_districts": 14,
+      "total_cases": 12038.0,
+      "median_cases": 864.0,
+      "mean_cases": 859.857143
+    },
+    {
+      "state": "Manipur",
+      "n_districts": 17,
+      "total_cases": 4528.0,
+      "median_cases": 115.0,
+      "mean_cases": 266.352941
+    },
+    {
+      "state": "Chandigarh",
+      "n_districts": 1,
+      "total_cases": 3621.0,
+      "median_cases": 3621.0,
+      "mean_cases": 3621.0
+    },
+    {
+      "state": "Puducherry",
+      "n_districts": 2,
+      "total_cases": 3515.0,
+      "median_cases": 1757.5,
+      "mean_cases": 1757.5
+    },
+    {
+      "state": "Meghalaya",
+      "n_districts": 12,
+      "total_cases": 3227.0,
+      "median_cases": 125.0,
+      "mean_cases": 268.916667
+    },
+    {
+      "state": "Tripura",
+      "n_districts": 8,
+      "total_cases": 2985.0,
+      "median_cases": 307.0,
+      "mean_cases": 373.125
+    },
+    {
+      "state": "Mizoram",
+      "n_districts": 13,
+      "total_cases": 2701.0,
+      "median_cases": 149.0,
+      "mean_cases": 207.769231
+    },
+    {
+      "state": "Goa",
+      "n_districts": 2,
+      "total_cases": 2068.0,
+      "median_cases": 1034.0,
+      "mean_cases": 1034.0
+    },
+    {
+      "state": "Arunachal Pradesh",
+      "n_districts": 25,
+      "total_cases": 1700.0,
+      "median_cases": 43.0,
+      "mean_cases": 68.0
+    },
+    {
+      "state": "Nagaland",
+      "n_districts": 16,
+      "total_cases": 800.0,
+      "median_cases": 15.0,
+      "mean_cases": 50.0
+    },
+    {
+      "state": "D&N Haveli and Daman & Diu",
+      "n_districts": 3,
+      "total_cases": 540.0,
+      "median_cases": 180.0,
+      "mean_cases": 180.0
+    },
+    {
+      "state": "A&N Islands",
+      "n_districts": 3,
+      "total_cases": 522.0,
+      "median_cases": 110.0,
+      "mean_cases": 174.0
+    },
+    {
+      "state": "Sikkim",
+      "n_districts": 6,
+      "total_cases": 504.0,
+      "median_cases": 63.5,
+      "mean_cases": 84.0
+    },
+    {
+      "state": "Ladakh",
+      "n_districts": 2,
+      "total_cases": 460.0,
+      "median_cases": 230.0,
+      "mean_cases": 230.0
+    },
+    {
+      "state": "Lakshadweep",
+      "n_districts": 1,
+      "total_cases": 47.0,
+      "median_cases": 47.0,
+      "mean_cases": 47.0
+    }
+  ],
+  "headline": {
+    "missing_pct": 0.0,
+    "pca_pc1_plus_pc2_pct": 22.19,
+    "pca_k_for_80pct": 56,
+    "selected_k": 2,
+    "best_silhouette": 0.10645,
+    "tsne_points": 6708,
+    "hypotheses_tested": 4,
+    "hypotheses_rejected": 4,
+    "rules_found": 132
+  }
+}

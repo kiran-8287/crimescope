@@ -1,0 +1,2084 @@
+{
+  "generated_at": "2026-12-27T15:24:35.896423+00:00",
+  "index_url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables_index.csv",
+  "datasets": {
+    "ipc_2021": {
+      "path": "data\\ncrb_2021_2024\\ipc_2021.csv",
+      "law_family": "IPC",
+      "year": 2021,
+      "rows": 944,
+      "crime_columns": 284,
+      "sha256": "532e8cb3047052efbb2055c738fecdef08c8e717c14e2d1d3416d8d9be6742a5",
+      "fragments": [
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t1",
+          "title": "Districtwise IPC Crimes - 2020",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t1.csv",
+          "sha256": "5ec4d63a48089745c24b63b8fb76eabd9e235dee0c5964006941c863d734f0e0",
+          "bytes": 23623,
+          "rows_parsed": 21,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t10",
+          "title": "State: Jammu & Kashmir",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t10.csv",
+          "sha256": "00b3ac9100dcb20c1e8a291e4c65f3e6d60f0024f366bb88621c6a76a40dff39",
+          "bytes": 11770,
+          "rows_parsed": 32,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t11",
+          "title": "State: Jharkhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t11.csv",
+          "sha256": "3db939876614f7b458a2fac4ddc500f5a9425bb3bc3cd23aadc2f81321dcb6db",
+          "bytes": 10671,
+          "rows_parsed": 27,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t12",
+          "title": "State: Karnataka",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t12.csv",
+          "sha256": "28e39151c6e1d2c5d45827c962eb72caf7828d9050a095aca92e1fe90a0df022",
+          "bytes": 15333,
+          "rows_parsed": 38,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t13",
+          "title": "State: Kerala",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t13.csv",
+          "sha256": "2e8434984477931dd7e445e8a3468f86286d5021cb15909b2ee9954fc8e6fb01",
+          "bytes": 9936,
+          "rows_parsed": 23,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t14",
+          "title": "State: Madhya Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t14.csv",
+          "sha256": "2419a39aa04fbf8256f4f7e1c4ac6a82ba15fcc304e3eed4ff7dd46eb75dc0dc",
+          "bytes": 22372,
+          "rows_parsed": 57,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t15",
+          "title": "State: Maharashtra",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t15.csv",
+          "sha256": "37c0e89e8449ebd634970d5ab270e4d73851534d43f273e08f57a09ffc759b0f",
+          "bytes": 20890,
+          "rows_parsed": 50,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t16",
+          "title": "State: Manipur",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t16.csv",
+          "sha256": "cd78c324b9be5bd55dc1c755c8f9c65c35209b7572d39205d11b3d9eac320c72",
+          "bytes": 6950,
+          "rows_parsed": 19,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t17",
+          "title": "State: Meghalaya",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t17.csv",
+          "sha256": "38a8b435ded4a4566d352f3f26d9d1f43c8c064a5636d6852ec12e5574e7e206",
+          "bytes": 5276,
+          "rows_parsed": 13,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t18",
+          "title": "State: Mizoram",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t18.csv",
+          "sha256": "3bd747610dc38d15e57ba05fea4d672d4ddb6195e954d41d71fbfaed56b2c39b",
+          "bytes": 5388,
+          "rows_parsed": 14,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t19",
+          "title": "State: Nagaland",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t19.csv",
+          "sha256": "4209658dbe507aae0f87484b47f8e9a1ab08a29e8d795dc742075cdf4c521114",
+          "bytes": 4722,
+          "rows_parsed": 12,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t2",
+          "title": "State: Arunachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t2.csv",
+          "sha256": "6bec987900ab2a8866dbe5ccba901d41b281dd831ba65a56d61c5d3256a8742c",
+          "bytes": 9719,
+          "rows_parsed": 28,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t20",
+          "title": "State: Odisha",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t20.csv",
+          "sha256": "10627af2ae706782d6024c942527c61895800f9ccf2cb405e3235fbd0d91a796",
+          "bytes": 14947,
+          "rows_parsed": 38,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t21",
+          "title": "State: Punjab",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t21.csv",
+          "sha256": "072f1b8d9750b2981620cffed02e5f4f210c736ef0580437a089d044481f5864",
+          "bytes": 12986,
+          "rows_parsed": 34,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t22",
+          "title": "State: Rajasthan",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t22.csv",
+          "sha256": "364d5a0519dbaf650c00b8943830d3934c21d60fbbb92ae81379cf2783ed49a1",
+          "bytes": 19047,
+          "rows_parsed": 49,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t23",
+          "title": "State: Sikkim",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t23.csv",
+          "sha256": "a2c1723e0d871c6d2cad94a69e2f716377f72458da6460e1993df0ee8e80fca0",
+          "bytes": 2917,
+          "rows_parsed": 6,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t24",
+          "title": "State: Tamil Nadu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t24.csv",
+          "sha256": "184bf5b441292f672ee4cd783f5bde12f2638817560c9979c828aba5d11d85d1",
+          "bytes": 18705,
+          "rows_parsed": 48,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t25",
+          "title": "State: Telangana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t25.csv",
+          "sha256": "035b0148b4ae3158727cef0d6aae6df885a0a358f5ba91735e14021e65713320",
+          "bytes": 12988,
+          "rows_parsed": 31,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t26",
+          "title": "State: Tripura",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t26.csv",
+          "sha256": "a654c9736040aa9bb2fb0310b74db826357ebd09c8b2032f4c624d7d291220ac",
+          "bytes": 4381,
+          "rows_parsed": 10,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t27",
+          "title": "State: Uttar Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t27.csv",
+          "sha256": "457296644f8af1bcf3b8307521b1659ce486433ca7c0d7b5bc652e43847f4b3c",
+          "bytes": 31132,
+          "rows_parsed": 80,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t28",
+          "title": "State: Uttarakhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t28.csv",
+          "sha256": "e13bc696fbbbbf193c8b502ffdbd1f19719883814a875f68104f61dc66018125",
+          "bytes": 6409,
+          "rows_parsed": 16,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t29",
+          "title": "State: West Bengal",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t29.csv",
+          "sha256": "8e51edb6bfe5b582916b4c89f6a27f0a2972c5eeb85e5a5f9e8c2648ddf24862",
+          "bytes": 15729,
+          "rows_parsed": 40,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t3",
+          "title": "State: Assam",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t3.csv",
+          "sha256": "f242c83299621f25566cb24566ecf13e2ea8ea2641ce3b9ca32aeec55bcafd47",
+          "bytes": 15799,
+          "rows_parsed": 41,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t30",
+          "title": "State: A&N Islands",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t30.csv",
+          "sha256": "b3b47f414e2580f893ac08faeba27a8a10500e430be1c33bf3de1121bdc46f06",
+          "bytes": 2330,
+          "rows_parsed": 4,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t31",
+          "title": "State: Chandigarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t31.csv",
+          "sha256": "ab3e96dcbcea9cbde69bac2c9459dca2c15ae65379de37faf5aec1a7b3fea0c1",
+          "bytes": 1794,
+          "rows_parsed": 2,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t32",
+          "title": "State: D&N Haveli and Daman & Diu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t32.csv",
+          "sha256": "e148d90c87414d7ea1a5e801df4b6f678d27fba868c956a7fac5bb47183220a4",
+          "bytes": 2326,
+          "rows_parsed": 4,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t33",
+          "title": "State: Delhi",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t33.csv",
+          "sha256": "3b6b0c71fcdb09fba691782a34465e888c94ba45844aa691714aa6df3a818cd6",
+          "bytes": 9868,
+          "rows_parsed": 24,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t34",
+          "title": "State: Ladakh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t34.csv",
+          "sha256": "3311b5166917640f88c39b6b818c61a86bd4e681ed59818825feba691398bf1e",
+          "bytes": 1998,
+          "rows_parsed": 3,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t35",
+          "title": "State: Lakshadweep",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t35.csv",
+          "sha256": "39c2d4758bd73e277770665dbde0df2474346c6cceae3b7d486df528f9bd2df1",
+          "bytes": 1669,
+          "rows_parsed": 2,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t36",
+          "title": "State: Puducherry",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t36.csv",
+          "sha256": "d83a3a999eb0db06e7734c7799c34874ae3ca4d098183b37100316867b782725",
+          "bytes": 2089,
+          "rows_parsed": 3,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t4",
+          "title": "State: Bihar",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t4.csv",
+          "sha256": "4bcc25336b245bfd1ef302cfb458290a4f2cb66f20d78767084ee077e17329a4",
+          "bytes": 18169,
+          "rows_parsed": 47,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t5",
+          "title": "State: Chhattisgarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t5.csv",
+          "sha256": "1ef4e18388b59f8f6f07d43b224d0b6f94727a89c42dc8c88813ddd7fab3e442",
+          "bytes": 11758,
+          "rows_parsed": 30,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t6",
+          "title": "State: Goa",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t6.csv",
+          "sha256": "39583931ce1dce4404681b13dc354c8e3f19fa9d46e98462913c6519af7d33eb",
+          "bytes": 2429,
+          "rows_parsed": 4,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t7",
+          "title": "State: Gujarat",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t7.csv",
+          "sha256": "a754ad44453c53ca6eace586754fc6a088be736aa22f489d3a06020948e8310e",
+          "bytes": 18989,
+          "rows_parsed": 51,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t8",
+          "title": "State: Haryana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t8.csv",
+          "sha256": "d2d2d242f29b4cbf33105a6b38cb9b8b3648a2c4f0d79d0f5aa04b0da11750b6",
+          "bytes": 11102,
+          "rows_parsed": 26,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2021/1_16730065601districtwiseipccrimes2021_t9",
+          "title": "State: Himachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/1_16730065601districtwiseipccrimes2021_t9.csv",
+          "sha256": "8baa7c1c66753447758873a86e6aab9611ea5e3abc539fecbb12deb56e2b177b",
+          "bytes": 6794,
+          "rows_parsed": 17,
+          "n_crime_cols": 142
+        }
+      ]
+    },
+    "ipc_2022": {
+      "path": "data\\ncrb_2021_2024\\ipc_2022.csv",
+      "law_family": "IPC",
+      "year": 2022,
+      "rows": 970,
+      "crime_columns": 284,
+      "sha256": "970f59c3fa374ec96b1f3229cde0ed5a5c82e8b4bd20444f302b81b37b4693b0",
+      "fragments": [
+        {
+          "table_id": "cii/2022/1_1-districtwiseipccrimes2022_t1",
+          "title": "Districtwise IPC Crimes - 2022",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2022/1_1-districtwiseipccrimes2022_t1.csv",
+          "sha256": "3a99855f3c09e7b8e4af20745ea8547d78e09ee31d9cd76659a87acbe0afbe3c",
+          "bytes": 217145,
+          "rows_parsed": 537,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2022/1_1-districtwiseipccrimes2022_t2",
+          "title": "State: Odisha",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2022/1_1-districtwiseipccrimes2022_t2.csv",
+          "sha256": "9517da7d6299b6eaf71dfbe375e739de7783550057f2128a7fd1e19dfe41cde7",
+          "bytes": 139441,
+          "rows_parsed": 364,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2022/1_1-districtwiseipccrimes2022_t3",
+          "title": "State: Delhi",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2022/1_1-districtwiseipccrimes2022_t3.csv",
+          "sha256": "0075b5ab3367acfa3f8536e67165e9711d180c998f994f4d46a528fcf532d709",
+          "bytes": 25681,
+          "rows_parsed": 69,
+          "n_crime_cols": 142
+        }
+      ]
+    },
+    "ipc_2023": {
+      "path": "data\\ncrb_2021_2024\\ipc_2023.csv",
+      "law_family": "IPC",
+      "year": 2023,
+      "rows": 995,
+      "crime_columns": 284,
+      "sha256": "a26b6c4c1f3e76ec2cca5a49476a25eb760635b63b4225ce802c9c923c845e16",
+      "fragments": [
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t1",
+          "title": "Districtwise IPC Crimes - 2023",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t1.csv",
+          "sha256": "498aa6fd81d5a494243e045a4cfe7edda2d02359b5064c95348d7b263dec83c0",
+          "bytes": 26625,
+          "rows_parsed": 29,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t10",
+          "title": "State: Jharkhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t10.csv",
+          "sha256": "6963eb871f3dff1d26e508f4a8e6a1a4e4101f29211dc580e055613823e5a6c3",
+          "bytes": 10635,
+          "rows_parsed": 27,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t11",
+          "title": "State: Karnataka",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t11.csv",
+          "sha256": "9b088a8b97f349aea56f3341e50225199c5dfa6910b92110a5b30fcf4d71f867",
+          "bytes": 15872,
+          "rows_parsed": 39,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t12",
+          "title": "State: Kerala",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t12.csv",
+          "sha256": "fad8bde30c273ac319f7910e1b004cb67f3d30e44733a684d5a1b884f81fb7e7",
+          "bytes": 10093,
+          "rows_parsed": 23,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t13",
+          "title": "State: Madhya Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t13.csv",
+          "sha256": "41a2b12813ff16d5b950204d7fe88723e010f163217c2eb610271a87a1b06f2c",
+          "bytes": 23104,
+          "rows_parsed": 59,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t14",
+          "title": "State: Maharashtra",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t14.csv",
+          "sha256": "6985cdf6c505d3fd14a2b6982493d236f26a4e749b66878ca8fdacb3f865b7a2",
+          "bytes": 21130,
+          "rows_parsed": 50,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t15",
+          "title": "State: Manipur",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t15.csv",
+          "sha256": "04c0bd34cb5b7a9f49c92e44b63b6acee4a1aa72bcae495094afacf2ab752949",
+          "bytes": 7140,
+          "rows_parsed": 19,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t16",
+          "title": "State: Meghalaya",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t16.csv",
+          "sha256": "f96404eac1797029f57db68a5b0252f1bfa0a09c10bbacdf97edba8e25f18c6c",
+          "bytes": 5590,
+          "rows_parsed": 14,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t17",
+          "title": "State: Mizoram",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t17.csv",
+          "sha256": "bf74f58ebe371d24be49e42c837c36f229b2ac6b98731800a2f9d96c2e560190",
+          "bytes": 5719,
+          "rows_parsed": 15,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t18",
+          "title": "State: Nagaland",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t18.csv",
+          "sha256": "9325df19a067a5ab58198c5c306692a1d0927f801ff6432197ec01d89dde51a3",
+          "bytes": 6514,
+          "rows_parsed": 18,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t19",
+          "title": "State: Odisha",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t19.csv",
+          "sha256": "d1f645e85512a1aa11ee62d3b9530272391c2b873cf054a03b422bd15ae15160",
+          "bytes": 14905,
+          "rows_parsed": 38,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t2",
+          "title": "State: Arunachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t2.csv",
+          "sha256": "b00127ddb8613ac97a36cfb611ac758ad5ba910114341d73b5cb35e1eadfcfbe",
+          "bytes": 9717,
+          "rows_parsed": 28,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t20",
+          "title": "State: Punjab",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t20.csv",
+          "sha256": "86dcd58927f100446d2666084095179e2d879efe3a9eee769866b25d5cf570f1",
+          "bytes": 13300,
+          "rows_parsed": 35,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t21",
+          "title": "State: Rajasthan",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t21.csv",
+          "sha256": "064eb02679c0d06b1af45ed93dd27bd4c4f3abd904db1ab74754c2ff3ef187e4",
+          "bytes": 24658,
+          "rows_parsed": 65,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t22",
+          "title": "State: Sikkim",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t22.csv",
+          "sha256": "646f7378dd4fae76300ea1ece36a9b1d46094847d19d80c02afed30dd699643d",
+          "bytes": 3553,
+          "rows_parsed": 8,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t23",
+          "title": "State: Tamil Nadu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t23.csv",
+          "sha256": "09e374347528f557eb999b6ac2c82471130e06650c085c9e2bc8371057ccf448",
+          "bytes": 19793,
+          "rows_parsed": 51,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t24",
+          "title": "State: Telangana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t24.csv",
+          "sha256": "56ea714be6bb0a744d77c8437d8dddb0fb612ef155fdafea3b7b4be1da95a46d",
+          "bytes": 13138,
+          "rows_parsed": 31,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t25",
+          "title": "State: Tripura",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t25.csv",
+          "sha256": "76cf5f01704b3d4af3b04eaa34da47644457b416c245d0a940fcc2e8be31eaa0",
+          "bytes": 4353,
+          "rows_parsed": 10,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t26",
+          "title": "State: Uttar Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t26.csv",
+          "sha256": "01b6f7ff2e3985423e862179155dd90984784a42cb3061d8ff0a562f7b7186d6",
+          "bytes": 30022,
+          "rows_parsed": 77,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t27",
+          "title": "State: Uttarakhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t27.csv",
+          "sha256": "724855b083aa25e9e8f6dbe5dfe8513a9a3bc123d408ac017ecb4ee38f2424ee",
+          "bytes": 6497,
+          "rows_parsed": 16,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t28",
+          "title": "State: West Bengal",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t28.csv",
+          "sha256": "59ebf94080501363ec5a9369bd554a47ccd5476e24f6017d7b452ea91e37b5be",
+          "bytes": 15700,
+          "rows_parsed": 40,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t29",
+          "title": "State: A&N Islands",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t29.csv",
+          "sha256": "984c678bad4fd70eaf43d1d7f45a2373163bd2f6666ac7ef7e76b9d5896fda42",
+          "bytes": 2353,
+          "rows_parsed": 4,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t3",
+          "title": "State: Assam",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t3.csv",
+          "sha256": "6e9065f0dcff159f535dd573a09c1fd9ca4165bdee5fade916bc688e1c5496af",
+          "bytes": 15800,
+          "rows_parsed": 43,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t30",
+          "title": "State: Chandigarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t30.csv",
+          "sha256": "f415e4b0f0f9e225389525bdb4b66beb2b512ec99f78741e885e02c8a2e0e292",
+          "bytes": 1798,
+          "rows_parsed": 2,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t31",
+          "title": "State: D&N Haveli and Daman & Diu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t31.csv",
+          "sha256": "37988b3e41d40c7f3d524f1dc90b61f228372961ba1343d5fcb73d9d8a4fda8f",
+          "bytes": 2345,
+          "rows_parsed": 4,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t32",
+          "title": "State: Delhi",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t32.csv",
+          "sha256": "3e5e94d9a1d33e45eb845b61f419512c41c7e6e3e0f24fae1b3cbfd2c19475cd",
+          "bytes": 9878,
+          "rows_parsed": 24,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t33",
+          "title": "State: Jammu & Kashmir",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t33.csv",
+          "sha256": "a387c6ba96de2c552debbfcc3ad3f3c478d0a65df8005970528713ab66036ee2",
+          "bytes": 13280,
+          "rows_parsed": 37,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t34",
+          "title": "State: Ladakh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t34.csv",
+          "sha256": "c018d878a4b0e647285e4ca95e939e3920c5a53e21692de141070f0f2ce7f068",
+          "bytes": 2001,
+          "rows_parsed": 3,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t35",
+          "title": "State: Lakshadweep",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t35.csv",
+          "sha256": "3500212c137e9ff757497caf2548214ca467e7b5ba6b7900fdef5b0046fea4f1",
+          "bytes": 1667,
+          "rows_parsed": 2,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t36",
+          "title": "State: Puducherry",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t36.csv",
+          "sha256": "1a9f8387eb0c1f53b766f5a6c1358e156004697bb6c2ee19dc071266729c4cad",
+          "bytes": 2123,
+          "rows_parsed": 3,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t4",
+          "title": "State: Bihar",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t4.csv",
+          "sha256": "9eef8ee5d8a3a785decf1dacd477d0dfe576294395161f835d6d939e636aee93",
+          "bytes": 18349,
+          "rows_parsed": 47,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t5",
+          "title": "State: Chhattisgarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t5.csv",
+          "sha256": "d79e7efcef8793b67ff000232c738a55b826e2d72ac08591ce84067602ef4ed0",
+          "bytes": 13466,
+          "rows_parsed": 35,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t6",
+          "title": "State: Goa",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t6.csv",
+          "sha256": "393005db91eb681bcd538324e3e16c3d804fd53c9462891fe4ecc6669547b1d0",
+          "bytes": 2439,
+          "rows_parsed": 4,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t7",
+          "title": "State: Gujarat",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t7.csv",
+          "sha256": "be86cfd6e4494b0af57582979590d372e892f3950e6cbefc5fe941045c5c2f3d",
+          "bytes": 19057,
+          "rows_parsed": 51,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t8",
+          "title": "State: Haryana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t8.csv",
+          "sha256": "1820ed5cdc438d333e8a0a122ac47f3d847b8b3c6b9b29f991689cf63fb65168",
+          "bytes": 11130,
+          "rows_parsed": 26,
+          "n_crime_cols": 142
+        },
+        {
+          "table_id": "cii/2023/1_1districtwiseipccrimes20231_t9",
+          "title": "State: Himachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/1_1districtwiseipccrimes20231_t9.csv",
+          "sha256": "d9adc3ab04bd2f3b465e8e6be3805e6f9365942ad77a05dbf1ed34505e54c50e",
+          "bytes": 7149,
+          "rows_parsed": 18,
+          "n_crime_cols": 142
+        }
+      ]
+    },
+    "ipc_2024": {
+      "path": "data\\ncrb_2021_2024\\ipc_2024.csv",
+      "law_family": "BNS",
+      "year": 2024,
+      "rows": 1000,
+      "crime_columns": 308,
+      "sha256": "5de6e0e8b7577fe8f3b3f4376e552f72aaea7dd96cdd260108a36ba0a4de2d83",
+      "fragments": [
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t1",
+          "title": "Districtwise IPC/BNS Crimes - 2024",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t1.csv",
+          "sha256": "a52066d149a40ce6f4ab64077de9f558c15a23cd3af867e5df9be8e8bade3dc4",
+          "bytes": 31878,
+          "rows_parsed": 29,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t10",
+          "title": "State: Jharkhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t10.csv",
+          "sha256": "1c06f92cacffe20611dcec83df1448135898bda662bd66e6a21a50301918a1e6",
+          "bytes": 11327,
+          "rows_parsed": 27,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t11",
+          "title": "State: Karnataka",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t11.csv",
+          "sha256": "3aa0c46897a842786937ede225574661b794d00a5fd1aef8b4c05e9cd8490611",
+          "bytes": 16554,
+          "rows_parsed": 39,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t12",
+          "title": "State: Kerala",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t12.csv",
+          "sha256": "a98600e2fbb727343ff3b6d763c89da18403ac231ec6f6b7e8ae698e6aa78917",
+          "bytes": 10417,
+          "rows_parsed": 23,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t13",
+          "title": "State: Madhya Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t13.csv",
+          "sha256": "30ddd7879fec5942872599844aab121e02ba2528f02dd6701fd6732a1564e002",
+          "bytes": 25168,
+          "rows_parsed": 62,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t14",
+          "title": "State: Maharashtra",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t14.csv",
+          "sha256": "e2a1498937725d2b6508001330d4384f22a960e7b658501ea1a2ca710e39c072",
+          "bytes": 21978,
+          "rows_parsed": 50,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t15",
+          "title": "State: Manipur",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t15.csv",
+          "sha256": "14717f771aafbb7444edbf4f19b1a561da04c19176255dc188acf77f8a247d15",
+          "bytes": 7556,
+          "rows_parsed": 19,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t16",
+          "title": "State: Meghalaya",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t16.csv",
+          "sha256": "9735e935aad82fdd19b9178e7a77b0a19d5cd9ada90ae5dffcc5b2c5543b241a",
+          "bytes": 6026,
+          "rows_parsed": 14,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t17",
+          "title": "State: Mizoram",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t17.csv",
+          "sha256": "f455fb7110c5cf8255aef2dbe096a2bcdfa96addabed897bdaf2544403b1b71c",
+          "bytes": 6187,
+          "rows_parsed": 15,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t18",
+          "title": "State: Nagaland",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t18.csv",
+          "sha256": "0a797742ec14e60f1d6f88a7250479d5270b2adea34f210d9a716990025b748e",
+          "bytes": 7025,
+          "rows_parsed": 18,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t19",
+          "title": "State: Odisha",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t19.csv",
+          "sha256": "b54ab764c2759b15678b6935217429dff782440381611fa26ab35de4d76f818b",
+          "bytes": 16099,
+          "rows_parsed": 38,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t2",
+          "title": "State: Arunachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t2.csv",
+          "sha256": "4dce5fce79fdf5e295e79584fcedda298aa7bf2f1797edf68cc2a7f601f2e0ea",
+          "bytes": 10472,
+          "rows_parsed": 28,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t20",
+          "title": "State: Punjab",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t20.csv",
+          "sha256": "73ffbdeb85a1c061baf0121a03535f364888c6249e1e0fd834c48197f4c9054d",
+          "bytes": 14160,
+          "rows_parsed": 35,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t21",
+          "title": "State: Rajasthan",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t21.csv",
+          "sha256": "96f9412139abb66ded506acb49050b18ceee504fcd436c35d14813c9cf2d6080",
+          "bytes": 26235,
+          "rows_parsed": 65,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t22",
+          "title": "State: Sikkim",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t22.csv",
+          "sha256": "76e4e9cb3f6a145b72abcbf4dd3e7ea4b95fc02647435ad94368211f7bf6920c",
+          "bytes": 3833,
+          "rows_parsed": 8,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t23",
+          "title": "State: Tamil Nadu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t23.csv",
+          "sha256": "1963d8e0c7234230aebec1551db606f56e867917354b391ff6105c8d958b3daa",
+          "bytes": 20614,
+          "rows_parsed": 51,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t24",
+          "title": "State: Telangana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t24.csv",
+          "sha256": "74d2b49adfba900394e5dde06986d5ead09c6185f5d5b5b3ca70d396b4961690",
+          "bytes": 13861,
+          "rows_parsed": 31,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t25",
+          "title": "State: Tripura",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t25.csv",
+          "sha256": "a9ce1fc617e06e74fb4be3c3d9f1347c60d931cc127d4bf4e033f3432948643d",
+          "bytes": 4950,
+          "rows_parsed": 11,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t26",
+          "title": "State: Uttar Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t26.csv",
+          "sha256": "87c3318aaa74aecd6425576d0e494bab1b411de5515570720e77b0b0afccf7c4",
+          "bytes": 31494,
+          "rows_parsed": 77,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t27",
+          "title": "State: Uttarakhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t27.csv",
+          "sha256": "fb3c4faab253b89b80c7a55820afe8d27d90feaabb2a230a4cba2f251d80988e",
+          "bytes": 6924,
+          "rows_parsed": 16,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t28",
+          "title": "State: West Bengal",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t28.csv",
+          "sha256": "fb1829a08e88a2e2f3d03316ed57d05caeb967826504f0765f06b25cf752e260",
+          "bytes": 16651,
+          "rows_parsed": 40,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t29",
+          "title": "State: A&N Islands",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t29.csv",
+          "sha256": "ae7497b391a3bbede3640938cb95cbfcc2dd83f45473fb0a44bc1cc4c99824ee",
+          "bytes": 2529,
+          "rows_parsed": 4,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t3",
+          "title": "State: Assam",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t3.csv",
+          "sha256": "eba3685d7e1666174a2843d559e631eede7c045c98ca9b7ece1f0d3eb57c4d45",
+          "bytes": 16661,
+          "rows_parsed": 43,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t30",
+          "title": "State: Chandigarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t30.csv",
+          "sha256": "e86a4121d1ef61d53a245be2dc861c032e4ee948b6a751fe245f1b1c98ebfa01",
+          "bytes": 1942,
+          "rows_parsed": 2,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t31",
+          "title": "State: D&N Haveli and Daman & Diu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t31.csv",
+          "sha256": "02453b0ed7aea04197badd6513a13b1663cd37db6478b980e7ab07666b4ef12d",
+          "bytes": 2519,
+          "rows_parsed": 4,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t32",
+          "title": "State: Delhi",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t32.csv",
+          "sha256": "001018ffd4b9eda53946a8139a6f48646a6546c47d7cf1b2b09f063a8463f47b",
+          "bytes": 10480,
+          "rows_parsed": 24,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t33",
+          "title": "State: Jammu & Kashmir",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t33.csv",
+          "sha256": "fc8f713f391122f6519add6c0b49682242667a2634111c219dcad15b64fe0148",
+          "bytes": 14083,
+          "rows_parsed": 37,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t34",
+          "title": "State: Ladakh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t34.csv",
+          "sha256": "f53072fda00164187f8d605dea1b49bfd9723f1cdcbb0d342c5adf492c157792",
+          "bytes": 2160,
+          "rows_parsed": 3,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t35",
+          "title": "State: Lakshadweep",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t35.csv",
+          "sha256": "274bf8896052d1760c649bcdc935326d19fc7056520883971bdd2c75320cf9ae",
+          "bytes": 1807,
+          "rows_parsed": 2,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t36",
+          "title": "State: Puducherry",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t36.csv",
+          "sha256": "2f4954caea0c48139fe0f0919e55874c9554f6c77cf8325e5711dcd48c6fae8f",
+          "bytes": 2276,
+          "rows_parsed": 3,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t4",
+          "title": "State: Bihar",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t4.csv",
+          "sha256": "34e95e7c7d53ed401283ee45469c1352efe25dc33e1d3254b25e2734a1059644",
+          "bytes": 19524,
+          "rows_parsed": 47,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t5",
+          "title": "State: Chhattisgarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t5.csv",
+          "sha256": "bd53b9c09267c214b3cb71e49feac10822da5613c62ded9fc66633667e90fb1b",
+          "bytes": 14256,
+          "rows_parsed": 35,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t6",
+          "title": "State: Goa",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t6.csv",
+          "sha256": "8901a05a8bb29e07b37e38eaaa19a25c5b069e3b869f82f97519e96abc95e808",
+          "bytes": 2628,
+          "rows_parsed": 4,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t7",
+          "title": "State: Gujarat",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t7.csv",
+          "sha256": "b64ad18f614121e645eb446ac59a7fba080929ed9960e84ecd88bbf1581358d6",
+          "bytes": 20051,
+          "rows_parsed": 51,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t8",
+          "title": "State: Haryana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t8.csv",
+          "sha256": "bb07a4fe77e50805df3cb54dd62f6abf2aeafbbfee3e02530a1bb717d1a9960e",
+          "bytes": 12013,
+          "rows_parsed": 27,
+          "n_crime_cols": 154
+        },
+        {
+          "table_id": "cii/2024/1_1districtwiseipccrimes2024_t9",
+          "title": "State: Himachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/1_1districtwiseipccrimes2024_t9.csv",
+          "sha256": "464e63820591f54d334c2a44ef4fabf1aec710af5a2edece38b8b8c421cf10ff",
+          "bytes": 7566,
+          "rows_parsed": 18,
+          "n_crime_cols": 154
+        }
+      ]
+    },
+    "sll_2021": {
+      "path": "data\\ncrb_2021_2024\\sll_2021.csv",
+      "law_family": "SLL",
+      "year": 2021,
+      "rows": 944,
+      "crime_columns": 182,
+      "sha256": "1062e26ee52803f386be9a60387effd390cb964d0f48e27c9a1db1caf41a6753",
+      "fragments": [
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t1",
+          "title": "Districtwise SLL Crimes - 2020",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t1.csv",
+          "sha256": "f562385b8b3943fe3832ca18beb6144c3b035eff9a03e3b8fe7349602f845ddf",
+          "bytes": 12988,
+          "rows_parsed": 21,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t10",
+          "title": "State: Jammu & Kashmir",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t10.csv",
+          "sha256": "a3b67cfdb082e7be9120cae37e47c79e4f1c1cfc2321b2dd02bf225bb276bcf9",
+          "bytes": 7283,
+          "rows_parsed": 32,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t11",
+          "title": "State: Jharkhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t11.csv",
+          "sha256": "6d0d93f4492a027776316f5df18e9f915a26aec5fae7a481e7b2c04e415e2c5f",
+          "bytes": 6558,
+          "rows_parsed": 27,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t12",
+          "title": "State: Karnataka",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t12.csv",
+          "sha256": "929060fce5982dec278cc8ece08bd44db5a5baa1d0ec3b87c121cb2058f81046",
+          "bytes": 9127,
+          "rows_parsed": 38,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t13",
+          "title": "State: Kerala",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t13.csv",
+          "sha256": "555e2956e28686ed20218f694855579107e9699e27c79697d3f75881476294b7",
+          "bytes": 6075,
+          "rows_parsed": 23,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t14",
+          "title": "State: Madhya Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t14.csv",
+          "sha256": "1309d932221330f87da1e0d88e4667a1ba365438132b331b00449c39d83db1da",
+          "bytes": 13343,
+          "rows_parsed": 57,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t15",
+          "title": "State: Maharashtra",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t15.csv",
+          "sha256": "2da3ea98adcd57ad6de1eb2f8e4d8c24980b6560a2b841095486f6dd8669cf97",
+          "bytes": 12201,
+          "rows_parsed": 50,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t16",
+          "title": "State: Manipur",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t16.csv",
+          "sha256": "e485eb905fe40cc3ca2d1ab45018a1c3f7c3fabf0b2a090c6073dfdb6d2199e2",
+          "bytes": 4474,
+          "rows_parsed": 19,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t17",
+          "title": "State: Meghalaya",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t17.csv",
+          "sha256": "46c468c1f1130c95647c56f67b05d0e5a6303de77dd04c8cc493cd4bfbdb74e6",
+          "bytes": 3360,
+          "rows_parsed": 13,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t18",
+          "title": "State: Mizoram",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t18.csv",
+          "sha256": "d0d6e93df8ee352c1759447fce7ee84176b77e8129ae2745ac13d835f8168713",
+          "bytes": 3438,
+          "rows_parsed": 14,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t19",
+          "title": "State: Nagaland",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t19.csv",
+          "sha256": "b809f7ff9ab91fccf2013e698ee0c2880b5080c07667ed4dc4a7c72174fb2083",
+          "bytes": 3046,
+          "rows_parsed": 12,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t2",
+          "title": "State: Arunachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t2.csv",
+          "sha256": "3cd955baee1050cee17fd38072586369a83a908070e22e2f9799f667fff37c88",
+          "bytes": 6247,
+          "rows_parsed": 28,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t20",
+          "title": "State: Odisha",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t20.csv",
+          "sha256": "9e4add0f5a5b0fc10991ee70d2468439aa5557c5c6a4d3a7fde72a2470eed492",
+          "bytes": 8709,
+          "rows_parsed": 38,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t21",
+          "title": "State: Punjab",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t21.csv",
+          "sha256": "5170eb747ad91d82c356f6952a04469bcd378eafeb74c82974516b8f8fb02513",
+          "bytes": 8093,
+          "rows_parsed": 34,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t22",
+          "title": "State: Rajasthan",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t22.csv",
+          "sha256": "61aa84f7d91735f91330f278f5bc8159196a6d0ba450b99148c8a8d4cb69f856",
+          "bytes": 11645,
+          "rows_parsed": 49,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t23",
+          "title": "State: Sikkim",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t23.csv",
+          "sha256": "ef8cdbc927a8df97156acac16f9c8a723da389944f5790f70ed4aa3c481ada5d",
+          "bytes": 1842,
+          "rows_parsed": 6,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t24",
+          "title": "State: Tamil Nadu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t24.csv",
+          "sha256": "6302f9c026f4d024246d0c4619ba4f8b8859c037d8e8d5c79f6c7e44b30d0cc0",
+          "bytes": 12041,
+          "rows_parsed": 48,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t25",
+          "title": "State: Telangana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t25.csv",
+          "sha256": "c4dc1f02b062965af71bec13745ce5079c604777d46870bda35bef000e4d0ed1",
+          "bytes": 7500,
+          "rows_parsed": 31,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t26",
+          "title": "State: Tripura",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t26.csv",
+          "sha256": "356edd8cd7eb163ad92d0d6d4fa53b149a0847c708c69d8d26adadfd1a82478a",
+          "bytes": 2662,
+          "rows_parsed": 10,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t27",
+          "title": "State: Uttar Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t27.csv",
+          "sha256": "5c3b8eabd8eb84cc8dc382d243a20ecdf8f77e27911c9d63ddfba6f3fba3e495",
+          "bytes": 19333,
+          "rows_parsed": 80,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t28",
+          "title": "State: Uttarakhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t28.csv",
+          "sha256": "65ac0e984b2952c4ada5593abe7b55300dce3f0f9c2b01c0fa092eaa6e6b18d3",
+          "bytes": 4150,
+          "rows_parsed": 16,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t29",
+          "title": "State: West Bengal",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t29.csv",
+          "sha256": "c8090b512cc232565b9a9c89158d341f8a4db2d58b02055dc9ad2fcf00f536b9",
+          "bytes": 9493,
+          "rows_parsed": 40,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t3",
+          "title": "State: Assam",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t3.csv",
+          "sha256": "acc2b5da6c3e1b46d0ad3e7f544ab8a8a80629bc00db16b522c9b8e3f248a19e",
+          "bytes": 9260,
+          "rows_parsed": 41,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t30",
+          "title": "State: A&N Islands",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t30.csv",
+          "sha256": "823863eef5d0b1e061d304845c168b27387509cde21a96595b87a4809b9fb56d",
+          "bytes": 1495,
+          "rows_parsed": 4,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t31",
+          "title": "State: Chandigarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t31.csv",
+          "sha256": "05d0f2d3bf8a21186c0313b674ff723008a5420d0737272675c06f3db2629d38",
+          "bytes": 1086,
+          "rows_parsed": 2,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t32",
+          "title": "State: D&N Haveli and Daman & Diu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t32.csv",
+          "sha256": "61acf26d73ff9ca7664aa182d6c88c0004872184f9719cd454122238b744b2ec",
+          "bytes": 1441,
+          "rows_parsed": 4,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t33",
+          "title": "State: Delhi",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t33.csv",
+          "sha256": "c9d5fac6da26d5e2285a557addd22dfab36f416beeb7d89c6f4c97bda8d112b2",
+          "bytes": 5864,
+          "rows_parsed": 24,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t34",
+          "title": "State: Ladakh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t34.csv",
+          "sha256": "bb43b68cd2f1e453385239dab043ba80af4ec64b04e48550602714245baf7736",
+          "bytes": 1241,
+          "rows_parsed": 3,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t35",
+          "title": "State: Lakshadweep",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t35.csv",
+          "sha256": "1b41cc7f5de5b4baaeedb2261ac195023c6ab630e9db57b8f980848e8d45c79d",
+          "bytes": 1055,
+          "rows_parsed": 2,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t36",
+          "title": "State: Puducherry",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t36.csv",
+          "sha256": "a64cbf019c6bd571237c4b8f346af0152425cbd5bdd521930a426d7841be009d",
+          "bytes": 1289,
+          "rows_parsed": 3,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t4",
+          "title": "State: Bihar",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t4.csv",
+          "sha256": "83e19dd475720a52fd104c4403ca692a452c7f3817981542635815a317422625",
+          "bytes": 11052,
+          "rows_parsed": 47,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t5",
+          "title": "State: Chhattisgarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t5.csv",
+          "sha256": "42b6cbd9207e33509d119a7c9b4edd5c177fbe37bd05e46dfe25cf1eccd4e7fd",
+          "bytes": 7091,
+          "rows_parsed": 30,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t6",
+          "title": "State: Goa",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t6.csv",
+          "sha256": "fe1ac3fdb4190966199393f38e32b4418e83b6dd00a038cf266b207d4a924410",
+          "bytes": 1479,
+          "rows_parsed": 4,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t7",
+          "title": "State: Gujarat",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t7.csv",
+          "sha256": "75deb8dd59166fd747f1bf03be27454b6d10b55042b9527eac70f5b99c929bf6",
+          "bytes": 11929,
+          "rows_parsed": 51,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t8",
+          "title": "State: Haryana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t8.csv",
+          "sha256": "dd5b11b0d2685dd1b99b9ef38e7893104e15c15ea93958a16ac64e82ec314807",
+          "bytes": 6489,
+          "rows_parsed": 26,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2021/2_16730066142districtwisesllcrimes2021_t9",
+          "title": "State: Himachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2021/2_16730066142districtwisesllcrimes2021_t9.csv",
+          "sha256": "90d7ff7098f58c431706f0fd37f4e0f6fb1ff286988edef1c28dab593dfffc62",
+          "bytes": 4168,
+          "rows_parsed": 17,
+          "n_crime_cols": 91
+        }
+      ]
+    },
+    "sll_2022": {
+      "path": "data\\ncrb_2021_2024\\sll_2022.csv",
+      "law_family": "SLL",
+      "year": 2022,
+      "rows": 970,
+      "crime_columns": 182,
+      "sha256": "eb0a4ece49ab1c61c62fc6ff3ae547c0f02d9c17cfdb1c5bec6fd16ab5825f63",
+      "fragments": [
+        {
+          "table_id": "cii/2022/2_2-districtwisesllcrimes2022_t1",
+          "title": "Districtwise SLL Crimes - 2022",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2022/2_2-districtwisesllcrimes2022_t1.csv",
+          "sha256": "267f2d7e93078b436f5146e326743228ada532d12d6012b2cffd4cf9f0b8a4d5",
+          "bytes": 134324,
+          "rows_parsed": 537,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2022/2_2-districtwisesllcrimes2022_t2",
+          "title": "State: Odisha",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2022/2_2-districtwisesllcrimes2022_t2.csv",
+          "sha256": "3c545c821ee06e3f31c45fc4cd6fe15c7955d8555fa17d8b337a7a004e487d2f",
+          "bytes": 88016,
+          "rows_parsed": 364,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2022/2_2-districtwisesllcrimes2022_t3",
+          "title": "State: Delhi",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2022/2_2-districtwisesllcrimes2022_t3.csv",
+          "sha256": "c0075505b22866788b812cc953b85a3016bd29879ed5aaf4367f7a65b20403fb",
+          "bytes": 16167,
+          "rows_parsed": 69,
+          "n_crime_cols": 91
+        }
+      ]
+    },
+    "sll_2023": {
+      "path": "data\\ncrb_2021_2024\\sll_2023.csv",
+      "law_family": "SLL",
+      "year": 2023,
+      "rows": 995,
+      "crime_columns": 182,
+      "sha256": "9d0f2842d4c9cd19cd5f2bbbf04a1463017e6172a1a13ad2cb7f69f57fd10158",
+      "fragments": [
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t1",
+          "title": "Districtwise SLL Crimes - 2023",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t1.csv",
+          "sha256": "8cfb787620e58591b5b5193eb3edc8afc623bba9b1264d5805c7cccecb3f62c3",
+          "bytes": 14931,
+          "rows_parsed": 29,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t10",
+          "title": "State: Jharkhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t10.csv",
+          "sha256": "98833b4b83927a40b5a3a37574751f116d05fb4a7212c14460f6db070a42aaa7",
+          "bytes": 6548,
+          "rows_parsed": 27,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t11",
+          "title": "State: Karnataka",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t11.csv",
+          "sha256": "8d1b426cd3dd57b8f2222d59bc6c15b9cdb539ee665259fff467b8c6e1886b51",
+          "bytes": 9460,
+          "rows_parsed": 39,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t12",
+          "title": "State: Kerala",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t12.csv",
+          "sha256": "874cbf44db2dc20d533adbe5420a1a8b5954c44933ad7c218fe45b098c8e4f80",
+          "bytes": 6201,
+          "rows_parsed": 23,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t13",
+          "title": "State: Madhya Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t13.csv",
+          "sha256": "f2b8e2155bc43c703d659b9a62fc961e51d5353641b87153ab3caab1329ba912",
+          "bytes": 13865,
+          "rows_parsed": 59,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t14",
+          "title": "State: Maharashtra",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t14.csv",
+          "sha256": "b2e79bd21dfd4fb5e36fabbbcd5cb6a020e3cea23cebcc649d8450ab0c39596b",
+          "bytes": 12387,
+          "rows_parsed": 50,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t15",
+          "title": "State: Manipur",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t15.csv",
+          "sha256": "c47c5202d44e94dcc4ebfeb746a4ea908b39dc85f400d1d62e1ceb896ff3ef85",
+          "bytes": 4484,
+          "rows_parsed": 19,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t16",
+          "title": "State: Meghalaya",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t16.csv",
+          "sha256": "3ef23d4fd533056c53b1084947cbe2712eae05732020c7cbbd947a6d42178a38",
+          "bytes": 3585,
+          "rows_parsed": 14,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t17",
+          "title": "State: Mizoram",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t17.csv",
+          "sha256": "2aa9373782f7f11593c48137834068bc3df0b070a617a5ddd0b9d3acaabb349a",
+          "bytes": 3667,
+          "rows_parsed": 15,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t18",
+          "title": "State: Nagaland",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t18.csv",
+          "sha256": "a3936a91545a150ff47b40ea0f9637bfbd2c012f3772326ee0a6e24a79aaa8d7",
+          "bytes": 4241,
+          "rows_parsed": 18,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t19",
+          "title": "State: Odisha",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t19.csv",
+          "sha256": "a465a5b4e9214e49e3d24a57a4274680a67220d86434af712af3dc1960c66f3f",
+          "bytes": 8678,
+          "rows_parsed": 38,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t2",
+          "title": "State: Arunachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t2.csv",
+          "sha256": "777de10791e30e1f0100900ad619188421cfee61b0a0f5ed0a44e723c1d39446",
+          "bytes": 6264,
+          "rows_parsed": 28,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t20",
+          "title": "State: Punjab",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t20.csv",
+          "sha256": "e70f0aba3e97d6085ef2c54dd04b71cc90d93100e432f0f6fd786c9e931ac102",
+          "bytes": 8293,
+          "rows_parsed": 35,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t21",
+          "title": "State: Rajasthan",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t21.csv",
+          "sha256": "794738c30bcb5c054b58118b1a9f7b35f8e618aa3920ac698d8735d1ce5a0a58",
+          "bytes": 15214,
+          "rows_parsed": 65,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t22",
+          "title": "State: Sikkim",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t22.csv",
+          "sha256": "b189d473ed5e6c4ad995f6ad54ebf68a0e8376d380a8b7db653324cff9db934b",
+          "bytes": 2282,
+          "rows_parsed": 8,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t23",
+          "title": "State: Tamil Nadu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t23.csv",
+          "sha256": "4fc35b78f387889bf5f714b23699e92afbeebfce4b945acf8e45608672fe5968",
+          "bytes": 12737,
+          "rows_parsed": 51,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t24",
+          "title": "State: Telangana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t24.csv",
+          "sha256": "d7191f1d2b7489f82feb8fec6e69dc9e23e1327dad2e71f9160cef06d434aa2f",
+          "bytes": 7558,
+          "rows_parsed": 31,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t25",
+          "title": "State: Tripura",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t25.csv",
+          "sha256": "fb9f1317668f296d9234f477630b373d72d0fa590141a80ffedaf998e7d0d166",
+          "bytes": 2690,
+          "rows_parsed": 10,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t26",
+          "title": "State: Uttar Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t26.csv",
+          "sha256": "dd88ca1d59b875ac6acc8b4d61a1520e97a2164c927f73b88f8fbf72966c9537",
+          "bytes": 18832,
+          "rows_parsed": 77,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t27",
+          "title": "State: Uttarakhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t27.csv",
+          "sha256": "2a9b2bd7d15286b39f0bdf46cd2760f21598d885bc1e9ec20c39b05dc310bcdc",
+          "bytes": 4129,
+          "rows_parsed": 16,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t28",
+          "title": "State: West Bengal",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t28.csv",
+          "sha256": "c529aab2bd1440413a0a8ffbef43aa0c02f7554d72df2078b445a77aab9e8a58",
+          "bytes": 9473,
+          "rows_parsed": 40,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t29",
+          "title": "State: A&N Islands",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t29.csv",
+          "sha256": "57d06cb9a3432168c42e78173cbf27fe941648329e137732183724b22cc09182",
+          "bytes": 1505,
+          "rows_parsed": 4,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t3",
+          "title": "State: Assam",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t3.csv",
+          "sha256": "33585b2c553dafec8435767cc190dba1112fedeb0de6221a0bedab93da17cd0c",
+          "bytes": 9680,
+          "rows_parsed": 43,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t30",
+          "title": "State: Chandigarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t30.csv",
+          "sha256": "adb7ac6185c6991b1446b4beddb10dde7af167b2987a98cb246a25d6f90aca03",
+          "bytes": 1094,
+          "rows_parsed": 2,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t31",
+          "title": "State: D&N Haveli and Daman & Diu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t31.csv",
+          "sha256": "256495f45d30980386fdd46d81f9a03d9282f0cc7b706f069f7de612eb040f06",
+          "bytes": 1442,
+          "rows_parsed": 4,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t32",
+          "title": "State: Delhi",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t32.csv",
+          "sha256": "77ef5e7719ca73f0fd2d09f8083702e3782fac2de566e580564497406f7df2e9",
+          "bytes": 5896,
+          "rows_parsed": 24,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t33",
+          "title": "State: Jammu & Kashmir",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t33.csv",
+          "sha256": "6d4789d7866ede8ee1b4bed226c3f95e6b5cbbce00e7aaea052c14218f465586",
+          "bytes": 8307,
+          "rows_parsed": 37,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t34",
+          "title": "State: Ladakh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t34.csv",
+          "sha256": "78fb5dfe76ee1e4f7e19a17e741e462b692cae4bc0ae7d8306d1d9178baa3458",
+          "bytes": 1246,
+          "rows_parsed": 3,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t35",
+          "title": "State: Lakshadweep",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t35.csv",
+          "sha256": "80c5cc77f7502222edf595fad4a8ce7c2f71e4bb8139d170f1f55d0b904d5a9e",
+          "bytes": 1059,
+          "rows_parsed": 2,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t36",
+          "title": "State: Puducherry",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t36.csv",
+          "sha256": "af94f783158d31d638840ce3998fabce75d804ce3e3ff5d2c166d5a20fda0c0b",
+          "bytes": 1331,
+          "rows_parsed": 3,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t4",
+          "title": "State: Bihar",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t4.csv",
+          "sha256": "d68e85a4e73e1897c03eca31ab9feec835e43b7a538fcb999ce211315dc15944",
+          "bytes": 11186,
+          "rows_parsed": 47,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t5",
+          "title": "State: Chhattisgarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t5.csv",
+          "sha256": "56546406065e6212491cc5095c64b8524035a19a53cea40f8e381573aea23b74",
+          "bytes": 8238,
+          "rows_parsed": 35,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t6",
+          "title": "State: Goa",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t6.csv",
+          "sha256": "10289a8db2fdb16bdb7267f91283bad34817e964bef8b8dc927019dce5dffd47",
+          "bytes": 1486,
+          "rows_parsed": 4,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t7",
+          "title": "State: Gujarat",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t7.csv",
+          "sha256": "e753009b78e971d79c3c063c80d9924b8f7863dfa7b93a7bc25d98bbbdfdeef0",
+          "bytes": 11936,
+          "rows_parsed": 51,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t8",
+          "title": "State: Haryana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t8.csv",
+          "sha256": "1cd280486105ac8b7f5bb85d0671f2acbfd82610e8390438d272ca89adcbdc90",
+          "bytes": 6559,
+          "rows_parsed": 26,
+          "n_crime_cols": 91
+        },
+        {
+          "table_id": "cii/2023/2_2districtwisesllcrimes2023_t9",
+          "title": "State: Himachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2023/2_2districtwisesllcrimes2023_t9.csv",
+          "sha256": "991b373e98c251d9c9b820a878cb03b24c4dd89c171b407f87772dcd14b358c9",
+          "bytes": 4378,
+          "rows_parsed": 18,
+          "n_crime_cols": 91
+        }
+      ]
+    },
+    "sll_2024": {
+      "path": "data\\ncrb_2021_2024\\sll_2024.csv",
+      "law_family": "SLL",
+      "year": 2024,
+      "rows": 1000,
+      "crime_columns": 186,
+      "sha256": "b356b51517faef6a86f0da549314940b59611b9ce39a3213a49fc69135c68b08",
+      "fragments": [
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t1",
+          "title": "Districtwise SLL Crimes - 2024",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t1.csv",
+          "sha256": "76001877a9bf4bdf1d867934b05d9a55fb280bf7f1641b07439d16aaa56476d3",
+          "bytes": 15236,
+          "rows_parsed": 29,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t10",
+          "title": "State: Jharkhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t10.csv",
+          "sha256": "383e9edfd9a39074bc21f6510a148f82de6758b3e6c1ef263d601883867afafa",
+          "bytes": 6714,
+          "rows_parsed": 27,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t11",
+          "title": "State: Karnataka",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t11.csv",
+          "sha256": "fab501ca68c7d07216f26c91253cb977cac8802b8abaa34ebe7ab84f3f9d016e",
+          "bytes": 9591,
+          "rows_parsed": 39,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t12",
+          "title": "State: Kerala",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t12.csv",
+          "sha256": "8a610c597743d5e3cdac6292be0fa7b15c78775e3a188db7605265213ae20480",
+          "bytes": 6329,
+          "rows_parsed": 23,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t13",
+          "title": "State: Madhya Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t13.csv",
+          "sha256": "a30a912629e830d3791c398933078020ba58fdd95446dbbeecbe3cd8cb07ea09",
+          "bytes": 14690,
+          "rows_parsed": 62,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t14",
+          "title": "State: Maharashtra",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t14.csv",
+          "sha256": "5c7957eddd41dac8350ac04a56045326da4548ae9e8e77afefe5794f6a591ab5",
+          "bytes": 12703,
+          "rows_parsed": 50,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t15",
+          "title": "State: Manipur",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t15.csv",
+          "sha256": "c9c61d5a9247dbd650365e8ed4a57fc4355d5f6f1c59986c5a1696b06ab37bec",
+          "bytes": 4562,
+          "rows_parsed": 19,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t16",
+          "title": "State: Meghalaya",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t16.csv",
+          "sha256": "9de469b3b3194eced8478d739af63e38dab5f2f1b681e361ccc7a1418d2a96a7",
+          "bytes": 3653,
+          "rows_parsed": 14,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t17",
+          "title": "State: Mizoram",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t17.csv",
+          "sha256": "98307bd335f5a65f2eb19b31b274652c1736a1b3dc1731a305e181dea22c8b1a",
+          "bytes": 3749,
+          "rows_parsed": 15,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t18",
+          "title": "State: Nagaland",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t18.csv",
+          "sha256": "220ff94265991617df1c45321ddd7b829429530fbf4274c397a0047696060b83",
+          "bytes": 4323,
+          "rows_parsed": 18,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t19",
+          "title": "State: Odisha",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t19.csv",
+          "sha256": "dff396b57a380d6da68958f3f38b0b3fa6ea8346739b11f154a560bffaffb720",
+          "bytes": 8894,
+          "rows_parsed": 38,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t2",
+          "title": "State: Arunachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t2.csv",
+          "sha256": "68e29ae1bfdedaddc870754c5e3dcb7e886c024bc770bcf58d7f7dcb52e79ce3",
+          "bytes": 6372,
+          "rows_parsed": 28,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t20",
+          "title": "State: Punjab",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t20.csv",
+          "sha256": "8b815d0e61acec2e97717ab53294f3be37200a22a2a42239fa28c46d8a862bb8",
+          "bytes": 8426,
+          "rows_parsed": 35,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t21",
+          "title": "State: Rajasthan",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t21.csv",
+          "sha256": "ecdb0b6476f4f4a40e3c7e371c2c2cb471d0ee6f8709ebc1855120de6785505d",
+          "bytes": 15687,
+          "rows_parsed": 65,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t22",
+          "title": "State: Sikkim",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t22.csv",
+          "sha256": "8edacaf2886ff16bc94970a2cadd011f3dd1b388b2d30f5d314697ed93230353",
+          "bytes": 2325,
+          "rows_parsed": 8,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t23",
+          "title": "State: Tamil Nadu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t23.csv",
+          "sha256": "6effa754822ca3f32dce9634c38c0350b03d429cec2d628cf3024ce30bc63220",
+          "bytes": 12963,
+          "rows_parsed": 51,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t24",
+          "title": "State: Telangana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t24.csv",
+          "sha256": "eb725dc8db502b6ef43c8699598afc2d3bcf4bce0abec6ec3c6dc54da23a98f4",
+          "bytes": 7730,
+          "rows_parsed": 31,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t25",
+          "title": "State: Tripura",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t25.csv",
+          "sha256": "2f3fd2706aac56cd22758f4a625a9e7610ffdc981867577ea35470e3cd045eba",
+          "bytes": 2946,
+          "rows_parsed": 11,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t26",
+          "title": "State: Uttar Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t26.csv",
+          "sha256": "e5601d80de7756f76128cfdfeba7f4f608d9d63bf58a107fb68fc8f2058ece6c",
+          "bytes": 18970,
+          "rows_parsed": 77,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t27",
+          "title": "State: Uttarakhand",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t27.csv",
+          "sha256": "e8c186cdc368146a5434a399fdcd8dc2aa88ff7b885a9ec2283373f874a55627",
+          "bytes": 4216,
+          "rows_parsed": 16,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t28",
+          "title": "State: West Bengal",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t28.csv",
+          "sha256": "d9194ceef8fda85feb37d978edae5885274724e277c948d3f9a5adb29704a7cf",
+          "bytes": 9640,
+          "rows_parsed": 40,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t29",
+          "title": "State: A&N Islands",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t29.csv",
+          "sha256": "3d19492d5cfa07e1cef8a78859375a5a05bc45248a85af0722eaccae23eddb2b",
+          "bytes": 1530,
+          "rows_parsed": 4,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t3",
+          "title": "State: Assam",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t3.csv",
+          "sha256": "2dd7983ee62061e6dbca4d394ad34a86a8d35d74ae02650978e004f302362bf5",
+          "bytes": 9802,
+          "rows_parsed": 43,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t30",
+          "title": "State: Chandigarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t30.csv",
+          "sha256": "96814a772875b651d917dbd2093ada41bdd6e3919cd60c7af8324a8b5cbc1a29",
+          "bytes": 1110,
+          "rows_parsed": 2,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t31",
+          "title": "State: D&N Haveli and Daman & Diu",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t31.csv",
+          "sha256": "8d132c3c728f1f205e5109ab4e4b3582e2027557ac00fca08cfa42abf6ae0b7f",
+          "bytes": 1467,
+          "rows_parsed": 4,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t32",
+          "title": "State: Delhi",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t32.csv",
+          "sha256": "00833931f5f05184de027fba8cff7b41dc51edcaac08615d3b64179cc80ddc27",
+          "bytes": 6033,
+          "rows_parsed": 24,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t33",
+          "title": "State: Jammu & Kashmir",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t33.csv",
+          "sha256": "40aa6914a71ed56e66ef1cfcda2d195f0dab13c485f6a1764969745fad81ffe7",
+          "bytes": 8480,
+          "rows_parsed": 37,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t34",
+          "title": "State: Ladakh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t34.csv",
+          "sha256": "c547b12b8b873485df999b6a4639f198942b5c99a07564e3099a324eb31cbf6f",
+          "bytes": 1271,
+          "rows_parsed": 3,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t35",
+          "title": "State: Lakshadweep",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t35.csv",
+          "sha256": "80c1b5f032fd71ad15e0cd52f5a19d0001e1bb1c3ec475bb1f3d094949021ece",
+          "bytes": 1081,
+          "rows_parsed": 2,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t36",
+          "title": "State: Puducherry",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t36.csv",
+          "sha256": "85e5da2b094b8bd486e1366ac0d8670bb6c2213c803ce2f9294740c3502d1552",
+          "bytes": 1356,
+          "rows_parsed": 3,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t4",
+          "title": "State: Bihar",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t4.csv",
+          "sha256": "3d24acfcdd0cf3640c0aad74ccea2368bcbe8c07f769093625e91ab26a2d59e7",
+          "bytes": 11409,
+          "rows_parsed": 47,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t5",
+          "title": "State: Chhattisgarh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t5.csv",
+          "sha256": "d1c0708aa2d6e484ffffb122b184fc4f2ea0b720d3fdbc14dc3fd746f4e3780e",
+          "bytes": 8376,
+          "rows_parsed": 35,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t6",
+          "title": "State: Goa",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t6.csv",
+          "sha256": "4460d8dc026ed2be7f0ce61490bf66c5972625042b23a3faaa01d03f1f10c0b0",
+          "bytes": 1524,
+          "rows_parsed": 4,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t7",
+          "title": "State: Gujarat",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t7.csv",
+          "sha256": "607bc27dcd599033f5eb795cfe4e5f0e4639dd54cfc3fdf6378197e7ce798b0d",
+          "bytes": 12165,
+          "rows_parsed": 51,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t8",
+          "title": "State: Haryana",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t8.csv",
+          "sha256": "a72422420e47da68846fffe70ccae6c26bf1ca2e8ebfe1ab5c8afa50245c6087",
+          "bytes": 6770,
+          "rows_parsed": 27,
+          "n_crime_cols": 93
+        },
+        {
+          "table_id": "cii/2024/2_2districtwisesllcrimes2024_t9",
+          "title": "State: Himachal Pradesh",
+          "url": "https://raw.githubusercontent.com/reclaimchennai/NCRB/main/data/tables/cii/2024/2_2districtwisesllcrimes2024_t9.csv",
+          "sha256": "f5faa5c713e28f230beddae3dffbb0984ddd20b15afa0b84bb5d60bbf130ed85",
+          "bytes": 4463,
+          "rows_parsed": 18,
+          "n_crime_cols": 93
+        }
+      ]
+    }
+  }
+}

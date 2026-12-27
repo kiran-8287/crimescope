@@ -1,0 +1,7078 @@
+{
+  "matrix_log": {
+    "n_districts": 860,
+    "n_usable_features": 131,
+    "excluded_high_missingness_cols": 0,
+    "excluded_constant_cols": 0,
+    "median_imputed_cells_in_model_matrix": 0
+  },
+  "skewness_summary": [
+    {
+      "feature": "Disclosure of Identity of Victim( Section 7\u2026",
+      "full_name": "Offences against Women and Child | Disclosure of Identity of Victim( Section 72(1) BNS)",
+      "skew_before": 29.274582,
+      "skew_after": 29.274582,
+      "mean_raw": 0.012791,
+      "max_raw": 11.0
+    },
+    {
+      "feature": "Abetment outside India for offence in India\u2026",
+      "full_name": "Miscellaneous IPC/BNS Crimes | Abetment outside India for offence in India (Section 48 BNS)",
+      "skew_before": 29.274582,
+      "skew_after": 29.274582,
+      "mean_raw": 0.001163,
+      "max_raw": 1.0
+    },
+    {
+      "feature": "Hiring, employing or engaging a child to co\u2026",
+      "full_name": "Offences against Women and Child | Hiring, employing or engaging a child to commit an offence (Section 95 BNS)",
+      "skew_before": 29.274582,
+      "skew_after": 29.274582,
+      "mean_raw": 0.001163,
+      "max_raw": 1.0
+    },
+    {
+      "feature": "b) Ethnic or Community Group Clash or Agita\u2026",
+      "full_name": "Offences against Public Tranquillity | Rioting (Section 190, 189(6), 189(5), 191(2),191(3) BNS/Section 147-151 IPC) | b) Ethnic or Community Group Clash or Agitations",
+      "skew_before": 28.8761,
+      "skew_after": 23.411103,
+      "mean_raw": 0.033721,
+      "max_raw": 25.0
+    },
+    {
+      "feature": "Kidnapping or abducting child with intent t\u2026",
+      "full_name": "Offences against Women and Child | Kidnapping or abducting child with intent to steal from its persons (Section 97 BNS/Section 369 IPC)",
+      "skew_before": 28.852438,
+      "skew_after": 25.141308,
+      "mean_raw": 0.018605,
+      "max_raw": 14.0
+    },
+    {
+      "feature": "j) Water Dispute",
+      "full_name": "Offences against Public Tranquillity | Rioting (Section 190, 189(6), 189(5), 191(2),191(3) BNS/Section 147-151 IPC) | j) Water Dispute",
+      "skew_before": 25.583109,
+      "skew_after": 8.115136,
+      "mean_raw": 0.352326,
+      "max_raw": 147.0
+    },
+    {
+      "feature": "Petty organised Crime (Section 112 BNS)",
+      "full_name": "Offences affecting Human Body | Petty organised Crime (Section 112 BNS)",
+      "skew_before": 25.140233,
+      "skew_after": 4.223163,
+      "mean_raw": 0.962791,
+      "max_raw": 278.0
+    },
+    {
+      "feature": "Organised Crime (Section 111 BNS)",
+      "full_name": "Offences affecting Human Body | Organised Crime (Section 111 BNS)",
+      "skew_before": 23.555194,
+      "skew_after": 3.052471,
+      "mean_raw": 0.922093,
+      "max_raw": 186.0
+    },
+    {
+      "feature": "b) Counterfeiting Government Stamp (Section\u2026",
+      "full_name": "Offences Relating to Documents & Property Marks | Counterfeiting | b) Counterfeiting Government Stamp (Section 178-181, 183-186 BNS/Section 255-260 IPC)",
+      "skew_before": 23.543599,
+      "skew_after": 22.128053,
+      "mean_raw": 0.003488,
+      "max_raw": 2.0
+    },
+    {
+      "feature": "Circulate False/Fake News/Rumours (Section\u2026",
+      "full_name": "Miscellaneous IPC/BNS Crimes | Circulate False/Fake News/Rumours (Section 353 BNS/ Section 353 r/w IT Act/Section 505 IPC r/w IT Act)",
+      "skew_before": 23.380688,
+      "skew_after": 2.707573,
+      "mean_raw": 2.451163,
+      "max_raw": 630.0
+    },
+    {
+      "feature": "c) Sectarian (Riots between Sects of same R\u2026",
+      "full_name": "Offences against Public Tranquillity | Rioting (Section 190, 189(6), 189(5), 191(2),191(3) BNS/Section 147-151 IPC) | c) Sectarian (Riots between Sects of same Religion)",
+      "skew_before": 23.064201,
+      "skew_after": 10.929586,
+      "mean_raw": 0.093023,
+      "max_raw": 35.0
+    },
+    {
+      "feature": "e) Theft of Government Property (Section 30\u2026",
+      "full_name": "Offences against Property | Theft (Section 303,305-307 BNS/Section 379-382 IPC) | e) Theft of Government Property (Section 305( e)BNS)",
+      "skew_before": 22.902724,
+      "skew_after": 4.6176,
+      "mean_raw": 1.190698,
+      "max_raw": 431.0
+    },
+    {
+      "feature": "i) Money Dispute",
+      "full_name": "Offences against Public Tranquillity | Rioting (Section 190, 189(6), 189(5), 191(2),191(3) BNS/Section 147-151 IPC) | i) Money Dispute",
+      "skew_before": 21.929765,
+      "skew_after": 4.367356,
+      "mean_raw": 0.665116,
+      "max_raw": 150.0
+    },
+    {
+      "feature": "d) Industrial",
+      "full_name": "Offences against Public Tranquillity | Rioting (Section 190, 189(6), 189(5), 191(2),191(3) BNS/Section 147-151 IPC) | d) Industrial",
+      "skew_before": 21.805757,
+      "skew_after": 7.980345,
+      "mean_raw": 0.094186,
+      "max_raw": 26.0
+    },
+    {
+      "feature": "c) Murder by life Convict (Section 104 BNS)",
+      "full_name": "Offences affecting Human Body | Murder | c) Murder by life Convict (Section 104 BNS)",
+      "skew_before": 21.600774,
+      "skew_after": 19.219099,
+      "mean_raw": 0.010465,
+      "max_raw": 5.0
+    },
+    {
+      "feature": "Cheating by Impersonation (Section 319 BNS/\u2026",
+      "full_name": "Miscellaneous IPC/BNS Crimes | Cheating by Impersonation (Section 319 BNS/Section 419 IPC))",
+      "skew_before": 21.234339,
+      "skew_after": 3.754477,
+      "mean_raw": 0.748837,
+      "max_raw": 152.0
+    },
+    {
+      "feature": "c) Counterfeiting of Seal or Mark (Section\u2026",
+      "full_name": "Offences Relating to Documents & Property Marks | Counterfeiting | c) Counterfeiting of Seal or Mark (Section 341 (1)(2)(3)(4) BNS/Section 472/473 IPC)",
+      "skew_before": 21.138327,
+      "skew_after": 11.931155,
+      "mean_raw": 0.022093,
+      "max_raw": 7.0
+    },
+    {
+      "feature": "ii) Boys upto 18 yrs",
+      "full_name": "Offences affecting Human Body | Kidnapping & Abduction (Section 137-142 BNS/Section 363-369 IPC) | e) Importation of Girl or Boy from Foreign Country (Section 141 BNS/Section 366-B IPC) | ii) Boys upto 18 yrs",
+      "skew_before": 20.664035,
+      "skew_after": 20.664035,
+      "mean_raw": 0.002326,
+      "max_raw": 1.0
+    },
+    {
+      "feature": "i) Importation of Girls Below 21 yrs",
+      "full_name": "Offences affecting Human Body | Kidnapping & Abduction (Section 137-142 BNS/Section 363-369 IPC) | e) Importation of Girl or Boy from Foreign Country (Section 141 BNS/Section 366-B IPC) | i) Importation of Girls Below 21 yrs",
+      "skew_before": 20.664035,
+      "skew_after": 20.664035,
+      "mean_raw": 0.002326,
+      "max_raw": 1.0
+    },
+    {
+      "feature": "Buying of Child for prostitution (Section 9\u2026",
+      "full_name": "Offences against Women and Child | Buying of Child for prostitution (Section 99 BNS /Section 373 IPC)",
+      "skew_before": 19.879332,
+      "skew_after": 18.220117,
+      "mean_raw": 0.004651,
+      "max_raw": 2.0
+    },
+    {
+      "feature": "b) Grievous hurt resulting Persistent veget\u2026",
+      "full_name": "Offences affecting Human Body | Hurt or Grievous Hurt | b) Grievous hurt resulting Persistent vegetative State or Permanent Disability (Section 117(3) BNS)",
+      "skew_before": 19.089755,
+      "skew_after": 6.225601,
+      "mean_raw": 1.230233,
+      "max_raw": 327.0
+    },
+    {
+      "feature": "Attempt to commit Culpable Homicide (Sectio\u2026",
+      "full_name": "Offences affecting Human Body | Attempt to commit Culpable Homicide (Section 110 BNS/Section 308 IPC)",
+      "skew_before": 18.91417,
+      "skew_after": 1.659136,
+      "mean_raw": 15.332558,
+      "max_raw": 2122.0
+    },
+    {
+      "feature": "l) Family Disputes",
+      "full_name": "Offences against Public Tranquillity | Rioting (Section 190, 189(6), 189(5), 191(2),191(3) BNS/Section 147-151 IPC) | l) Family Disputes",
+      "skew_before": 18.736537,
+      "skew_after": 2.777862,
+      "mean_raw": 1.973256,
+      "max_raw": 299.0
+    },
+    {
+      "feature": "b) Murder by Group (of 5 or more persons) (\u2026",
+      "full_name": "Offences affecting Human Body | Murder | b) Murder by Group (of 5 or more persons) (Section 103 (2) BNS)",
+      "skew_before": 18.002781,
+      "skew_after": 5.449526,
+      "mean_raw": 0.125581,
+      "max_raw": 21.0
+    },
+    {
+      "feature": "e) Political",
+      "full_name": "Offences against Public Tranquillity | Rioting (Section 190, 189(6), 189(5), 191(2),191(3) BNS/Section 147-151 IPC) | e) Political",
+      "skew_before": 17.398535,
+      "skew_after": 3.88476,
+      "mean_raw": 0.695349,
+      "max_raw": 118.0
+    },
+    {
+      "feature": "b) Deaths due to Negligence relating to Rai\u2026",
+      "full_name": "Offences affecting Human Body | Causing Death by Negligence (Section 106 BNS /Section 304-A IPC) | b) Deaths due to Negligence relating to Rail Accidents",
+      "skew_before": 17.198585,
+      "skew_after": 12.173664,
+      "mean_raw": 0.246512,
+      "max_raw": 72.0
+    },
+    {
+      "feature": "c) Theft from Vehicles (Section 305(C.)BNS)",
+      "full_name": "Offences against Property | Theft (Section 303,305-307 BNS/Section 379-382 IPC) | c) Theft from Vehicles (Section 305(C.)BNS)",
+      "skew_before": 17.045733,
+      "skew_after": 3.895979,
+      "mean_raw": 1.538372,
+      "max_raw": 278.0
+    },
+    {
+      "feature": "b) Other offences against State (Section 14\u2026",
+      "full_name": "Offences against State | b) Other offences against State (Section 147-151 & Section 153-158 BNS/ Section 121,121A, 122,123 IPC)",
+      "skew_before": 16.739912,
+      "skew_after": 10.068808,
+      "mean_raw": 0.060465,
+      "max_raw": 14.0
+    },
+    {
+      "feature": "Obstruction on Public way (Section 285 BNS/\u2026",
+      "full_name": "Miscellaneous IPC/BNS Crimes | Obstruction on Public way (Section 285 BNS/Section 283 IPC)",
+      "skew_before": 15.942613,
+      "skew_after": 1.663844,
+      "mean_raw": 152.130233,
+      "max_raw": 18692.0
+    },
+    {
+      "feature": "p) Rioting while in Aandolan/Morcha",
+      "full_name": "Offences against Public Tranquillity | Rioting (Section 190, 189(6), 189(5), 191(2),191(3) BNS/Section 147-151 IPC) | p) Rioting while in Aandolan/Morcha",
+      "skew_before": 15.91231,
+      "skew_after": 6.762196,
+      "mean_raw": 0.483721,
+      "max_raw": 105.0
+    }
+  ],
+  "histograms": [
+    {
+      "feature": "Circulate False/Fake News/Rumours (Section\u2026",
+      "skew_before": 23.380688,
+      "skew_after": 2.707573,
+      "raw_counts": [
+        853,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "raw_bins": [
+        0.0,
+        31.5,
+        63.0,
+        94.5,
+        126.0,
+        157.5,
+        189.0,
+        220.5,
+        252.0,
+        283.5,
+        315.0,
+        346.5,
+        378.0,
+        409.5,
+        441.0,
+        472.5,
+        504.0,
+        535.5,
+        567.0,
+        598.5,
+        630.0
+      ],
+      "log_counts": [
+        651,
+        0,
+        63,
+        45,
+        31,
+        8,
+        20,
+        13,
+        11,
+        9,
+        2,
+        3,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "log_bins": [
+        0.0,
+        0.32,
+        0.64,
+        0.97,
+        1.29,
+        1.61,
+        1.93,
+        2.26,
+        2.58,
+        2.9,
+        3.22,
+        3.55,
+        3.87,
+        4.19,
+        4.51,
+        4.84,
+        5.16,
+        5.48,
+        5.8,
+        6.12,
+        6.45
+      ]
+    },
+    {
+      "feature": "e) Theft of Government Property (Section 30\u2026",
+      "skew_before": 22.902724,
+      "skew_after": 4.6176,
+      "raw_counts": [
+        858,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "raw_bins": [
+        0.0,
+        21.6,
+        43.1,
+        64.7,
+        86.2,
+        107.8,
+        129.3,
+        150.9,
+        172.4,
+        194.0,
+        215.5,
+        237.1,
+        258.6,
+        280.2,
+        301.7,
+        323.3,
+        344.8,
+        366.4,
+        387.9,
+        409.5,
+        431.0
+      ],
+      "log_counts": [
+        738,
+        0,
+        55,
+        23,
+        12,
+        10,
+        8,
+        5,
+        5,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "log_bins": [
+        0.0,
+        0.3,
+        0.61,
+        0.91,
+        1.21,
+        1.52,
+        1.82,
+        2.12,
+        2.43,
+        2.73,
+        3.03,
+        3.34,
+        3.64,
+        3.94,
+        4.25,
+        4.55,
+        4.85,
+        5.16,
+        5.46,
+        5.77,
+        6.07
+      ]
+    },
+    {
+      "feature": "b) Grievous hurt resulting Persistent veget\u2026",
+      "skew_before": 19.089755,
+      "skew_after": 6.225601,
+      "raw_counts": [
+        846,
+        6,
+        3,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "raw_bins": [
+        0.0,
+        16.4,
+        32.7,
+        49.1,
+        65.4,
+        81.8,
+        98.1,
+        114.5,
+        130.8,
+        147.2,
+        163.5,
+        179.9,
+        196.2,
+        212.6,
+        228.9,
+        245.3,
+        261.6,
+        278.0,
+        294.3,
+        310.7,
+        327.0
+      ],
+      "log_counts": [
+        807,
+        0,
+        21,
+        6,
+        2,
+        4,
+        2,
+        2,
+        1,
+        1,
+        4,
+        2,
+        1,
+        3,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "log_bins": [
+        0.0,
+        0.29,
+        0.58,
+        0.87,
+        1.16,
+        1.45,
+        1.74,
+        2.03,
+        2.32,
+        2.61,
+        2.9,
+        3.19,
+        3.48,
+        3.77,
+        4.06,
+        4.34,
+        4.63,
+        4.92,
+        5.21,
+        5.5,
+        5.79
+      ]
+    },
+    {
+      "feature": "Attempt to commit Culpable Homicide (Sectio\u2026",
+      "skew_before": 18.91417,
+      "skew_after": 1.659136,
+      "raw_counts": [
+        832,
+        17,
+        4,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "raw_bins": [
+        0.0,
+        106.1,
+        212.2,
+        318.3,
+        424.4,
+        530.5,
+        636.6,
+        742.7,
+        848.8,
+        954.9,
+        1061.0,
+        1167.1,
+        1273.2,
+        1379.3,
+        1485.4,
+        1591.5,
+        1697.6,
+        1803.7,
+        1909.8,
+        2015.9,
+        2122.0
+      ],
+      "log_counts": [
+        546,
+        59,
+        33,
+        23,
+        24,
+        18,
+        31,
+        16,
+        19,
+        22,
+        20,
+        17,
+        12,
+        9,
+        4,
+        5,
+        1,
+        0,
+        0,
+        1
+      ],
+      "log_bins": [
+        0.0,
+        0.38,
+        0.77,
+        1.15,
+        1.53,
+        1.92,
+        2.3,
+        2.68,
+        3.06,
+        3.45,
+        3.83,
+        4.21,
+        4.6,
+        4.98,
+        5.36,
+        5.75,
+        6.13,
+        6.51,
+        6.89,
+        7.28,
+        7.66
+      ]
+    },
+    {
+      "feature": "l) Family Disputes",
+      "skew_before": 18.736537,
+      "skew_after": 2.777862,
+      "raw_counts": [
+        834,
+        14,
+        6,
+        4,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "raw_bins": [
+        0.0,
+        14.9,
+        29.9,
+        44.8,
+        59.8,
+        74.7,
+        89.7,
+        104.6,
+        119.6,
+        134.5,
+        149.5,
+        164.4,
+        179.4,
+        194.3,
+        209.3,
+        224.2,
+        239.2,
+        254.1,
+        269.1,
+        284.0,
+        299.0
+      ],
+      "log_counts": [
+        703,
+        0,
+        38,
+        17,
+        18,
+        14,
+        9,
+        9,
+        16,
+        13,
+        5,
+        6,
+        4,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "log_bins": [
+        0.0,
+        0.29,
+        0.57,
+        0.86,
+        1.14,
+        1.43,
+        1.71,
+        2.0,
+        2.28,
+        2.57,
+        2.85,
+        3.14,
+        3.42,
+        3.71,
+        3.99,
+        4.28,
+        4.56,
+        4.85,
+        5.13,
+        5.42,
+        5.7
+      ]
+    },
+    {
+      "feature": "c) Theft from Vehicles (Section 305(C.)BNS)",
+      "skew_before": 17.045733,
+      "skew_after": 3.895979,
+      "raw_counts": [
+        842,
+        8,
+        3,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "raw_bins": [
+        0.0,
+        13.9,
+        27.8,
+        41.7,
+        55.6,
+        69.5,
+        83.4,
+        97.3,
+        111.2,
+        125.1,
+        139.0,
+        152.9,
+        166.8,
+        180.7,
+        194.6,
+        208.5,
+        222.4,
+        236.3,
+        250.2,
+        264.1,
+        278.0
+      ],
+      "log_counts": [
+        744,
+        0,
+        36,
+        19,
+        10,
+        7,
+        10,
+        10,
+        4,
+        3,
+        3,
+        4,
+        1,
+        2,
+        4,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "log_bins": [
+        0.0,
+        0.28,
+        0.56,
+        0.84,
+        1.13,
+        1.41,
+        1.69,
+        1.97,
+        2.25,
+        2.53,
+        2.82,
+        3.1,
+        3.38,
+        3.66,
+        3.94,
+        4.22,
+        4.5,
+        4.79,
+        5.07,
+        5.35,
+        5.63
+      ]
+    }
+  ],
+  "pca": {
+    "n_regions": 860,
+    "n_features": 131,
+    "n_components_total": 131,
+    "eigenvalues": [
+      23.23586,
+      5.867014,
+      4.138286,
+      3.62101,
+      3.420132,
+      3.119116,
+      2.725614,
+      2.530481,
+      2.299214,
+      2.166689,
+      2.051344,
+      1.975646,
+      1.789711,
+      1.721111,
+      1.697591,
+      1.574849,
+      1.539802,
+      1.453344,
+      1.417209,
+      1.378282,
+      1.351316,
+      1.297145,
+      1.252646,
+      1.236212,
+      1.216423,
+      1.200372,
+      1.171008,
+      1.152634,
+      1.124141,
+      1.1179
+    ],
+    "explained_variance_ratio": [
+      0.177167,
+      0.044734,
+      0.031553,
+      0.027609,
+      0.026078,
+      0.023782,
+      0.020782,
+      0.019294,
+      0.017531,
+      0.01652,
+      0.015641,
+      0.015064,
+      0.013646,
+      0.013123,
+      0.012944,
+      0.012008,
+      0.011741,
+      0.011081,
+      0.010806,
+      0.010509,
+      0.010303,
+      0.00989,
+      0.009551,
+      0.009426,
+      0.009275,
+      0.009152,
+      0.008929,
+      0.008789,
+      0.008571,
+      0.008524
+    ],
+    "cumulative_variance_ratio": [
+      0.177167,
+      0.221901,
+      0.253454,
+      0.281063,
+      0.307141,
+      0.330923,
+      0.351705,
+      0.371,
+      0.38853,
+      0.405051,
+      0.420692,
+      0.435755,
+      0.449401,
+      0.462524,
+      0.475468,
+      0.487476,
+      0.499216,
+      0.510298,
+      0.521103,
+      0.531612,
+      0.541916,
+      0.551806,
+      0.561357,
+      0.570783,
+      0.580058,
+      0.58921,
+      0.598139,
+      0.606927,
+      0.615499,
+      0.624022
+    ],
+    "components_for_70pct": 40,
+    "components_for_80pct": 56,
+    "components_for_90pct": 80,
+    "components_for_95pct": 97,
+    "pc1_pct": 17.72,
+    "pc2_pct": 4.47,
+    "pc1_plus_pc2_pct": 22.19,
+    "pc1_log_total_corr": 0.854965,
+    "loadings_pc1_top15": [
+      {
+        "feature": "b) Vehicle Theft (Section 305(b)BNS)",
+        "loading": 0.176945
+      },
+      {
+        "feature": "g) Other Thefts (Section 303(2)/305/307 BNS\u2026",
+        "loading": 0.171281
+      },
+      {
+        "feature": "Cruelty by Husband or Relatives (Section 85\u2026",
+        "loading": 0.168585
+      },
+      {
+        "feature": "Robbery (Section 309 (4), 309(6), 311 BNS/S\u2026",
+        "loading": 0.166621
+      },
+      {
+        "feature": "a) Murder (Section 103 (1) BNS/Section 302\u2026",
+        "loading": 0.166378
+      },
+      {
+        "feature": "Rape (Section 64 to Section 71 BNS / Sectio\u2026",
+        "loading": 0.164418
+      },
+      {
+        "feature": "b) Night Burglary",
+        "loading": 0.162269
+      },
+      {
+        "feature": "Rash Driving on Public way (Section 281 or\u2026",
+        "loading": 0.158516
+      },
+      {
+        "feature": "Attempt to commit Murder (Section 109 BNS/S\u2026",
+        "loading": 0.158171
+      },
+      {
+        "feature": "b) Cheating (Section 318 (4) BNS/Section 42\u2026",
+        "loading": 0.1563
+      },
+      {
+        "feature": "Stalking (Section 78 BNS /Section 354D IPC)",
+        "loading": 0.154365
+      },
+      {
+        "feature": "Abetment of Suicide(Section 107/108 BNS /Se\u2026",
+        "loading": 0.145305
+      },
+      {
+        "feature": "Assault or use of Criminal Force to woman w\u2026",
+        "loading": 0.142598
+      },
+      {
+        "feature": "d) Voluntarily causing hurt or Grievous Hur\u2026",
+        "loading": 0.141461
+      },
+      {
+        "feature": "Criminal Breach of Trust (Section 316 BNS/S\u2026",
+        "loading": 0.139798
+      }
+    ],
+    "loadings_pc2_top15": [
+      {
+        "feature": "Dowry Death (Section 80 BNS/Section 304B IP\u2026",
+        "loading": -0.276596
+      },
+      {
+        "feature": "Kidnapping, abducting or inducing Women to\u2026",
+        "loading": -0.246803
+      },
+      {
+        "feature": "Affray (Section 194 BNS)",
+        "loading": 0.217354
+      },
+      {
+        "feature": "a) Day Burglary",
+        "loading": 0.188933
+      },
+      {
+        "feature": "Offences related to Mischief(324(5)(6),326(\u2026",
+        "loading": 0.17857
+      },
+      {
+        "feature": "Obstruction on Public way (Section 285 BNS/\u2026",
+        "loading": 0.176099
+      },
+      {
+        "feature": "f) Other Kidnapping & Abduction (Sec. 140(3\u2026",
+        "loading": -0.174987
+      },
+      {
+        "feature": "a) Voluntarily Causing Grievous Hurt (Secti\u2026",
+        "loading": -0.173226
+      },
+      {
+        "feature": "iii) K & A Adults",
+        "loading": -0.16721
+      },
+      {
+        "feature": "a) Murder (Section 103 (1) BNS/Section 302\u2026",
+        "loading": -0.148559
+      },
+      {
+        "feature": "Dishonestly Receiving/Dealing-in Stolen Pro\u2026",
+        "loading": -0.148552
+      },
+      {
+        "feature": "Criminal Trespass (Section 329(3) BNS/Secti\u2026",
+        "loading": 0.148551
+      },
+      {
+        "feature": "a) At Office Premises",
+        "loading": 0.143603
+      },
+      {
+        "feature": "Insult modesty of women (Section 79 BNS / S\u2026",
+        "loading": 0.142663
+      },
+      {
+        "feature": "Unlawful Assembly (Section 189 (2) (3) (4)\u2026",
+        "loading": 0.137095
+      }
+    ],
+    "points": [
+      {
+        "observation_id": "BNS-2024-68d16a5e61",
+        "district_name": "Nicobar",
+        "state": "A&N Islands",
+        "pc1": -8.77109,
+        "pc2": 1.755902
+      },
+      {
+        "observation_id": "BNS-2024-1054503b04",
+        "district_name": "North & Middle Andaman",
+        "state": "A&N Islands",
+        "pc1": -6.330374,
+        "pc2": 1.886698
+      },
+      {
+        "observation_id": "BNS-2024-274794f785",
+        "district_name": "South Andaman",
+        "state": "A&N Islands",
+        "pc1": -3.654817,
+        "pc2": 1.585171
+      },
+      {
+        "observation_id": "BNS-2024-28f575c267",
+        "district_name": "Alluri Sitharama Raju",
+        "state": "Andhra Pradesh",
+        "pc1": -1.508757,
+        "pc2": 2.738437
+      },
+      {
+        "observation_id": "BNS-2024-0bb11b25a3",
+        "district_name": "Anakapalli",
+        "state": "Andhra Pradesh",
+        "pc1": 3.753929,
+        "pc2": 3.72942
+      },
+      {
+        "observation_id": "BNS-2024-723483fe76",
+        "district_name": "Anantapuramu",
+        "state": "Andhra Pradesh",
+        "pc1": 6.319762,
+        "pc2": 4.546479
+      },
+      {
+        "observation_id": "BNS-2024-340a3788bf",
+        "district_name": "Annamayya",
+        "state": "Andhra Pradesh",
+        "pc1": 1.696197,
+        "pc2": 2.549119
+      },
+      {
+        "observation_id": "BNS-2024-17a6d4af0a",
+        "district_name": "Bapatla",
+        "state": "Andhra Pradesh",
+        "pc1": 3.437182,
+        "pc2": 4.016657
+      },
+      {
+        "observation_id": "BNS-2024-c06d9ab013",
+        "district_name": "Chittoor",
+        "state": "Andhra Pradesh",
+        "pc1": 3.226462,
+        "pc2": -0.451644
+      },
+      {
+        "observation_id": "BNS-2024-858350ba44",
+        "district_name": "Dr BR Ambedkar Konaseema",
+        "state": "Andhra Pradesh",
+        "pc1": 3.839909,
+        "pc2": 2.43768
+      },
+      {
+        "observation_id": "BNS-2024-755c7034fc",
+        "district_name": "East Godavari",
+        "state": "Andhra Pradesh",
+        "pc1": 6.037216,
+        "pc2": 2.783602
+      },
+      {
+        "observation_id": "BNS-2024-ee4fa091e8",
+        "district_name": "Eluru",
+        "state": "Andhra Pradesh",
+        "pc1": 4.916165,
+        "pc2": 1.184545
+      },
+      {
+        "observation_id": "BNS-2024-8b4ab31cad",
+        "district_name": "Guntur",
+        "state": "Andhra Pradesh",
+        "pc1": 8.601853,
+        "pc2": 2.420313
+      },
+      {
+        "observation_id": "BNS-2024-801b546b7a",
+        "district_name": "Kakinada",
+        "state": "Andhra Pradesh",
+        "pc1": 4.816001,
+        "pc2": 1.636735
+      },
+      {
+        "observation_id": "BNS-2024-82aa751c92",
+        "district_name": "Krishna",
+        "state": "Andhra Pradesh",
+        "pc1": 4.744246,
+        "pc2": 1.478239
+      },
+      {
+        "observation_id": "BNS-2024-2b74b4233f",
+        "district_name": "Kurnool",
+        "state": "Andhra Pradesh",
+        "pc1": 3.512989,
+        "pc2": 2.579054
+      },
+      {
+        "observation_id": "BNS-2024-d61ce1e239",
+        "district_name": "NTR",
+        "state": "Andhra Pradesh",
+        "pc1": 7.412226,
+        "pc2": 5.04535
+      },
+      {
+        "observation_id": "BNS-2024-8f054fb24b",
+        "district_name": "Nandyal",
+        "state": "Andhra Pradesh",
+        "pc1": 3.739724,
+        "pc2": 3.916288
+      },
+      {
+        "observation_id": "BNS-2024-902b185cd6",
+        "district_name": "Palnadu",
+        "state": "Andhra Pradesh",
+        "pc1": 5.649494,
+        "pc2": 5.594507
+      },
+      {
+        "observation_id": "BNS-2024-78496df3d9",
+        "district_name": "Parvathipuram Manyam",
+        "state": "Andhra Pradesh",
+        "pc1": -1.164177,
+        "pc2": 2.26668
+      },
+      {
+        "observation_id": "BNS-2024-cabe92091e",
+        "district_name": "Prakasam",
+        "state": "Andhra Pradesh",
+        "pc1": 4.688467,
+        "pc2": 0.938479
+      },
+      {
+        "observation_id": "BNS-2024-1d23a4c39e",
+        "district_name": "Sri Potti Sriramulu Nellore",
+        "state": "Andhra Pradesh",
+        "pc1": 5.427639,
+        "pc2": 2.127177
+      },
+      {
+        "observation_id": "BNS-2024-2829aa540e",
+        "district_name": "Sri Sathya Sai",
+        "state": "Andhra Pradesh",
+        "pc1": 5.31405,
+        "pc2": 2.680121
+      },
+      {
+        "observation_id": "BNS-2024-0877e6b043",
+        "district_name": "Srikakulam",
+        "state": "Andhra Pradesh",
+        "pc1": 3.721613,
+        "pc2": 2.676855
+      },
+      {
+        "observation_id": "BNS-2024-aa5d4be9fd",
+        "district_name": "Tirupati",
+        "state": "Andhra Pradesh",
+        "pc1": 5.838765,
+        "pc2": -0.411059
+      },
+      {
+        "observation_id": "BNS-2024-0a541617e2",
+        "district_name": "Visakhapatnam",
+        "state": "Andhra Pradesh",
+        "pc1": 6.935978,
+        "pc2": 1.875628
+      },
+      {
+        "observation_id": "BNS-2024-e982ec58ba",
+        "district_name": "Vizianagaram",
+        "state": "Andhra Pradesh",
+        "pc1": 3.229749,
+        "pc2": 3.092933
+      },
+      {
+        "observation_id": "BNS-2024-1dc443449f",
+        "district_name": "West Godavari",
+        "state": "Andhra Pradesh",
+        "pc1": 3.145683,
+        "pc2": 2.967288
+      },
+      {
+        "observation_id": "BNS-2024-1a7ea9c9d9",
+        "district_name": "YSR",
+        "state": "Andhra Pradesh",
+        "pc1": 4.843335,
+        "pc2": 3.370938
+      },
+      {
+        "observation_id": "BNS-2024-af7599128f",
+        "district_name": "Anjaw",
+        "state": "Arunachal Pradesh",
+        "pc1": -9.012784,
+        "pc2": 1.394745
+      },
+      {
+        "observation_id": "BNS-2024-6363fcb049",
+        "district_name": "Changlang",
+        "state": "Arunachal Pradesh",
+        "pc1": -7.607897,
+        "pc2": 0.685719
+      },
+      {
+        "observation_id": "BNS-2024-f300a4b378",
+        "district_name": "Dibang Valley",
+        "state": "Arunachal Pradesh",
+        "pc1": -9.32651,
+        "pc2": 1.543629
+      },
+      {
+        "observation_id": "BNS-2024-c14e15df80",
+        "district_name": "Kameng East",
+        "state": "Arunachal Pradesh",
+        "pc1": -6.913358,
+        "pc2": 0.572478
+      },
+      {
+        "observation_id": "BNS-2024-c90bdb36a6",
+        "district_name": "Kameng West",
+        "state": "Arunachal Pradesh",
+        "pc1": -7.222262,
+        "pc2": 0.745825
+      },
+      {
+        "observation_id": "BNS-2024-dd7ab5edb4",
+        "district_name": "Kamle",
+        "state": "Arunachal Pradesh",
+        "pc1": -8.519441,
+        "pc2": 1.40336
+      },
+      {
+        "observation_id": "BNS-2024-ad4c7f4734",
+        "district_name": "Kra Dadi",
+        "state": "Arunachal Pradesh",
+        "pc1": -8.88555,
+        "pc2": 1.396494
+      },
+      {
+        "observation_id": "BNS-2024-c1f55b5c4b",
+        "district_name": "Kurung Kumey",
+        "state": "Arunachal Pradesh",
+        "pc1": -8.648372,
+        "pc2": 1.087006
+      },
+      {
+        "observation_id": "BNS-2024-23c582a908",
+        "district_name": "Leparada",
+        "state": "Arunachal Pradesh",
+        "pc1": -8.473599,
+        "pc2": 1.109761
+      },
+      {
+        "observation_id": "BNS-2024-7d01b9bb98",
+        "district_name": "Lohit",
+        "state": "Arunachal Pradesh",
+        "pc1": -7.159776,
+        "pc2": 1.188841
+      },
+      {
+        "observation_id": "BNS-2024-173cb89207",
+        "district_name": "Longding",
+        "state": "Arunachal Pradesh",
+        "pc1": -7.111257,
+        "pc2": 1.284441
+      },
+      {
+        "observation_id": "BNS-2024-689250eaa5",
+        "district_name": "Lower Dibang Valley",
+        "state": "Arunachal Pradesh",
+        "pc1": -7.086573,
+        "pc2": 0.909333
+      },
+      {
+        "observation_id": "BNS-2024-4105fd4444",
+        "district_name": "Lower Siang",
+        "state": "Arunachal Pradesh",
+        "pc1": -7.937621,
+        "pc2": 1.569879
+      },
+      {
+        "observation_id": "BNS-2024-f797bc9d45",
+        "district_name": "Namsai",
+        "state": "Arunachal Pradesh",
+        "pc1": -6.247103,
+        "pc2": 0.715949
+      },
+      {
+        "observation_id": "BNS-2024-e5122d05c5",
+        "district_name": "Pakkessang",
+        "state": "Arunachal Pradesh",
+        "pc1": -8.411965,
+        "pc2": 1.485532
+      },
+      {
+        "observation_id": "BNS-2024-df55b70fb5",
+        "district_name": "Papum Pare Rural",
+        "state": "Arunachal Pradesh",
+        "pc1": -6.285606,
+        "pc2": 0.067359
+      },
+      {
+        "observation_id": "BNS-2024-d440f0e6fa",
+        "district_name": "Shiyomi",
+        "state": "Arunachal Pradesh",
+        "pc1": -8.981985,
+        "pc2": 1.309373
+      },
+      {
+        "observation_id": "BNS-2024-ccf633e9f9",
+        "district_name": "Siang",
+        "state": "Arunachal Pradesh",
+        "pc1": -8.739849,
+        "pc2": 1.400725
+      },
+      {
+        "observation_id": "BNS-2024-043591dbeb",
+        "district_name": "Siang East",
+        "state": "Arunachal Pradesh",
+        "pc1": -5.870894,
+        "pc2": 0.685618
+      },
+      {
+        "observation_id": "BNS-2024-0d5d899880",
+        "district_name": "Siang Upper",
+        "state": "Arunachal Pradesh",
+        "pc1": -8.175463,
+        "pc2": 1.389977
+      },
+      {
+        "observation_id": "BNS-2024-6b256519e4",
+        "district_name": "Siang West",
+        "state": "Arunachal Pradesh",
+        "pc1": -6.310061,
+        "pc2": 1.500033
+      },
+      {
+        "observation_id": "BNS-2024-8952ea5827",
+        "district_name": "Subansiri Lower",
+        "state": "Arunachal Pradesh",
+        "pc1": -7.527354,
+        "pc2": 0.936672
+      },
+      {
+        "observation_id": "BNS-2024-a536a9feba",
+        "district_name": "Subansiri Upper",
+        "state": "Arunachal Pradesh",
+        "pc1": -6.637517,
+        "pc2": 0.554388
+      },
+      {
+        "observation_id": "BNS-2024-130b9a9327",
+        "district_name": "Tawang",
+        "state": "Arunachal Pradesh",
+        "pc1": -8.71351,
+        "pc2": 1.443089
+      },
+      {
+        "observation_id": "BNS-2024-29b7bc59bc",
+        "district_name": "Tirap",
+        "state": "Arunachal Pradesh",
+        "pc1": -8.260208,
+        "pc2": 1.248008
+      },
+      {
+        "observation_id": "BNS-2024-046a5077d8",
+        "district_name": "BIEO",
+        "state": "Assam",
+        "pc1": -9.45766,
+        "pc2": 1.549483
+      },
+      {
+        "observation_id": "BNS-2024-302f47ddb9",
+        "district_name": "Bajali",
+        "state": "Assam",
+        "pc1": -4.491378,
+        "pc2": -0.598201
+      },
+      {
+        "observation_id": "BNS-2024-b457dd1456",
+        "district_name": "Baksa",
+        "state": "Assam",
+        "pc1": -2.314167,
+        "pc2": 0.219557
+      },
+      {
+        "observation_id": "BNS-2024-1fb99d6569",
+        "district_name": "Barpeta",
+        "state": "Assam",
+        "pc1": -1.771655,
+        "pc2": -2.510672
+      },
+      {
+        "observation_id": "BNS-2024-83f510b39f",
+        "district_name": "Biswanath",
+        "state": "Assam",
+        "pc1": -2.894496,
+        "pc2": -1.493252
+      },
+      {
+        "observation_id": "BNS-2024-50fb606791",
+        "district_name": "Bongaigaon",
+        "state": "Assam",
+        "pc1": -2.331316,
+        "pc2": -1.468995
+      },
+      {
+        "observation_id": "BNS-2024-60e7aec38a",
+        "district_name": "Cachar",
+        "state": "Assam",
+        "pc1": 1.15162,
+        "pc2": -3.273038
+      },
+      {
+        "observation_id": "BNS-2024-a565a1488b",
+        "district_name": "Charaideo",
+        "state": "Assam",
+        "pc1": -5.10702,
+        "pc2": -0.492274
+      },
+      {
+        "observation_id": "BNS-2024-9dbe48d16b",
+        "district_name": "Chirang",
+        "state": "Assam",
+        "pc1": -3.453081,
+        "pc2": -0.341771
+      },
+      {
+        "observation_id": "BNS-2024-f7b15b187e",
+        "district_name": "Darrang",
+        "state": "Assam",
+        "pc1": -2.763801,
+        "pc2": -2.030575
+      },
+      {
+        "observation_id": "BNS-2024-23d814ad4c",
+        "district_name": "Dhemaji",
+        "state": "Assam",
+        "pc1": -3.243005,
+        "pc2": -1.527716
+      },
+      {
+        "observation_id": "BNS-2024-9c011d88b9",
+        "district_name": "Dhubri",
+        "state": "Assam",
+        "pc1": 1.343551,
+        "pc2": -1.584679
+      },
+      {
+        "observation_id": "BNS-2024-7459e49fd6",
+        "district_name": "Dibrugarh",
+        "state": "Assam",
+        "pc1": -0.364006,
+        "pc2": -2.575475
+      },
+      {
+        "observation_id": "BNS-2024-8d5f1e3e7d",
+        "district_name": "Dima Hasao",
+        "state": "Assam",
+        "pc1": -6.781033,
+        "pc2": 0.343614
+      },
+      {
+        "observation_id": "BNS-2024-84a53d7b89",
+        "district_name": "Goalpara",
+        "state": "Assam",
+        "pc1": -2.117973,
+        "pc2": -2.086945
+      },
+      {
+        "observation_id": "BNS-2024-77c39ec260",
+        "district_name": "Golaghat",
+        "state": "Assam",
+        "pc1": -2.899102,
+        "pc2": -2.404926
+      },
+      {
+        "observation_id": "BNS-2024-f7a7720d9d",
+        "district_name": "Hailakandi",
+        "state": "Assam",
+        "pc1": -1.665843,
+        "pc2": -1.800781
+      },
+      {
+        "observation_id": "BNS-2024-d439a8a946",
+        "district_name": "Hamren",
+        "state": "Assam",
+        "pc1": -6.99969,
+        "pc2": 0.558448
+      },
+      {
+        "observation_id": "BNS-2024-fc2935dfe8",
+        "district_name": "Hojai",
+        "state": "Assam",
+        "pc1": -0.506411,
+        "pc2": -1.393978
+      },
+      {
+        "observation_id": "BNS-2024-7d86546c97",
+        "district_name": "Jorhat",
+        "state": "Assam",
+        "pc1": -1.531533,
+        "pc2": -1.371451
+      },
+      {
+        "observation_id": "BNS-2024-705556efb1",
+        "district_name": "Kamrup",
+        "state": "Assam",
+        "pc1": 4.158947,
+        "pc2": -2.730989
+      },
+      {
+        "observation_id": "BNS-2024-7d2e39e117",
+        "district_name": "Karbi Anglong",
+        "state": "Assam",
+        "pc1": -4.001157,
+        "pc2": -1.175969
+      },
+      {
+        "observation_id": "BNS-2024-d6d8363559",
+        "district_name": "Karimganj",
+        "state": "Assam",
+        "pc1": 1.679687,
+        "pc2": -2.379967
+      },
+      {
+        "observation_id": "BNS-2024-2e325c63ef",
+        "district_name": "Kokrajhar",
+        "state": "Assam",
+        "pc1": -2.686793,
+        "pc2": -1.027863
+      },
+      {
+        "observation_id": "BNS-2024-00ce709966",
+        "district_name": "Lakhimpur",
+        "state": "Assam",
+        "pc1": -2.001372,
+        "pc2": -1.93421
+      },
+      {
+        "observation_id": "BNS-2024-6e40ef7c55",
+        "district_name": "Majuli",
+        "state": "Assam",
+        "pc1": -7.440484,
+        "pc2": 0.869596
+      },
+      {
+        "observation_id": "BNS-2024-631a1fb9f8",
+        "district_name": "Morigaon",
+        "state": "Assam",
+        "pc1": -0.413732,
+        "pc2": -2.194821
+      },
+      {
+        "observation_id": "BNS-2024-d227b7372b",
+        "district_name": "Nagaon",
+        "state": "Assam",
+        "pc1": 5.719151,
+        "pc2": -1.59333
+      },
+      {
+        "observation_id": "BNS-2024-ebe82ed410",
+        "district_name": "Nalbari",
+        "state": "Assam",
+        "pc1": -0.158918,
+        "pc2": -1.255217
+      },
+      {
+        "observation_id": "BNS-2024-a1b8552515",
+        "district_name": "RPO",
+        "state": "Assam",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-fb795153c4",
+        "district_name": "SOU",
+        "state": "Assam",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-902c5733d1",
+        "district_name": "Sadia",
+        "state": "Assam",
+        "pc1": -6.653851,
+        "pc2": -0.164514
+      },
+      {
+        "observation_id": "BNS-2024-d1626176de",
+        "district_name": "Sibsagar",
+        "state": "Assam",
+        "pc1": -3.954359,
+        "pc2": -0.001568
+      },
+      {
+        "observation_id": "BNS-2024-b30942fa86",
+        "district_name": "Sonitpur",
+        "state": "Assam",
+        "pc1": 0.878971,
+        "pc2": -1.273662
+      },
+      {
+        "observation_id": "BNS-2024-ef2f2e3d56",
+        "district_name": "South Salmara",
+        "state": "Assam",
+        "pc1": -3.315949,
+        "pc2": -2.334952
+      },
+      {
+        "observation_id": "BNS-2024-57917d9b88",
+        "district_name": "Tamulpur",
+        "state": "Assam",
+        "pc1": -3.930949,
+        "pc2": -0.331442
+      },
+      {
+        "observation_id": "BNS-2024-5a64f95bd6",
+        "district_name": "Tinsukia",
+        "state": "Assam",
+        "pc1": 1.24398,
+        "pc2": -0.964243
+      },
+      {
+        "observation_id": "BNS-2024-8a42039db4",
+        "district_name": "Udalguri",
+        "state": "Assam",
+        "pc1": -1.860009,
+        "pc2": -0.524541
+      },
+      {
+        "observation_id": "BNS-2024-626fade898",
+        "district_name": "Anti Terrorist Squad",
+        "state": "Bihar",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-f272be2a32",
+        "district_name": "Araria",
+        "state": "Bihar",
+        "pc1": 0.550005,
+        "pc2": -6.337569
+      },
+      {
+        "observation_id": "BNS-2024-e82fb46d7e",
+        "district_name": "Arwal",
+        "state": "Bihar",
+        "pc1": -1.711589,
+        "pc2": -3.599473
+      },
+      {
+        "observation_id": "BNS-2024-fb1bbcb0c1",
+        "district_name": "Aurangabad",
+        "state": "Bihar",
+        "pc1": 1.870826,
+        "pc2": -4.677981
+      },
+      {
+        "observation_id": "BNS-2024-89d2a21c77",
+        "district_name": "Bagaha",
+        "state": "Bihar",
+        "pc1": -2.778194,
+        "pc2": -3.115235
+      },
+      {
+        "observation_id": "BNS-2024-0643f95f39",
+        "district_name": "Banka",
+        "state": "Bihar",
+        "pc1": -1.297059,
+        "pc2": -3.473049
+      },
+      {
+        "observation_id": "BNS-2024-6c29de841f",
+        "district_name": "Begusarai",
+        "state": "Bihar",
+        "pc1": 1.499993,
+        "pc2": -6.411381
+      },
+      {
+        "observation_id": "BNS-2024-dca9b1a381",
+        "district_name": "Bettiah",
+        "state": "Bihar",
+        "pc1": 0.558588,
+        "pc2": -5.668631
+      },
+      {
+        "observation_id": "BNS-2024-a40ec46fba",
+        "district_name": "Bhagalpur",
+        "state": "Bihar",
+        "pc1": 2.77668,
+        "pc2": -3.552697
+      },
+      {
+        "observation_id": "BNS-2024-3eb53ac999",
+        "district_name": "Bhojpur",
+        "state": "Bihar",
+        "pc1": 4.498714,
+        "pc2": -5.638334
+      },
+      {
+        "observation_id": "BNS-2024-becdd721b0",
+        "district_name": "Buxar",
+        "state": "Bihar",
+        "pc1": -0.704735,
+        "pc2": -3.826058
+      },
+      {
+        "observation_id": "BNS-2024-007030be2f",
+        "district_name": "Darbhanga",
+        "state": "Bihar",
+        "pc1": 1.85905,
+        "pc2": -6.358131
+      },
+      {
+        "observation_id": "BNS-2024-3f35f48d58",
+        "district_name": "Economic Offences Unit",
+        "state": "Bihar",
+        "pc1": -9.280306,
+        "pc2": 1.480339
+      },
+      {
+        "observation_id": "BNS-2024-ce0011e634",
+        "district_name": "Gaya",
+        "state": "Bihar",
+        "pc1": 3.215587,
+        "pc2": -5.860715
+      },
+      {
+        "observation_id": "BNS-2024-0ae19aca7b",
+        "district_name": "Gopalganj",
+        "state": "Bihar",
+        "pc1": -0.572736,
+        "pc2": -4.590726
+      },
+      {
+        "observation_id": "BNS-2024-6cb942691f",
+        "district_name": "Jamui",
+        "state": "Bihar",
+        "pc1": -0.210295,
+        "pc2": -5.597833
+      },
+      {
+        "observation_id": "BNS-2024-0e1864301a",
+        "district_name": "Jehanabad",
+        "state": "Bihar",
+        "pc1": 2.081572,
+        "pc2": -4.004575
+      },
+      {
+        "observation_id": "BNS-2024-64b4cff47a",
+        "district_name": "Kaimur(Bhabhua)",
+        "state": "Bihar",
+        "pc1": 0.312802,
+        "pc2": -5.123527
+      },
+      {
+        "observation_id": "BNS-2024-8233af4a87",
+        "district_name": "Katihar",
+        "state": "Bihar",
+        "pc1": 2.381697,
+        "pc2": -4.038149
+      },
+      {
+        "observation_id": "BNS-2024-f0b831de25",
+        "district_name": "Khagaria",
+        "state": "Bihar",
+        "pc1": -1.00237,
+        "pc2": -5.157042
+      },
+      {
+        "observation_id": "BNS-2024-6a47023121",
+        "district_name": "Kishanganj",
+        "state": "Bihar",
+        "pc1": -1.120273,
+        "pc2": -4.029126
+      },
+      {
+        "observation_id": "BNS-2024-9349171291",
+        "district_name": "Lakhisarai",
+        "state": "Bihar",
+        "pc1": -0.735823,
+        "pc2": -4.31336
+      },
+      {
+        "observation_id": "BNS-2024-a3913f5861",
+        "district_name": "Madhepura",
+        "state": "Bihar",
+        "pc1": 0.238644,
+        "pc2": -4.672226
+      },
+      {
+        "observation_id": "BNS-2024-9e68f90090",
+        "district_name": "Madhubani",
+        "state": "Bihar",
+        "pc1": 2.074486,
+        "pc2": -5.445646
+      },
+      {
+        "observation_id": "BNS-2024-b4e8f62eac",
+        "district_name": "Motihari",
+        "state": "Bihar",
+        "pc1": 4.277667,
+        "pc2": -5.94943
+      },
+      {
+        "observation_id": "BNS-2024-91a8edc861",
+        "district_name": "Munger",
+        "state": "Bihar",
+        "pc1": 1.010353,
+        "pc2": -3.306576
+      },
+      {
+        "observation_id": "BNS-2024-261ad0ea9d",
+        "district_name": "Muzaffarpur",
+        "state": "Bihar",
+        "pc1": 3.996018,
+        "pc2": -7.134206
+      },
+      {
+        "observation_id": "BNS-2024-110960c736",
+        "district_name": "Nalanda",
+        "state": "Bihar",
+        "pc1": 3.952099,
+        "pc2": -7.335148
+      },
+      {
+        "observation_id": "BNS-2024-9935370715",
+        "district_name": "Naugachia",
+        "state": "Bihar",
+        "pc1": -0.786602,
+        "pc2": -3.482233
+      },
+      {
+        "observation_id": "BNS-2024-f9b026b1ee",
+        "district_name": "Nawadah",
+        "state": "Bihar",
+        "pc1": 2.251157,
+        "pc2": -7.085487
+      },
+      {
+        "observation_id": "BNS-2024-f3a9870eb0",
+        "district_name": "Patna",
+        "state": "Bihar",
+        "pc1": 7.582712,
+        "pc2": -8.36646
+      },
+      {
+        "observation_id": "BNS-2024-2a34b429bd",
+        "district_name": "Purnea",
+        "state": "Bihar",
+        "pc1": 2.419183,
+        "pc2": -6.156211
+      },
+      {
+        "observation_id": "BNS-2024-34c6c107c7",
+        "district_name": "Rohtas",
+        "state": "Bihar",
+        "pc1": 2.758283,
+        "pc2": -6.477526
+      },
+      {
+        "observation_id": "BNS-2024-f95197b287",
+        "district_name": "Saharsa",
+        "state": "Bihar",
+        "pc1": 0.12633,
+        "pc2": -3.379223
+      },
+      {
+        "observation_id": "BNS-2024-1c4089a06f",
+        "district_name": "Samastipur",
+        "state": "Bihar",
+        "pc1": 1.508705,
+        "pc2": -6.037705
+      },
+      {
+        "observation_id": "BNS-2024-3dd7211f66",
+        "district_name": "Saran",
+        "state": "Bihar",
+        "pc1": 3.139871,
+        "pc2": -6.642344
+      },
+      {
+        "observation_id": "BNS-2024-1fd632f45f",
+        "district_name": "Sheikhpura",
+        "state": "Bihar",
+        "pc1": -2.597433,
+        "pc2": -3.574181
+      },
+      {
+        "observation_id": "BNS-2024-c7b41272f1",
+        "district_name": "Sheohar",
+        "state": "Bihar",
+        "pc1": -4.391837,
+        "pc2": -2.011524
+      },
+      {
+        "observation_id": "BNS-2024-74e82a9393",
+        "district_name": "Sitamarhi",
+        "state": "Bihar",
+        "pc1": 3.565178,
+        "pc2": -5.799999
+      },
+      {
+        "observation_id": "BNS-2024-4d9426a0e9",
+        "district_name": "Siwan",
+        "state": "Bihar",
+        "pc1": 1.012868,
+        "pc2": -5.345463
+      },
+      {
+        "observation_id": "BNS-2024-ae6b08cfb9",
+        "district_name": "Supaul",
+        "state": "Bihar",
+        "pc1": -1.41419,
+        "pc2": -4.117245
+      },
+      {
+        "observation_id": "BNS-2024-9e800dd3eb",
+        "district_name": "Vaishali",
+        "state": "Bihar",
+        "pc1": 6.046616,
+        "pc2": -6.417682
+      },
+      {
+        "observation_id": "BNS-2024-35cd9b0042",
+        "district_name": "Chandigarh",
+        "state": "Chandigarh",
+        "pc1": 5.44729,
+        "pc2": 1.045254
+      },
+      {
+        "observation_id": "BNS-2024-6f4fec253d",
+        "district_name": "Balod",
+        "state": "Chhattisgarh",
+        "pc1": -2.821223,
+        "pc2": 0.200169
+      },
+      {
+        "observation_id": "BNS-2024-4f09816a97",
+        "district_name": "Balodbazar",
+        "state": "Chhattisgarh",
+        "pc1": 3.742896,
+        "pc2": 3.578434
+      },
+      {
+        "observation_id": "BNS-2024-9f02e68b1c",
+        "district_name": "Balrampur",
+        "state": "Chhattisgarh",
+        "pc1": -1.572562,
+        "pc2": -0.588402
+      },
+      {
+        "observation_id": "BNS-2024-f3fc17e989",
+        "district_name": "Bemetra",
+        "state": "Chhattisgarh",
+        "pc1": -1.59018,
+        "pc2": 1.79033
+      },
+      {
+        "observation_id": "BNS-2024-c559b8a09b",
+        "district_name": "Bilaspur",
+        "state": "Chhattisgarh",
+        "pc1": 3.441358,
+        "pc2": -0.046234
+      },
+      {
+        "observation_id": "BNS-2024-773673aec5",
+        "district_name": "Bizapur",
+        "state": "Chhattisgarh",
+        "pc1": -5.246807,
+        "pc2": 0.001468
+      },
+      {
+        "observation_id": "BNS-2024-aa141fb477",
+        "district_name": "Dantewara",
+        "state": "Chhattisgarh",
+        "pc1": -4.987034,
+        "pc2": 1.154133
+      },
+      {
+        "observation_id": "BNS-2024-c479881a3b",
+        "district_name": "Dhamtari",
+        "state": "Chhattisgarh",
+        "pc1": -1.394272,
+        "pc2": 0.960352
+      },
+      {
+        "observation_id": "BNS-2024-2b41056796",
+        "district_name": "Durg",
+        "state": "Chhattisgarh",
+        "pc1": 4.668366,
+        "pc2": 1.75462
+      },
+      {
+        "observation_id": "BNS-2024-1a19f08abe",
+        "district_name": "Gariyaband",
+        "state": "Chhattisgarh",
+        "pc1": -2.749786,
+        "pc2": 0.795058
+      },
+      {
+        "observation_id": "BNS-2024-7764ef0734",
+        "district_name": "Gaurela-Pendra-Marwari",
+        "state": "Chhattisgarh",
+        "pc1": -2.324079,
+        "pc2": 0.015754
+      },
+      {
+        "observation_id": "BNS-2024-d59f664e7c",
+        "district_name": "Jagdalpur",
+        "state": "Chhattisgarh",
+        "pc1": -1.946643,
+        "pc2": -0.22007
+      },
+      {
+        "observation_id": "BNS-2024-8fb1cd36d0",
+        "district_name": "Janjgir",
+        "state": "Chhattisgarh",
+        "pc1": 0.043371,
+        "pc2": -0.537678
+      },
+      {
+        "observation_id": "BNS-2024-fb83c15a51",
+        "district_name": "Jashpur",
+        "state": "Chhattisgarh",
+        "pc1": -2.538886,
+        "pc2": -0.174264
+      },
+      {
+        "observation_id": "BNS-2024-63b081bb89",
+        "district_name": "Kabirdham",
+        "state": "Chhattisgarh",
+        "pc1": -0.791978,
+        "pc2": 0.122264
+      },
+      {
+        "observation_id": "BNS-2024-0a6a202dd0",
+        "district_name": "Kanker",
+        "state": "Chhattisgarh",
+        "pc1": -2.077393,
+        "pc2": 0.964865
+      },
+      {
+        "observation_id": "BNS-2024-57ff23c4b5",
+        "district_name": "Khairagarh - Chhuikhadan-Gandai",
+        "state": "Chhattisgarh",
+        "pc1": -2.406107,
+        "pc2": 0.853902
+      },
+      {
+        "observation_id": "BNS-2024-9f568d9781",
+        "district_name": "Kondagaon",
+        "state": "Chhattisgarh",
+        "pc1": -4.399855,
+        "pc2": 0.16184
+      },
+      {
+        "observation_id": "BNS-2024-7feb0b382b",
+        "district_name": "Korba",
+        "state": "Chhattisgarh",
+        "pc1": 2.234978,
+        "pc2": 0.147127
+      },
+      {
+        "observation_id": "BNS-2024-02c8d25a63",
+        "district_name": "Koriya",
+        "state": "Chhattisgarh",
+        "pc1": -4.826032,
+        "pc2": -0.138731
+      },
+      {
+        "observation_id": "BNS-2024-7d8b99d9db",
+        "district_name": "Mahasamund",
+        "state": "Chhattisgarh",
+        "pc1": -1.805856,
+        "pc2": -1.214441
+      },
+      {
+        "observation_id": "BNS-2024-39ed0d3083",
+        "district_name": "Manendragarh-Chirmiri-Bharatpur",
+        "state": "Chhattisgarh",
+        "pc1": -3.363352,
+        "pc2": -0.164707
+      },
+      {
+        "observation_id": "BNS-2024-a34243c33d",
+        "district_name": "Mohla-Manpur-Ambagarh Chouki",
+        "state": "Chhattisgarh",
+        "pc1": -6.147304,
+        "pc2": 1.000376
+      },
+      {
+        "observation_id": "BNS-2024-1b1483268a",
+        "district_name": "Mungali",
+        "state": "Chhattisgarh",
+        "pc1": -2.8259,
+        "pc2": -0.335528
+      },
+      {
+        "observation_id": "BNS-2024-793ffc87d3",
+        "district_name": "Narayanpur",
+        "state": "Chhattisgarh",
+        "pc1": -5.817278,
+        "pc2": 0.344025
+      },
+      {
+        "observation_id": "BNS-2024-bcb5015de6",
+        "district_name": "Raigarh",
+        "state": "Chhattisgarh",
+        "pc1": 1.507147,
+        "pc2": -0.637105
+      },
+      {
+        "observation_id": "BNS-2024-033875ca7a",
+        "district_name": "Raipur",
+        "state": "Chhattisgarh",
+        "pc1": 4.667697,
+        "pc2": 0.17141
+      },
+      {
+        "observation_id": "BNS-2024-b52c3de607",
+        "district_name": "Rajnandgaon",
+        "state": "Chhattisgarh",
+        "pc1": -0.263142,
+        "pc2": 0.07553
+      },
+      {
+        "observation_id": "BNS-2024-3576eb4634",
+        "district_name": "Sakti",
+        "state": "Chhattisgarh",
+        "pc1": -2.136912,
+        "pc2": -0.915782
+      },
+      {
+        "observation_id": "BNS-2024-dfc4f3ed8b",
+        "district_name": "Sarangarh-Bilaigarh",
+        "state": "Chhattisgarh",
+        "pc1": -2.15596,
+        "pc2": 0.657027
+      },
+      {
+        "observation_id": "BNS-2024-e7e8e9536a",
+        "district_name": "Sarguja",
+        "state": "Chhattisgarh",
+        "pc1": 1.421094,
+        "pc2": -0.192555
+      },
+      {
+        "observation_id": "BNS-2024-29a2e8db39",
+        "district_name": "Sukma",
+        "state": "Chhattisgarh",
+        "pc1": -5.108837,
+        "pc2": -0.158647
+      },
+      {
+        "observation_id": "BNS-2024-c2f601c0a5",
+        "district_name": "Surajpur",
+        "state": "Chhattisgarh",
+        "pc1": 0.195065,
+        "pc2": 2.748134
+      },
+      {
+        "observation_id": "BNS-2024-06a7eea698",
+        "district_name": "D&N Haveli",
+        "state": "D&N Haveli and Daman & Diu",
+        "pc1": -4.344858,
+        "pc2": 0.618418
+      },
+      {
+        "observation_id": "BNS-2024-3e57d5edc7",
+        "district_name": "Daman",
+        "state": "D&N Haveli and Daman & Diu",
+        "pc1": -5.412164,
+        "pc2": 1.129845
+      },
+      {
+        "observation_id": "BNS-2024-fe883c3e9b",
+        "district_name": "Diu",
+        "state": "D&N Haveli and Daman & Diu",
+        "pc1": -8.230891,
+        "pc2": 1.367934
+      },
+      {
+        "observation_id": "BNS-2024-3f58be461f",
+        "district_name": "Central",
+        "state": "Delhi",
+        "pc1": 4.314079,
+        "pc2": 0.394108
+      },
+      {
+        "observation_id": "BNS-2024-995bada0e0",
+        "district_name": "Dwarka",
+        "state": "Delhi",
+        "pc1": 4.987743,
+        "pc2": -0.061308
+      },
+      {
+        "observation_id": "BNS-2024-f891c1137b",
+        "district_name": "East",
+        "state": "Delhi",
+        "pc1": 5.631424,
+        "pc2": 0.67789
+      },
+      {
+        "observation_id": "BNS-2024-d49edf1a2f",
+        "district_name": "IGI Airport",
+        "state": "Delhi",
+        "pc1": -6.064239,
+        "pc2": 1.731643
+      },
+      {
+        "observation_id": "BNS-2024-17ef98f63b",
+        "district_name": "New Delhi",
+        "state": "Delhi",
+        "pc1": -0.547208,
+        "pc2": 1.232461
+      },
+      {
+        "observation_id": "BNS-2024-8a514b0c82",
+        "district_name": "North",
+        "state": "Delhi",
+        "pc1": 3.78097,
+        "pc2": 0.076922
+      },
+      {
+        "observation_id": "BNS-2024-a75a706342",
+        "district_name": "North-East",
+        "state": "Delhi",
+        "pc1": 5.478569,
+        "pc2": -1.61747
+      },
+      {
+        "observation_id": "BNS-2024-0d32db3fbf",
+        "district_name": "North-West",
+        "state": "Delhi",
+        "pc1": 6.603528,
+        "pc2": 0.428909
+      },
+      {
+        "observation_id": "BNS-2024-b66b14b210",
+        "district_name": "Outer",
+        "state": "Delhi",
+        "pc1": 6.145341,
+        "pc2": 0.569664
+      },
+      {
+        "observation_id": "BNS-2024-b303503782",
+        "district_name": "Outer North",
+        "state": "Delhi",
+        "pc1": 8.077387,
+        "pc2": 0.263108
+      },
+      {
+        "observation_id": "BNS-2024-32bd491292",
+        "district_name": "Rohini",
+        "state": "Delhi",
+        "pc1": 5.862939,
+        "pc2": -0.240745
+      },
+      {
+        "observation_id": "BNS-2024-7946a4771e",
+        "district_name": "SPUWAC",
+        "state": "Delhi",
+        "pc1": -9.243045,
+        "pc2": 1.399654
+      },
+      {
+        "observation_id": "BNS-2024-a5ddbe59c6",
+        "district_name": "Shahdara",
+        "state": "Delhi",
+        "pc1": 6.683635,
+        "pc2": -0.45445
+      },
+      {
+        "observation_id": "BNS-2024-cf6c220c06",
+        "district_name": "South",
+        "state": "Delhi",
+        "pc1": 5.776729,
+        "pc2": -0.433572
+      },
+      {
+        "observation_id": "BNS-2024-66a7f8b5a6",
+        "district_name": "South-East",
+        "state": "Delhi",
+        "pc1": 7.702575,
+        "pc2": 0.260217
+      },
+      {
+        "observation_id": "BNS-2024-9c871c8217",
+        "district_name": "South-West",
+        "state": "Delhi",
+        "pc1": 4.883899,
+        "pc2": 1.676981
+      },
+      {
+        "observation_id": "BNS-2024-18f9bb8424",
+        "district_name": "Spl Cell",
+        "state": "Delhi",
+        "pc1": -7.820395,
+        "pc2": 1.371285
+      },
+      {
+        "observation_id": "BNS-2024-5a15aad8d1",
+        "district_name": "West",
+        "state": "Delhi",
+        "pc1": 6.79692,
+        "pc2": 2.335397
+      },
+      {
+        "observation_id": "BNS-2024-a605ba366e",
+        "district_name": "North Goa",
+        "state": "Goa",
+        "pc1": 2.98971,
+        "pc2": 2.98383
+      },
+      {
+        "observation_id": "BNS-2024-19d7b44f8e",
+        "district_name": "South Goa",
+        "state": "Goa",
+        "pc1": 1.393253,
+        "pc2": 3.323038
+      },
+      {
+        "observation_id": "BNS-2024-3acf704d5a",
+        "district_name": "Ahmedabad Rural",
+        "state": "Gujarat",
+        "pc1": 1.386307,
+        "pc2": 0.097224
+      },
+      {
+        "observation_id": "BNS-2024-f5ed4ef4bc",
+        "district_name": "Amreli",
+        "state": "Gujarat",
+        "pc1": 1.337192,
+        "pc2": 0.914289
+      },
+      {
+        "observation_id": "BNS-2024-bd3eed7e1b",
+        "district_name": "Anand",
+        "state": "Gujarat",
+        "pc1": 0.981473,
+        "pc2": 1.085563
+      },
+      {
+        "observation_id": "BNS-2024-ece6a5ec1c",
+        "district_name": "Arvalli",
+        "state": "Gujarat",
+        "pc1": -0.613441,
+        "pc2": 0.626856
+      },
+      {
+        "observation_id": "BNS-2024-525559b6bb",
+        "district_name": "Banaskantha",
+        "state": "Gujarat",
+        "pc1": 3.083143,
+        "pc2": -0.107306
+      },
+      {
+        "observation_id": "BNS-2024-cf5b32045b",
+        "district_name": "Bharuch",
+        "state": "Gujarat",
+        "pc1": 1.21893,
+        "pc2": 1.493724
+      },
+      {
+        "observation_id": "BNS-2024-c6c60d8812",
+        "district_name": "Bhavnagar",
+        "state": "Gujarat",
+        "pc1": 1.076439,
+        "pc2": -0.082756
+      },
+      {
+        "observation_id": "BNS-2024-095348718d",
+        "district_name": "Botad",
+        "state": "Gujarat",
+        "pc1": -3.104252,
+        "pc2": 0.173114
+      },
+      {
+        "observation_id": "BNS-2024-942ec77be5",
+        "district_name": "Chhotaudepur",
+        "state": "Gujarat",
+        "pc1": -2.988545,
+        "pc2": 0.232549
+      },
+      {
+        "observation_id": "BNS-2024-c6eab2ab7f",
+        "district_name": "Dahod",
+        "state": "Gujarat",
+        "pc1": -1.181472,
+        "pc2": 0.736531
+      },
+      {
+        "observation_id": "BNS-2024-ef1c7cf0f0",
+        "district_name": "Dang",
+        "state": "Gujarat",
+        "pc1": -6.190707,
+        "pc2": 0.990039
+      },
+      {
+        "observation_id": "BNS-2024-6b9911a7a5",
+        "district_name": "Devbhumi Dwarka",
+        "state": "Gujarat",
+        "pc1": -1.503559,
+        "pc2": 0.713663
+      },
+      {
+        "observation_id": "BNS-2024-9596f6e994",
+        "district_name": "Gandhinagar",
+        "state": "Gujarat",
+        "pc1": 2.393783,
+        "pc2": 0.24811
+      },
+      {
+        "observation_id": "BNS-2024-4d8cfdc9bf",
+        "district_name": "Gir Somnath",
+        "state": "Gujarat",
+        "pc1": -1.920566,
+        "pc2": 1.475267
+      },
+      {
+        "observation_id": "BNS-2024-87dbb1dba4",
+        "district_name": "Jamnagar",
+        "state": "Gujarat",
+        "pc1": 0.443119,
+        "pc2": 0.579201
+      },
+      {
+        "observation_id": "BNS-2024-c32693fa57",
+        "district_name": "Junagadh",
+        "state": "Gujarat",
+        "pc1": 1.712581,
+        "pc2": 0.962088
+      },
+      {
+        "observation_id": "BNS-2024-09814a6191",
+        "district_name": "Kachchh East(G)",
+        "state": "Gujarat",
+        "pc1": 1.521566,
+        "pc2": 0.364784
+      },
+      {
+        "observation_id": "BNS-2024-c8e05b3129",
+        "district_name": "Kachchh West(B)",
+        "state": "Gujarat",
+        "pc1": 0.895612,
+        "pc2": 1.761844
+      },
+      {
+        "observation_id": "BNS-2024-db91cefdaf",
+        "district_name": "Kheda",
+        "state": "Gujarat",
+        "pc1": 1.075727,
+        "pc2": 0.381647
+      },
+      {
+        "observation_id": "BNS-2024-3231bda2c0",
+        "district_name": "Mahisagar",
+        "state": "Gujarat",
+        "pc1": -2.887906,
+        "pc2": 1.029958
+      },
+      {
+        "observation_id": "BNS-2024-a63527e79c",
+        "district_name": "Mehsana",
+        "state": "Gujarat",
+        "pc1": 2.552925,
+        "pc2": 0.803617
+      },
+      {
+        "observation_id": "BNS-2024-63bd4a8041",
+        "district_name": "Morbi",
+        "state": "Gujarat",
+        "pc1": -1.18689,
+        "pc2": 0.620642
+      },
+      {
+        "observation_id": "BNS-2024-58973917a7",
+        "district_name": "Narmada",
+        "state": "Gujarat",
+        "pc1": -3.800632,
+        "pc2": 1.409105
+      },
+      {
+        "observation_id": "BNS-2024-a6e20d71e3",
+        "district_name": "Navsari",
+        "state": "Gujarat",
+        "pc1": -2.465161,
+        "pc2": 0.507266
+      },
+      {
+        "observation_id": "BNS-2024-44fb713e96",
+        "district_name": "Panchmahal",
+        "state": "Gujarat",
+        "pc1": 1.415159,
+        "pc2": 1.335251
+      },
+      {
+        "observation_id": "BNS-2024-49b2668291",
+        "district_name": "Patan",
+        "state": "Gujarat",
+        "pc1": 0.649189,
+        "pc2": 0.451195
+      },
+      {
+        "observation_id": "BNS-2024-453906cb0f",
+        "district_name": "Porbandar",
+        "state": "Gujarat",
+        "pc1": -2.362293,
+        "pc2": 1.25138
+      },
+      {
+        "observation_id": "BNS-2024-df204b3954",
+        "district_name": "Rajkot Rural",
+        "state": "Gujarat",
+        "pc1": -0.380853,
+        "pc2": 1.012717
+      },
+      {
+        "observation_id": "BNS-2024-698d5185c4",
+        "district_name": "Sabarkantha",
+        "state": "Gujarat",
+        "pc1": -0.086953,
+        "pc2": 0.342806
+      },
+      {
+        "observation_id": "BNS-2024-e347851363",
+        "district_name": "Surat Rural",
+        "state": "Gujarat",
+        "pc1": 1.784527,
+        "pc2": 0.864268
+      },
+      {
+        "observation_id": "BNS-2024-a248e634c3",
+        "district_name": "Surendranagar",
+        "state": "Gujarat",
+        "pc1": 2.088853,
+        "pc2": 2.135242
+      },
+      {
+        "observation_id": "BNS-2024-8c6d266c35",
+        "district_name": "Tapi",
+        "state": "Gujarat",
+        "pc1": -3.100841,
+        "pc2": 1.690665
+      },
+      {
+        "observation_id": "BNS-2024-a7b6beda20",
+        "district_name": "Vadodara Rural",
+        "state": "Gujarat",
+        "pc1": 0.878273,
+        "pc2": 1.658198
+      },
+      {
+        "observation_id": "BNS-2024-d6ce203f45",
+        "district_name": "Valsad",
+        "state": "Gujarat",
+        "pc1": -0.664716,
+        "pc2": 1.136106
+      },
+      {
+        "observation_id": "BNS-2024-0180adc4eb",
+        "district_name": "W Rly Ahmedabad",
+        "state": "Gujarat",
+        "pc1": -5.636263,
+        "pc2": 2.013236
+      },
+      {
+        "observation_id": "BNS-2024-0d3412ed56",
+        "district_name": "W Rly Vadodara",
+        "state": "Gujarat",
+        "pc1": -5.438887,
+        "pc2": 1.498039
+      },
+      {
+        "observation_id": "BNS-2024-22bae9892a",
+        "district_name": "Ambala",
+        "state": "Haryana",
+        "pc1": 5.305162,
+        "pc2": -0.041174
+      },
+      {
+        "observation_id": "BNS-2024-6f10c1cd9d",
+        "district_name": "Bhiwani",
+        "state": "Haryana",
+        "pc1": 3.39027,
+        "pc2": -0.268093
+      },
+      {
+        "observation_id": "BNS-2024-2d06e3ee5d",
+        "district_name": "Charkhi Dadri",
+        "state": "Haryana",
+        "pc1": 1.035919,
+        "pc2": 0.315025
+      },
+      {
+        "observation_id": "BNS-2024-c62bfed46c",
+        "district_name": "Dabwali",
+        "state": "Haryana",
+        "pc1": -1.276514,
+        "pc2": 1.224279
+      },
+      {
+        "observation_id": "BNS-2024-cfbda65984",
+        "district_name": "Faridabad",
+        "state": "Haryana",
+        "pc1": 10.268017,
+        "pc2": -0.749506
+      },
+      {
+        "observation_id": "BNS-2024-4b36a8614d",
+        "district_name": "Fatehabad",
+        "state": "Haryana",
+        "pc1": 3.054488,
+        "pc2": 0.397712
+      },
+      {
+        "observation_id": "BNS-2024-b738179228",
+        "district_name": "Gurugram",
+        "state": "Haryana",
+        "pc1": 14.930671,
+        "pc2": 2.966122
+      },
+      {
+        "observation_id": "BNS-2024-cae5bc84db",
+        "district_name": "Hansi",
+        "state": "Haryana",
+        "pc1": 0.521232,
+        "pc2": 0.031182
+      },
+      {
+        "observation_id": "BNS-2024-553a8528e2",
+        "district_name": "Hissar",
+        "state": "Haryana",
+        "pc1": 8.529491,
+        "pc2": 0.779273
+      },
+      {
+        "observation_id": "BNS-2024-defd2b7e2d",
+        "district_name": "Irrigation & Power",
+        "state": "Haryana",
+        "pc1": -9.216925,
+        "pc2": 1.278972
+      },
+      {
+        "observation_id": "BNS-2024-d08291e82c",
+        "district_name": "Jhajjar",
+        "state": "Haryana",
+        "pc1": 5.080905,
+        "pc2": -0.181438
+      },
+      {
+        "observation_id": "BNS-2024-2dbe8d1ca4",
+        "district_name": "Jind",
+        "state": "Haryana",
+        "pc1": 5.019606,
+        "pc2": 0.103513
+      },
+      {
+        "observation_id": "BNS-2024-1089f4b8b8",
+        "district_name": "Kaithal",
+        "state": "Haryana",
+        "pc1": 3.85747,
+        "pc2": -1.382628
+      },
+      {
+        "observation_id": "BNS-2024-3b50746bbe",
+        "district_name": "Karnal",
+        "state": "Haryana",
+        "pc1": 8.616895,
+        "pc2": -1.491652
+      },
+      {
+        "observation_id": "BNS-2024-42d990e968",
+        "district_name": "Kurukshetra",
+        "state": "Haryana",
+        "pc1": 4.941288,
+        "pc2": -1.29895
+      },
+      {
+        "observation_id": "BNS-2024-07c5f5e25d",
+        "district_name": "Mahendergarh",
+        "state": "Haryana",
+        "pc1": 1.788852,
+        "pc2": -0.278383
+      },
+      {
+        "observation_id": "BNS-2024-953197f701",
+        "district_name": "Nuh",
+        "state": "Haryana",
+        "pc1": 4.246033,
+        "pc2": -0.059153
+      },
+      {
+        "observation_id": "BNS-2024-bde72d4c03",
+        "district_name": "Palwal",
+        "state": "Haryana",
+        "pc1": 4.801321,
+        "pc2": -1.630952
+      },
+      {
+        "observation_id": "BNS-2024-077af55519",
+        "district_name": "Panchkula",
+        "state": "Haryana",
+        "pc1": 2.889059,
+        "pc2": 0.77037
+      },
+      {
+        "observation_id": "BNS-2024-e5f7ede96b",
+        "district_name": "Panipat",
+        "state": "Haryana",
+        "pc1": 7.027175,
+        "pc2": -1.794197
+      },
+      {
+        "observation_id": "BNS-2024-d5aeb82156",
+        "district_name": "Rewari",
+        "state": "Haryana",
+        "pc1": 5.737009,
+        "pc2": 0.142006
+      },
+      {
+        "observation_id": "BNS-2024-a9bdda4a3b",
+        "district_name": "Rohtak",
+        "state": "Haryana",
+        "pc1": 9.103144,
+        "pc2": 1.381133
+      },
+      {
+        "observation_id": "BNS-2024-254222b76c",
+        "district_name": "Sirsa",
+        "state": "Haryana",
+        "pc1": 2.716548,
+        "pc2": 0.812746
+      },
+      {
+        "observation_id": "BNS-2024-b0ad56edb4",
+        "district_name": "Sonipat",
+        "state": "Haryana",
+        "pc1": 6.40038,
+        "pc2": -1.495138
+      },
+      {
+        "observation_id": "BNS-2024-6df5883bf4",
+        "district_name": "Yamunanagar",
+        "state": "Haryana",
+        "pc1": 5.936889,
+        "pc2": -0.756057
+      },
+      {
+        "observation_id": "BNS-2024-62d8f101b5",
+        "district_name": "Baddi",
+        "state": "Himachal Pradesh",
+        "pc1": -0.47593,
+        "pc2": 1.366352
+      },
+      {
+        "observation_id": "BNS-2024-cdbf1a5810",
+        "district_name": "Bilaspur",
+        "state": "Himachal Pradesh",
+        "pc1": -1.885057,
+        "pc2": 2.871621
+      },
+      {
+        "observation_id": "BNS-2024-6651beab29",
+        "district_name": "Chamba",
+        "state": "Himachal Pradesh",
+        "pc1": -3.526506,
+        "pc2": 2.568051
+      },
+      {
+        "observation_id": "BNS-2024-1e0f9ef2bd",
+        "district_name": "Hamirpur",
+        "state": "Himachal Pradesh",
+        "pc1": -2.489045,
+        "pc2": 2.751135
+      },
+      {
+        "observation_id": "BNS-2024-946009b838",
+        "district_name": "Kangra",
+        "state": "Himachal Pradesh",
+        "pc1": -0.065113,
+        "pc2": 2.942587
+      },
+      {
+        "observation_id": "BNS-2024-b7dc588dad",
+        "district_name": "Kinnaur",
+        "state": "Himachal Pradesh",
+        "pc1": -6.521464,
+        "pc2": 1.892825
+      },
+      {
+        "observation_id": "BNS-2024-6ca942e2bd",
+        "district_name": "Kullu",
+        "state": "Himachal Pradesh",
+        "pc1": -2.328914,
+        "pc2": 2.5907
+      },
+      {
+        "observation_id": "BNS-2024-adb252e234",
+        "district_name": "Lahaul & Spiti",
+        "state": "Himachal Pradesh",
+        "pc1": -8.365538,
+        "pc2": 1.739385
+      },
+      {
+        "observation_id": "BNS-2024-de31eea302",
+        "district_name": "Mandi",
+        "state": "Himachal Pradesh",
+        "pc1": 0.624064,
+        "pc2": 2.620918
+      },
+      {
+        "observation_id": "BNS-2024-493f0d5b74",
+        "district_name": "Nurpur",
+        "state": "Himachal Pradesh",
+        "pc1": -3.152851,
+        "pc2": 2.715506
+      },
+      {
+        "observation_id": "BNS-2024-6f329f7419",
+        "district_name": "Shimla",
+        "state": "Himachal Pradesh",
+        "pc1": 0.241803,
+        "pc2": 2.918308
+      },
+      {
+        "observation_id": "BNS-2024-63d1d152f4",
+        "district_name": "Sirmaur",
+        "state": "Himachal Pradesh",
+        "pc1": -1.238037,
+        "pc2": 2.392766
+      },
+      {
+        "observation_id": "BNS-2024-f6d53b8bf1",
+        "district_name": "Solan",
+        "state": "Himachal Pradesh",
+        "pc1": -0.863411,
+        "pc2": 2.898717
+      },
+      {
+        "observation_id": "BNS-2024-c2856fff9e",
+        "district_name": "Una",
+        "state": "Himachal Pradesh",
+        "pc1": -2.030244,
+        "pc2": 2.06262
+      },
+      {
+        "observation_id": "BNS-2024-dbd20cbcbe",
+        "district_name": "Anantnag",
+        "state": "Jammu & Kashmir",
+        "pc1": -2.636783,
+        "pc2": 1.172158
+      },
+      {
+        "observation_id": "BNS-2024-2a38f75720",
+        "district_name": "Anti Narcotic Task Force Jammu",
+        "state": "Jammu & Kashmir",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-9d4628b276",
+        "district_name": "Anti Narcotic Task Force Kashmir",
+        "state": "Jammu & Kashmir",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-6718b1e9c9",
+        "district_name": "Awantipora",
+        "state": "Jammu & Kashmir",
+        "pc1": -5.851066,
+        "pc2": 0.521885
+      },
+      {
+        "observation_id": "BNS-2024-f58f30d823",
+        "district_name": "Bandipora",
+        "state": "Jammu & Kashmir",
+        "pc1": -5.993382,
+        "pc2": -0.136166
+      },
+      {
+        "observation_id": "BNS-2024-304ce167b8",
+        "district_name": "Baramulla",
+        "state": "Jammu & Kashmir",
+        "pc1": -3.447311,
+        "pc2": 1.543824
+      },
+      {
+        "observation_id": "BNS-2024-1442149395",
+        "district_name": "Budgam",
+        "state": "Jammu & Kashmir",
+        "pc1": -3.57617,
+        "pc2": 1.282158
+      },
+      {
+        "observation_id": "BNS-2024-15dbe299f8",
+        "district_name": "CICE Jammu",
+        "state": "Jammu & Kashmir",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-5f78d977a2",
+        "district_name": "CICE Kashmir",
+        "state": "Jammu & Kashmir",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-549aee1986",
+        "district_name": "Doda",
+        "state": "Jammu & Kashmir",
+        "pc1": -4.191447,
+        "pc2": 1.59491
+      },
+      {
+        "observation_id": "BNS-2024-b287b7ff91",
+        "district_name": "Ganderbal",
+        "state": "Jammu & Kashmir",
+        "pc1": -3.416288,
+        "pc2": 1.444329
+      },
+      {
+        "observation_id": "BNS-2024-4e1f844096",
+        "district_name": "Handwara",
+        "state": "Jammu & Kashmir",
+        "pc1": -5.985429,
+        "pc2": 0.63055
+      },
+      {
+        "observation_id": "BNS-2024-08643dd2d7",
+        "district_name": "Jammu",
+        "state": "Jammu & Kashmir",
+        "pc1": -0.19713,
+        "pc2": -0.046165
+      },
+      {
+        "observation_id": "BNS-2024-9d4c3a8b0a",
+        "district_name": "Kathua",
+        "state": "Jammu & Kashmir",
+        "pc1": -3.468572,
+        "pc2": 0.628166
+      },
+      {
+        "observation_id": "BNS-2024-563e77f63e",
+        "district_name": "Kishtwar",
+        "state": "Jammu & Kashmir",
+        "pc1": -5.838482,
+        "pc2": 1.281118
+      },
+      {
+        "observation_id": "BNS-2024-c269ebc37b",
+        "district_name": "Kulgam",
+        "state": "Jammu & Kashmir",
+        "pc1": -5.706359,
+        "pc2": -0.079515
+      },
+      {
+        "observation_id": "BNS-2024-aab8628bea",
+        "district_name": "Kupwara",
+        "state": "Jammu & Kashmir",
+        "pc1": -4.825971,
+        "pc2": 0.450648
+      },
+      {
+        "observation_id": "BNS-2024-b866a1a559",
+        "district_name": "Poonch",
+        "state": "Jammu & Kashmir",
+        "pc1": -2.464252,
+        "pc2": 2.328994
+      },
+      {
+        "observation_id": "BNS-2024-708bdf7ad5",
+        "district_name": "Pulwama",
+        "state": "Jammu & Kashmir",
+        "pc1": -5.152926,
+        "pc2": 0.976827
+      },
+      {
+        "observation_id": "BNS-2024-5596018907",
+        "district_name": "Rajouri",
+        "state": "Jammu & Kashmir",
+        "pc1": -0.573243,
+        "pc2": 2.289012
+      },
+      {
+        "observation_id": "BNS-2024-5aec93e413",
+        "district_name": "Ramban",
+        "state": "Jammu & Kashmir",
+        "pc1": -5.461183,
+        "pc2": 1.140768
+      },
+      {
+        "observation_id": "BNS-2024-bc95807a0f",
+        "district_name": "Reasi",
+        "state": "Jammu & Kashmir",
+        "pc1": -4.571335,
+        "pc2": 1.177086
+      },
+      {
+        "observation_id": "BNS-2024-1639125592",
+        "district_name": "Samba",
+        "state": "Jammu & Kashmir",
+        "pc1": -4.190109,
+        "pc2": 0.586839
+      },
+      {
+        "observation_id": "BNS-2024-acf56951b7",
+        "district_name": "Shopian",
+        "state": "Jammu & Kashmir",
+        "pc1": -6.135085,
+        "pc2": 0.997373
+      },
+      {
+        "observation_id": "BNS-2024-4a2f1adb97",
+        "district_name": "Sopore",
+        "state": "Jammu & Kashmir",
+        "pc1": -5.432619,
+        "pc2": 0.529224
+      },
+      {
+        "observation_id": "BNS-2024-77f2a1ecba",
+        "district_name": "Special Crime Wing Jammu",
+        "state": "Jammu & Kashmir",
+        "pc1": -9.373353,
+        "pc2": 1.49255
+      },
+      {
+        "observation_id": "BNS-2024-75caa88b5d",
+        "district_name": "Special Crime Wing Kashmir",
+        "state": "Jammu & Kashmir",
+        "pc1": -9.534326,
+        "pc2": 1.580892
+      },
+      {
+        "observation_id": "BNS-2024-35eeacad36",
+        "district_name": "Srinagar",
+        "state": "Jammu & Kashmir",
+        "pc1": -0.38685,
+        "pc2": 0.740214
+      },
+      {
+        "observation_id": "BNS-2024-c04b1699c8",
+        "district_name": "Udhampur",
+        "state": "Jammu & Kashmir",
+        "pc1": -4.129105,
+        "pc2": 1.281545
+      },
+      {
+        "observation_id": "BNS-2024-610dc48c16",
+        "district_name": "Bokaro",
+        "state": "Jharkhand",
+        "pc1": -0.42727,
+        "pc2": -2.008643
+      },
+      {
+        "observation_id": "BNS-2024-a99faed4c6",
+        "district_name": "Chaibasa",
+        "state": "Jharkhand",
+        "pc1": -2.688447,
+        "pc2": -1.238454
+      },
+      {
+        "observation_id": "BNS-2024-c423cff409",
+        "district_name": "Chatra",
+        "state": "Jharkhand",
+        "pc1": -1.291778,
+        "pc2": -3.378901
+      },
+      {
+        "observation_id": "BNS-2024-6af9ffa2f0",
+        "district_name": "Deoghar",
+        "state": "Jharkhand",
+        "pc1": 0.394861,
+        "pc2": -3.669451
+      },
+      {
+        "observation_id": "BNS-2024-463bc0aa94",
+        "district_name": "Dhanbad",
+        "state": "Jharkhand",
+        "pc1": 2.932584,
+        "pc2": -2.436661
+      },
+      {
+        "observation_id": "BNS-2024-69359e0d5f",
+        "district_name": "Dumka",
+        "state": "Jharkhand",
+        "pc1": -1.346232,
+        "pc2": -2.17196
+      },
+      {
+        "observation_id": "BNS-2024-748e498fb8",
+        "district_name": "Garhwa",
+        "state": "Jharkhand",
+        "pc1": 1.34208,
+        "pc2": -2.915929
+      },
+      {
+        "observation_id": "BNS-2024-59e956b34b",
+        "district_name": "Giridih",
+        "state": "Jharkhand",
+        "pc1": 2.143919,
+        "pc2": -2.298558
+      },
+      {
+        "observation_id": "BNS-2024-7b475dafde",
+        "district_name": "Godda",
+        "state": "Jharkhand",
+        "pc1": -0.226471,
+        "pc2": -1.157186
+      },
+      {
+        "observation_id": "BNS-2024-4bf5e74702",
+        "district_name": "Gumla",
+        "state": "Jharkhand",
+        "pc1": -3.591479,
+        "pc2": -1.798098
+      },
+      {
+        "observation_id": "BNS-2024-2284be4828",
+        "district_name": "Hazaribagh",
+        "state": "Jharkhand",
+        "pc1": 5.320138,
+        "pc2": -1.930237
+      },
+      {
+        "observation_id": "BNS-2024-8c94440eb2",
+        "district_name": "Jamshedpur",
+        "state": "Jharkhand",
+        "pc1": -0.631464,
+        "pc2": -3.045512
+      },
+      {
+        "observation_id": "BNS-2024-24b5f6db62",
+        "district_name": "Jamtara",
+        "state": "Jharkhand",
+        "pc1": -1.853982,
+        "pc2": -2.376071
+      },
+      {
+        "observation_id": "BNS-2024-63511848c3",
+        "district_name": "Khunti",
+        "state": "Jharkhand",
+        "pc1": -5.060242,
+        "pc2": -0.598433
+      },
+      {
+        "observation_id": "BNS-2024-1f217cecb8",
+        "district_name": "Koderma",
+        "state": "Jharkhand",
+        "pc1": -1.988824,
+        "pc2": -1.060339
+      },
+      {
+        "observation_id": "BNS-2024-5ef6e56791",
+        "district_name": "Latehar",
+        "state": "Jharkhand",
+        "pc1": -0.886936,
+        "pc2": -1.171044
+      },
+      {
+        "observation_id": "BNS-2024-7db2d3d6fe",
+        "district_name": "Lohardagga",
+        "state": "Jharkhand",
+        "pc1": -3.679936,
+        "pc2": -0.890026
+      },
+      {
+        "observation_id": "BNS-2024-2668d8a493",
+        "district_name": "Pakur",
+        "state": "Jharkhand",
+        "pc1": -2.667258,
+        "pc2": -2.583717
+      },
+      {
+        "observation_id": "BNS-2024-73f77338aa",
+        "district_name": "Palamu",
+        "state": "Jharkhand",
+        "pc1": 6.338352,
+        "pc2": -1.221479
+      },
+      {
+        "observation_id": "BNS-2024-e29e0dcdb9",
+        "district_name": "Ramgarh",
+        "state": "Jharkhand",
+        "pc1": -2.569094,
+        "pc2": -2.387179
+      },
+      {
+        "observation_id": "BNS-2024-4d0bc63794",
+        "district_name": "Ranchi",
+        "state": "Jharkhand",
+        "pc1": 3.531917,
+        "pc2": -6.256206
+      },
+      {
+        "observation_id": "BNS-2024-121417dcc5",
+        "district_name": "Sahebganj",
+        "state": "Jharkhand",
+        "pc1": -2.056991,
+        "pc2": -2.749682
+      },
+      {
+        "observation_id": "BNS-2024-d005388fc1",
+        "district_name": "Saraikela",
+        "state": "Jharkhand",
+        "pc1": 0.796404,
+        "pc2": -0.629536
+      },
+      {
+        "observation_id": "BNS-2024-bd2c63b638",
+        "district_name": "Simdega",
+        "state": "Jharkhand",
+        "pc1": -4.645499,
+        "pc2": -0.695191
+      },
+      {
+        "observation_id": "BNS-2024-ba944bbfd8",
+        "district_name": "Bagalkot",
+        "state": "Karnataka",
+        "pc1": 1.666853,
+        "pc2": 1.437942
+      },
+      {
+        "observation_id": "BNS-2024-6cb9590ba7",
+        "district_name": "Ballari",
+        "state": "Karnataka",
+        "pc1": 0.819495,
+        "pc2": 2.449477
+      },
+      {
+        "observation_id": "BNS-2024-420f68656b",
+        "district_name": "Belagavi District",
+        "state": "Karnataka",
+        "pc1": 3.311343,
+        "pc2": 0.94164
+      },
+      {
+        "observation_id": "BNS-2024-be81e1b071",
+        "district_name": "Bengaluru District",
+        "state": "Karnataka",
+        "pc1": 6.383949,
+        "pc2": 2.312035
+      },
+      {
+        "observation_id": "BNS-2024-184e1d67bb",
+        "district_name": "Bidar",
+        "state": "Karnataka",
+        "pc1": 3.735733,
+        "pc2": 2.10055
+      },
+      {
+        "observation_id": "BNS-2024-9fde11ce8b",
+        "district_name": "Chamarajnagar",
+        "state": "Karnataka",
+        "pc1": 0.012202,
+        "pc2": 2.057438
+      },
+      {
+        "observation_id": "BNS-2024-600ad93458",
+        "district_name": "Chikkaballapura",
+        "state": "Karnataka",
+        "pc1": 2.724127,
+        "pc2": 2.912602
+      },
+      {
+        "observation_id": "BNS-2024-c25c362f61",
+        "district_name": "Chikkamagaluru",
+        "state": "Karnataka",
+        "pc1": 2.004015,
+        "pc2": 4.03695
+      },
+      {
+        "observation_id": "BNS-2024-6fb03bfde4",
+        "district_name": "Chitradurga",
+        "state": "Karnataka",
+        "pc1": 4.495961,
+        "pc2": 3.381462
+      },
+      {
+        "observation_id": "BNS-2024-361fc1b040",
+        "district_name": "Dakshina Kannada",
+        "state": "Karnataka",
+        "pc1": 0.631084,
+        "pc2": 2.755787
+      },
+      {
+        "observation_id": "BNS-2024-59a85f86a1",
+        "district_name": "Davanagere",
+        "state": "Karnataka",
+        "pc1": 2.628427,
+        "pc2": 0.229338
+      },
+      {
+        "observation_id": "BNS-2024-35994ba13e",
+        "district_name": "Dharwad",
+        "state": "Karnataka",
+        "pc1": -0.902076,
+        "pc2": 1.691801
+      },
+      {
+        "observation_id": "BNS-2024-c64f643e33",
+        "district_name": "Gadag",
+        "state": "Karnataka",
+        "pc1": -1.068637,
+        "pc2": 1.365256
+      },
+      {
+        "observation_id": "BNS-2024-2f7dfaa450",
+        "district_name": "Hassan",
+        "state": "Karnataka",
+        "pc1": 4.093168,
+        "pc2": 2.06114
+      },
+      {
+        "observation_id": "BNS-2024-a86ce0c3d9",
+        "district_name": "Haveri",
+        "state": "Karnataka",
+        "pc1": 0.949411,
+        "pc2": 1.654902
+      },
+      {
+        "observation_id": "BNS-2024-98b4b705dd",
+        "district_name": "KGF",
+        "state": "Karnataka",
+        "pc1": -1.955668,
+        "pc2": 1.78329
+      },
+      {
+        "observation_id": "BNS-2024-2424359bdb",
+        "district_name": "KRailways",
+        "state": "Karnataka",
+        "pc1": -5.303499,
+        "pc2": 1.25862
+      },
+      {
+        "observation_id": "BNS-2024-ea20b711eb",
+        "district_name": "Kalaburgi",
+        "state": "Karnataka",
+        "pc1": 1.928976,
+        "pc2": 1.516125
+      },
+      {
+        "observation_id": "BNS-2024-cac637bb95",
+        "district_name": "Kodagu",
+        "state": "Karnataka",
+        "pc1": 0.180856,
+        "pc2": 2.708526
+      },
+      {
+        "observation_id": "BNS-2024-2e5a899ba6",
+        "district_name": "Kolar",
+        "state": "Karnataka",
+        "pc1": 2.788717,
+        "pc2": 3.98142
+      },
+      {
+        "observation_id": "BNS-2024-356e171a21",
+        "district_name": "Koppal",
+        "state": "Karnataka",
+        "pc1": 0.249212,
+        "pc2": 3.07877
+      },
+      {
+        "observation_id": "BNS-2024-b416c860fe",
+        "district_name": "Mandya",
+        "state": "Karnataka",
+        "pc1": 3.356584,
+        "pc2": 2.241754
+      },
+      {
+        "observation_id": "BNS-2024-71efce589e",
+        "district_name": "Mysuru District",
+        "state": "Karnataka",
+        "pc1": 2.716464,
+        "pc2": 2.194881
+      },
+      {
+        "observation_id": "BNS-2024-75bb7f3a3d",
+        "district_name": "Raichur",
+        "state": "Karnataka",
+        "pc1": 2.47869,
+        "pc2": 1.227726
+      },
+      {
+        "observation_id": "BNS-2024-574c080432",
+        "district_name": "Ramanagara",
+        "state": "Karnataka",
+        "pc1": 2.357633,
+        "pc2": 2.279585
+      },
+      {
+        "observation_id": "BNS-2024-da23e1ac79",
+        "district_name": "Shimoga",
+        "state": "Karnataka",
+        "pc1": 5.217573,
+        "pc2": 3.512416
+      },
+      {
+        "observation_id": "BNS-2024-892c3baaf7",
+        "district_name": "Tumakuru",
+        "state": "Karnataka",
+        "pc1": 5.80846,
+        "pc2": 1.580543
+      },
+      {
+        "observation_id": "BNS-2024-2a312caa3c",
+        "district_name": "Udupi",
+        "state": "Karnataka",
+        "pc1": 1.727008,
+        "pc2": 3.46919
+      },
+      {
+        "observation_id": "BNS-2024-714d181d9d",
+        "district_name": "Uttara Kannada",
+        "state": "Karnataka",
+        "pc1": 2.326493,
+        "pc2": 2.429477
+      },
+      {
+        "observation_id": "BNS-2024-37b27b9596",
+        "district_name": "Vijayanagara",
+        "state": "Karnataka",
+        "pc1": 0.928499,
+        "pc2": 2.799423
+      },
+      {
+        "observation_id": "BNS-2024-164a44671e",
+        "district_name": "Vijayapura",
+        "state": "Karnataka",
+        "pc1": 3.160431,
+        "pc2": 3.191266
+      },
+      {
+        "observation_id": "BNS-2024-23769075f2",
+        "district_name": "Yadgiri",
+        "state": "Karnataka",
+        "pc1": 0.354173,
+        "pc2": 2.652272
+      },
+      {
+        "observation_id": "BNS-2024-400da39e13",
+        "district_name": "Alapuzha",
+        "state": "Kerala",
+        "pc1": 5.985546,
+        "pc2": 3.232095
+      },
+      {
+        "observation_id": "BNS-2024-1bd760af1d",
+        "district_name": "Ernakulam Commr",
+        "state": "Kerala",
+        "pc1": 7.307415,
+        "pc2": 5.279279
+      },
+      {
+        "observation_id": "BNS-2024-a82317e971",
+        "district_name": "Ernakulam Rural",
+        "state": "Kerala",
+        "pc1": 10.816941,
+        "pc2": 7.471225
+      },
+      {
+        "observation_id": "BNS-2024-320342c644",
+        "district_name": "Idukki",
+        "state": "Kerala",
+        "pc1": 4.137327,
+        "pc2": 5.110533
+      },
+      {
+        "observation_id": "BNS-2024-fac34be4c2",
+        "district_name": "Kannur Rural",
+        "state": "Kerala",
+        "pc1": 1.230491,
+        "pc2": 4.163386
+      },
+      {
+        "observation_id": "BNS-2024-9b42aaf6f8",
+        "district_name": "Kasargod",
+        "state": "Kerala",
+        "pc1": 5.046748,
+        "pc2": 5.684067
+      },
+      {
+        "observation_id": "BNS-2024-80fd3d8f8b",
+        "district_name": "Kollam Commr",
+        "state": "Kerala",
+        "pc1": 4.429048,
+        "pc2": 4.264134
+      },
+      {
+        "observation_id": "BNS-2024-5d9835457d",
+        "district_name": "Kollam Rural",
+        "state": "Kerala",
+        "pc1": 2.818033,
+        "pc2": 3.558007
+      },
+      {
+        "observation_id": "BNS-2024-ba3867942f",
+        "district_name": "Kottayam",
+        "state": "Kerala",
+        "pc1": 5.422026,
+        "pc2": 4.06586
+      },
+      {
+        "observation_id": "BNS-2024-a4a168f23d",
+        "district_name": "Kozhikode Commr",
+        "state": "Kerala",
+        "pc1": 6.249163,
+        "pc2": 7.103953
+      },
+      {
+        "observation_id": "BNS-2024-fd7b8d1357",
+        "district_name": "Kozhikode Rural",
+        "state": "Kerala",
+        "pc1": 6.618873,
+        "pc2": 6.385028
+      },
+      {
+        "observation_id": "BNS-2024-0986f525a7",
+        "district_name": "Malappuram",
+        "state": "Kerala",
+        "pc1": 8.161408,
+        "pc2": 3.782725
+      },
+      {
+        "observation_id": "BNS-2024-ff0bbd677e",
+        "district_name": "Palakkad",
+        "state": "Kerala",
+        "pc1": 4.818956,
+        "pc2": 2.383137
+      },
+      {
+        "observation_id": "BNS-2024-ca2f4f37ec",
+        "district_name": "Pathanamthitta",
+        "state": "Kerala",
+        "pc1": 3.63493,
+        "pc2": 4.450844
+      },
+      {
+        "observation_id": "BNS-2024-c8a866f8be",
+        "district_name": "Thrissur Commr",
+        "state": "Kerala",
+        "pc1": 5.35504,
+        "pc2": 4.11955
+      },
+      {
+        "observation_id": "BNS-2024-6c84794466",
+        "district_name": "Thrissur Rural",
+        "state": "Kerala",
+        "pc1": 4.724644,
+        "pc2": 3.507231
+      },
+      {
+        "observation_id": "BNS-2024-46deb69f45",
+        "district_name": "Trivandrum Commr",
+        "state": "Kerala",
+        "pc1": 4.954675,
+        "pc2": 3.67211
+      },
+      {
+        "observation_id": "BNS-2024-ea787794ac",
+        "district_name": "Trivandrum Rural",
+        "state": "Kerala",
+        "pc1": 7.774859,
+        "pc2": 4.314936
+      },
+      {
+        "observation_id": "BNS-2024-d5e017bdbf",
+        "district_name": "Wayanadu",
+        "state": "Kerala",
+        "pc1": 0.989478,
+        "pc2": 4.262703
+      },
+      {
+        "observation_id": "BNS-2024-d2ccaf348b",
+        "district_name": "Kargil",
+        "state": "Ladakh",
+        "pc1": -7.292879,
+        "pc2": 1.263124
+      },
+      {
+        "observation_id": "BNS-2024-efabd8971a",
+        "district_name": "Leh",
+        "state": "Ladakh",
+        "pc1": -5.476363,
+        "pc2": 2.90855
+      },
+      {
+        "observation_id": "BNS-2024-dc26fcf8fa",
+        "district_name": "Lakshadweep",
+        "state": "Lakshadweep",
+        "pc1": -8.283534,
+        "pc2": 1.690131
+      },
+      {
+        "observation_id": "BNS-2024-4e2354b4c6",
+        "district_name": "Agar",
+        "state": "Madhya Pradesh",
+        "pc1": -2.6278,
+        "pc2": 0.161599
+      },
+      {
+        "observation_id": "BNS-2024-2a721a44df",
+        "district_name": "Alirajpur",
+        "state": "Madhya Pradesh",
+        "pc1": -1.404901,
+        "pc2": -0.442137
+      },
+      {
+        "observation_id": "BNS-2024-4fd4d1c325",
+        "district_name": "Anuppur",
+        "state": "Madhya Pradesh",
+        "pc1": 0.001495,
+        "pc2": -0.013609
+      },
+      {
+        "observation_id": "BNS-2024-33843f6469",
+        "district_name": "Ashok Nagar",
+        "state": "Madhya Pradesh",
+        "pc1": 1.218048,
+        "pc2": 1.104072
+      },
+      {
+        "observation_id": "BNS-2024-6c903f679a",
+        "district_name": "Balaghat",
+        "state": "Madhya Pradesh",
+        "pc1": 0.479993,
+        "pc2": 0.793436
+      },
+      {
+        "observation_id": "BNS-2024-1841c25ad7",
+        "district_name": "Barwani",
+        "state": "Madhya Pradesh",
+        "pc1": -0.452397,
+        "pc2": 1.31953
+      },
+      {
+        "observation_id": "BNS-2024-569c87b64c",
+        "district_name": "Betul",
+        "state": "Madhya Pradesh",
+        "pc1": 2.478051,
+        "pc2": 1.008637
+      },
+      {
+        "observation_id": "BNS-2024-0524b16d7e",
+        "district_name": "Bhind",
+        "state": "Madhya Pradesh",
+        "pc1": 0.57059,
+        "pc2": -1.814229
+      },
+      {
+        "observation_id": "BNS-2024-9a8df0fe63",
+        "district_name": "Bhopal Commissionarate",
+        "state": "Madhya Pradesh",
+        "pc1": 11.786059,
+        "pc2": 0.794767
+      },
+      {
+        "observation_id": "BNS-2024-6cf58031cc",
+        "district_name": "Bhopal Rural",
+        "state": "Madhya Pradesh",
+        "pc1": -1.175935,
+        "pc2": -0.206159
+      },
+      {
+        "observation_id": "BNS-2024-b30f1555cd",
+        "district_name": "Burhanpur",
+        "state": "Madhya Pradesh",
+        "pc1": -1.962475,
+        "pc2": 0.742382
+      },
+      {
+        "observation_id": "BNS-2024-512746f507",
+        "district_name": "Chhatarpur",
+        "state": "Madhya Pradesh",
+        "pc1": 4.12792,
+        "pc2": -0.255502
+      },
+      {
+        "observation_id": "BNS-2024-78bea27fe2",
+        "district_name": "Chhindwara",
+        "state": "Madhya Pradesh",
+        "pc1": -1.003093,
+        "pc2": -1.690998
+      },
+      {
+        "observation_id": "BNS-2024-a3599abf92",
+        "district_name": "Damoh",
+        "state": "Madhya Pradesh",
+        "pc1": 0.19634,
+        "pc2": 0.177925
+      },
+      {
+        "observation_id": "BNS-2024-d98e137f29",
+        "district_name": "Datia",
+        "state": "Madhya Pradesh",
+        "pc1": -0.115653,
+        "pc2": 0.279406
+      },
+      {
+        "observation_id": "BNS-2024-52278db6e3",
+        "district_name": "Dewas",
+        "state": "Madhya Pradesh",
+        "pc1": 4.465848,
+        "pc2": -0.173227
+      },
+      {
+        "observation_id": "BNS-2024-3065d15f64",
+        "district_name": "Dhar",
+        "state": "Madhya Pradesh",
+        "pc1": 6.400776,
+        "pc2": 1.898261
+      },
+      {
+        "observation_id": "BNS-2024-92498c6f74",
+        "district_name": "Dindori",
+        "state": "Madhya Pradesh",
+        "pc1": -1.880501,
+        "pc2": 0.660292
+      },
+      {
+        "observation_id": "BNS-2024-dee3d3ac2a",
+        "district_name": "Guna",
+        "state": "Madhya Pradesh",
+        "pc1": 1.242367,
+        "pc2": 0.304501
+      },
+      {
+        "observation_id": "BNS-2024-e6d9debb96",
+        "district_name": "Gwalior",
+        "state": "Madhya Pradesh",
+        "pc1": 9.043752,
+        "pc2": 0.903457
+      },
+      {
+        "observation_id": "BNS-2024-7813dc7f72",
+        "district_name": "Harda",
+        "state": "Madhya Pradesh",
+        "pc1": -1.662491,
+        "pc2": 0.45815
+      },
+      {
+        "observation_id": "BNS-2024-6fd98ca399",
+        "district_name": "Indore Commissionarate",
+        "state": "Madhya Pradesh",
+        "pc1": 12.242962,
+        "pc2": 3.075526
+      },
+      {
+        "observation_id": "BNS-2024-7d2d3033d3",
+        "district_name": "Indore Rural",
+        "state": "Madhya Pradesh",
+        "pc1": 2.887543,
+        "pc2": 0.072353
+      },
+      {
+        "observation_id": "BNS-2024-e875b724d8",
+        "district_name": "Jabalpur",
+        "state": "Madhya Pradesh",
+        "pc1": 6.631564,
+        "pc2": -0.248603
+      },
+      {
+        "observation_id": "BNS-2024-8b6aeee5f4",
+        "district_name": "Jhabua",
+        "state": "Madhya Pradesh",
+        "pc1": 0.008498,
+        "pc2": 0.33822
+      },
+      {
+        "observation_id": "BNS-2024-e699e8d11c",
+        "district_name": "Katni",
+        "state": "Madhya Pradesh",
+        "pc1": 0.55215,
+        "pc2": 1.00154
+      },
+      {
+        "observation_id": "BNS-2024-ba4dd84f55",
+        "district_name": "Khandwa",
+        "state": "Madhya Pradesh",
+        "pc1": 2.623707,
+        "pc2": 1.912134
+      },
+      {
+        "observation_id": "BNS-2024-52914b6e86",
+        "district_name": "Khargone",
+        "state": "Madhya Pradesh",
+        "pc1": 3.356616,
+        "pc2": 1.999561
+      },
+      {
+        "observation_id": "BNS-2024-006628e929",
+        "district_name": "Maihar",
+        "state": "Madhya Pradesh",
+        "pc1": -1.346834,
+        "pc2": 1.626307
+      },
+      {
+        "observation_id": "BNS-2024-f948eaa26b",
+        "district_name": "Mandla",
+        "state": "Madhya Pradesh",
+        "pc1": 0.529842,
+        "pc2": 1.866544
+      },
+      {
+        "observation_id": "BNS-2024-f26f9f1a49",
+        "district_name": "Mandsaur",
+        "state": "Madhya Pradesh",
+        "pc1": -0.38759,
+        "pc2": -0.463257
+      },
+      {
+        "observation_id": "BNS-2024-7a6e0b1230",
+        "district_name": "Mauganj",
+        "state": "Madhya Pradesh",
+        "pc1": -1.342824,
+        "pc2": 0.541007
+      },
+      {
+        "observation_id": "BNS-2024-8658d79cef",
+        "district_name": "Morena",
+        "state": "Madhya Pradesh",
+        "pc1": 4.0591,
+        "pc2": -0.778538
+      },
+      {
+        "observation_id": "BNS-2024-8909ff215b",
+        "district_name": "Narmadapuram",
+        "state": "Madhya Pradesh",
+        "pc1": 0.346671,
+        "pc2": 0.818924
+      },
+      {
+        "observation_id": "BNS-2024-47409658f3",
+        "district_name": "Narsinghpur",
+        "state": "Madhya Pradesh",
+        "pc1": 1.740013,
+        "pc2": 0.186134
+      },
+      {
+        "observation_id": "BNS-2024-c8f2c1e70b",
+        "district_name": "Neemuch",
+        "state": "Madhya Pradesh",
+        "pc1": -1.02865,
+        "pc2": -0.328464
+      },
+      {
+        "observation_id": "BNS-2024-4c530efce7",
+        "district_name": "Niwari",
+        "state": "Madhya Pradesh",
+        "pc1": -2.112023,
+        "pc2": 0.430859
+      },
+      {
+        "observation_id": "BNS-2024-9ef881b9d0",
+        "district_name": "Pandhurna",
+        "state": "Madhya Pradesh",
+        "pc1": -4.357838,
+        "pc2": -0.088311
+      },
+      {
+        "observation_id": "BNS-2024-4d7137d0b6",
+        "district_name": "Panna",
+        "state": "Madhya Pradesh",
+        "pc1": 0.598531,
+        "pc2": 0.520381
+      },
+      {
+        "observation_id": "BNS-2024-be9ab6e158",
+        "district_name": "Raisen",
+        "state": "Madhya Pradesh",
+        "pc1": 0.621673,
+        "pc2": -0.935678
+      },
+      {
+        "observation_id": "BNS-2024-9a7b4c5012",
+        "district_name": "Rajgarh",
+        "state": "Madhya Pradesh",
+        "pc1": 2.569177,
+        "pc2": -0.541512
+      },
+      {
+        "observation_id": "BNS-2024-31368173af",
+        "district_name": "Ratlam",
+        "state": "Madhya Pradesh",
+        "pc1": 5.430282,
+        "pc2": 0.922844
+      },
+      {
+        "observation_id": "BNS-2024-0860c54add",
+        "district_name": "Rewa",
+        "state": "Madhya Pradesh",
+        "pc1": 6.090607,
+        "pc2": 0.954466
+      },
+      {
+        "observation_id": "BNS-2024-d407e3430b",
+        "district_name": "Sagar",
+        "state": "Madhya Pradesh",
+        "pc1": 4.85276,
+        "pc2": 0.19621
+      },
+      {
+        "observation_id": "BNS-2024-985211bd87",
+        "district_name": "Satna",
+        "state": "Madhya Pradesh",
+        "pc1": 1.631444,
+        "pc2": -0.092741
+      },
+      {
+        "observation_id": "BNS-2024-5311854652",
+        "district_name": "Sehore",
+        "state": "Madhya Pradesh",
+        "pc1": 3.843683,
+        "pc2": 1.158711
+      },
+      {
+        "observation_id": "BNS-2024-558b06261a",
+        "district_name": "Seoni",
+        "state": "Madhya Pradesh",
+        "pc1": 1.106193,
+        "pc2": -0.421281
+      },
+      {
+        "observation_id": "BNS-2024-d9c4bc97d3",
+        "district_name": "Shahdol",
+        "state": "Madhya Pradesh",
+        "pc1": 3.075836,
+        "pc2": 1.086465
+      },
+      {
+        "observation_id": "BNS-2024-8ed19683a4",
+        "district_name": "Shajapur",
+        "state": "Madhya Pradesh",
+        "pc1": 3.68797,
+        "pc2": 1.262626
+      },
+      {
+        "observation_id": "BNS-2024-a12116bcf3",
+        "district_name": "Sheopur",
+        "state": "Madhya Pradesh",
+        "pc1": -1.065933,
+        "pc2": 0.613498
+      },
+      {
+        "observation_id": "BNS-2024-2fe3de2ad4",
+        "district_name": "Shivpuri",
+        "state": "Madhya Pradesh",
+        "pc1": 2.140581,
+        "pc2": -0.611444
+      },
+      {
+        "observation_id": "BNS-2024-0ccb49c12e",
+        "district_name": "Sidhi",
+        "state": "Madhya Pradesh",
+        "pc1": -0.692376,
+        "pc2": 0.086277
+      },
+      {
+        "observation_id": "BNS-2024-fe0de230d2",
+        "district_name": "Singrauli",
+        "state": "Madhya Pradesh",
+        "pc1": 4.24503,
+        "pc2": 1.495883
+      },
+      {
+        "observation_id": "BNS-2024-25f9739aa7",
+        "district_name": "Tikamgarh",
+        "state": "Madhya Pradesh",
+        "pc1": 0.62712,
+        "pc2": -0.71093
+      },
+      {
+        "observation_id": "BNS-2024-9c6fc8b18e",
+        "district_name": "Ujjain",
+        "state": "Madhya Pradesh",
+        "pc1": 6.011105,
+        "pc2": -0.114338
+      },
+      {
+        "observation_id": "BNS-2024-c8fc9db8af",
+        "district_name": "Umaria",
+        "state": "Madhya Pradesh",
+        "pc1": -3.525542,
+        "pc2": 0.90469
+      },
+      {
+        "observation_id": "BNS-2024-e4e739b510",
+        "district_name": "Vidisha",
+        "state": "Madhya Pradesh",
+        "pc1": 1.72868,
+        "pc2": -1.159718
+      },
+      {
+        "observation_id": "BNS-2024-a044ac4498",
+        "district_name": "Ahilyanagar",
+        "state": "Maharashtra",
+        "pc1": 12.01456,
+        "pc2": 3.655093
+      },
+      {
+        "observation_id": "BNS-2024-ff23aa55f2",
+        "district_name": "Akola",
+        "state": "Maharashtra",
+        "pc1": 5.336578,
+        "pc2": 2.447237
+      },
+      {
+        "observation_id": "BNS-2024-16bfb1f4ed",
+        "district_name": "Amravati Commr",
+        "state": "Maharashtra",
+        "pc1": 5.500349,
+        "pc2": 2.734396
+      },
+      {
+        "observation_id": "BNS-2024-977b13ebfe",
+        "district_name": "Amravati Rural",
+        "state": "Maharashtra",
+        "pc1": 5.75701,
+        "pc2": 4.28221
+      },
+      {
+        "observation_id": "BNS-2024-f9e15a801a",
+        "district_name": "Beed",
+        "state": "Maharashtra",
+        "pc1": 8.407597,
+        "pc2": 2.394923
+      },
+      {
+        "observation_id": "BNS-2024-0456cc9469",
+        "district_name": "Bhandara",
+        "state": "Maharashtra",
+        "pc1": 1.782248,
+        "pc2": 2.972276
+      },
+      {
+        "observation_id": "BNS-2024-dd87ccac27",
+        "district_name": "Buldhana",
+        "state": "Maharashtra",
+        "pc1": 9.760301,
+        "pc2": 6.161044
+      },
+      {
+        "observation_id": "BNS-2024-825de8bebb",
+        "district_name": "Chandrapur",
+        "state": "Maharashtra",
+        "pc1": 5.465764,
+        "pc2": 2.796153
+      },
+      {
+        "observation_id": "BNS-2024-3358913ab2",
+        "district_name": "Chhatrapati Sambhajinagar Commr",
+        "state": "Maharashtra",
+        "pc1": 10.097275,
+        "pc2": 4.94372
+      },
+      {
+        "observation_id": "BNS-2024-6b39859378",
+        "district_name": "Chhatrapati Sambhajinagar Rural",
+        "state": "Maharashtra",
+        "pc1": 6.298961,
+        "pc2": 4.511414
+      },
+      {
+        "observation_id": "BNS-2024-4fe8624262",
+        "district_name": "Dharashiv",
+        "state": "Maharashtra",
+        "pc1": 7.428209,
+        "pc2": 4.798258
+      },
+      {
+        "observation_id": "BNS-2024-f6522e79d0",
+        "district_name": "Dhule",
+        "state": "Maharashtra",
+        "pc1": 3.984515,
+        "pc2": 0.518688
+      },
+      {
+        "observation_id": "BNS-2024-a7c6d1017c",
+        "district_name": "Gadchiroli",
+        "state": "Maharashtra",
+        "pc1": -0.508825,
+        "pc2": 1.716443
+      },
+      {
+        "observation_id": "BNS-2024-3569a10ef2",
+        "district_name": "Gondia",
+        "state": "Maharashtra",
+        "pc1": 2.981769,
+        "pc2": 2.956391
+      },
+      {
+        "observation_id": "BNS-2024-30d0a0f358",
+        "district_name": "Hingoli",
+        "state": "Maharashtra",
+        "pc1": 3.819848,
+        "pc2": 4.113143
+      },
+      {
+        "observation_id": "BNS-2024-d9b74d912f",
+        "district_name": "Jalgaon",
+        "state": "Maharashtra",
+        "pc1": 10.380622,
+        "pc2": 3.6378
+      },
+      {
+        "observation_id": "BNS-2024-2fdcf92045",
+        "district_name": "Jalna",
+        "state": "Maharashtra",
+        "pc1": 7.07875,
+        "pc2": 2.958347
+      },
+      {
+        "observation_id": "BNS-2024-f6e779ed4a",
+        "district_name": "Kolhapur",
+        "state": "Maharashtra",
+        "pc1": 7.778156,
+        "pc2": 2.87256
+      },
+      {
+        "observation_id": "BNS-2024-494e119971",
+        "district_name": "Latur",
+        "state": "Maharashtra",
+        "pc1": 10.008102,
+        "pc2": 4.898714
+      },
+      {
+        "observation_id": "BNS-2024-25f29a733d",
+        "district_name": "Mira Bhayandar Vasai Virar Commr",
+        "state": "Maharashtra",
+        "pc1": 8.862963,
+        "pc2": 2.327878
+      },
+      {
+        "observation_id": "BNS-2024-218856b029",
+        "district_name": "Mumbai Commr",
+        "state": "Maharashtra",
+        "pc1": 23.150352,
+        "pc2": 5.763377
+      },
+      {
+        "observation_id": "BNS-2024-1f3e2fca22",
+        "district_name": "Nagpur Commr",
+        "state": "Maharashtra",
+        "pc1": 10.99585,
+        "pc2": 1.168112
+      },
+      {
+        "observation_id": "BNS-2024-cd2310513b",
+        "district_name": "Nagpur Rural",
+        "state": "Maharashtra",
+        "pc1": 6.688426,
+        "pc2": 4.737187
+      },
+      {
+        "observation_id": "BNS-2024-ce55d6c926",
+        "district_name": "Nanded",
+        "state": "Maharashtra",
+        "pc1": 8.959499,
+        "pc2": 5.684036
+      },
+      {
+        "observation_id": "BNS-2024-80d541f1c3",
+        "district_name": "Nandurbar",
+        "state": "Maharashtra",
+        "pc1": 2.504148,
+        "pc2": 1.714369
+      },
+      {
+        "observation_id": "BNS-2024-6c930ced62",
+        "district_name": "Nasik Commr",
+        "state": "Maharashtra",
+        "pc1": 4.01354,
+        "pc2": 1.219306
+      },
+      {
+        "observation_id": "BNS-2024-58c91d890e",
+        "district_name": "Nasik Rural",
+        "state": "Maharashtra",
+        "pc1": 11.754558,
+        "pc2": 4.190049
+      },
+      {
+        "observation_id": "BNS-2024-9949e2e552",
+        "district_name": "Navi Mumbai",
+        "state": "Maharashtra",
+        "pc1": 8.228483,
+        "pc2": 1.863079
+      },
+      {
+        "observation_id": "BNS-2024-e6580e4bc3",
+        "district_name": "Palghar",
+        "state": "Maharashtra",
+        "pc1": 3.274456,
+        "pc2": 2.317472
+      },
+      {
+        "observation_id": "BNS-2024-db047ec92e",
+        "district_name": "Parbhani",
+        "state": "Maharashtra",
+        "pc1": 5.252163,
+        "pc2": 3.53198
+      },
+      {
+        "observation_id": "BNS-2024-82156ae617",
+        "district_name": "Pimpri Chinchwad Commr",
+        "state": "Maharashtra",
+        "pc1": 10.803027,
+        "pc2": 1.229511
+      },
+      {
+        "observation_id": "BNS-2024-3b4e32afcc",
+        "district_name": "Pune Commr",
+        "state": "Maharashtra",
+        "pc1": 14.145485,
+        "pc2": 3.370416
+      },
+      {
+        "observation_id": "BNS-2024-8025aa2591",
+        "district_name": "Pune Rural",
+        "state": "Maharashtra",
+        "pc1": 13.659512,
+        "pc2": 5.581205
+      },
+      {
+        "observation_id": "BNS-2024-00f9406deb",
+        "district_name": "Raigad",
+        "state": "Maharashtra",
+        "pc1": 3.697282,
+        "pc2": 3.269513
+      },
+      {
+        "observation_id": "BNS-2024-cdf5ab605b",
+        "district_name": "Ratnagiri",
+        "state": "Maharashtra",
+        "pc1": 2.211977,
+        "pc2": 3.797835
+      },
+      {
+        "observation_id": "BNS-2024-dd32ca759c",
+        "district_name": "Sangli",
+        "state": "Maharashtra",
+        "pc1": 8.125602,
+        "pc2": 3.029331
+      },
+      {
+        "observation_id": "BNS-2024-d81ac0788d",
+        "district_name": "Satara",
+        "state": "Maharashtra",
+        "pc1": 10.02967,
+        "pc2": 5.394912
+      },
+      {
+        "observation_id": "BNS-2024-095c1ebb1b",
+        "district_name": "Sindhudurg",
+        "state": "Maharashtra",
+        "pc1": 0.555788,
+        "pc2": 3.663409
+      },
+      {
+        "observation_id": "BNS-2024-288538c96b",
+        "district_name": "Solapur Commr",
+        "state": "Maharashtra",
+        "pc1": 2.47518,
+        "pc2": 2.44852
+      },
+      {
+        "observation_id": "BNS-2024-ccc26a011e",
+        "district_name": "Solapur Rural",
+        "state": "Maharashtra",
+        "pc1": 10.044205,
+        "pc2": 3.500191
+      },
+      {
+        "observation_id": "BNS-2024-e4258cf9dd",
+        "district_name": "Thane Commr",
+        "state": "Maharashtra",
+        "pc1": 10.592278,
+        "pc2": 3.514357
+      },
+      {
+        "observation_id": "BNS-2024-9fd88391bb",
+        "district_name": "Thane Rural",
+        "state": "Maharashtra",
+        "pc1": 3.575234,
+        "pc2": 1.188463
+      },
+      {
+        "observation_id": "BNS-2024-d594097bf6",
+        "district_name": "Wardha",
+        "state": "Maharashtra",
+        "pc1": 4.115238,
+        "pc2": 2.380934
+      },
+      {
+        "observation_id": "BNS-2024-ae06dd93ac",
+        "district_name": "Washim",
+        "state": "Maharashtra",
+        "pc1": 2.282308,
+        "pc2": 3.450263
+      },
+      {
+        "observation_id": "BNS-2024-9c25b76950",
+        "district_name": "Yavatmal",
+        "state": "Maharashtra",
+        "pc1": 7.389531,
+        "pc2": 2.51238
+      },
+      {
+        "observation_id": "BNS-2024-1f95c4ed4d",
+        "district_name": "Bishnupur",
+        "state": "Manipur",
+        "pc1": -4.870698,
+        "pc2": 0.060638
+      },
+      {
+        "observation_id": "BNS-2024-cb71208c4d",
+        "district_name": "Chandel",
+        "state": "Manipur",
+        "pc1": -8.67289,
+        "pc2": 1.423666
+      },
+      {
+        "observation_id": "BNS-2024-58d7258dbf",
+        "district_name": "Churachandpur",
+        "state": "Manipur",
+        "pc1": -5.304205,
+        "pc2": 0.923335
+      },
+      {
+        "observation_id": "BNS-2024-1db2fa8b91",
+        "district_name": "Imphal East",
+        "state": "Manipur",
+        "pc1": -1.832761,
+        "pc2": 1.064961
+      },
+      {
+        "observation_id": "BNS-2024-0ce477cadd",
+        "district_name": "Imphal West",
+        "state": "Manipur",
+        "pc1": 0.664047,
+        "pc2": 0.922027
+      },
+      {
+        "observation_id": "BNS-2024-e3da4b6ca8",
+        "district_name": "Jiribam",
+        "state": "Manipur",
+        "pc1": -7.644541,
+        "pc2": 1.101504
+      },
+      {
+        "observation_id": "BNS-2024-86f9923b63",
+        "district_name": "Kakching",
+        "state": "Manipur",
+        "pc1": -5.683672,
+        "pc2": 0.733816
+      },
+      {
+        "observation_id": "BNS-2024-b36301336f",
+        "district_name": "Kamjong",
+        "state": "Manipur",
+        "pc1": -9.421843,
+        "pc2": 1.622221
+      },
+      {
+        "observation_id": "BNS-2024-2103d8efc6",
+        "district_name": "Kangpokpi",
+        "state": "Manipur",
+        "pc1": -6.706454,
+        "pc2": 1.178409
+      },
+      {
+        "observation_id": "BNS-2024-67636e7d2f",
+        "district_name": "Narcotic",
+        "state": "Manipur",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-ee4254f3ca",
+        "district_name": "Noney",
+        "state": "Manipur",
+        "pc1": -9.193164,
+        "pc2": 1.340084
+      },
+      {
+        "observation_id": "BNS-2024-36e52eb082",
+        "district_name": "Pherzawl",
+        "state": "Manipur",
+        "pc1": -9.041688,
+        "pc2": 1.37267
+      },
+      {
+        "observation_id": "BNS-2024-6d65f8ec33",
+        "district_name": "Senapati",
+        "state": "Manipur",
+        "pc1": -8.558839,
+        "pc2": 1.446508
+      },
+      {
+        "observation_id": "BNS-2024-3701b80759",
+        "district_name": "Tamenglong",
+        "state": "Manipur",
+        "pc1": -9.080969,
+        "pc2": 1.437295
+      },
+      {
+        "observation_id": "BNS-2024-943d6c064e",
+        "district_name": "Tengnoupal",
+        "state": "Manipur",
+        "pc1": -6.158604,
+        "pc2": 1.540023
+      },
+      {
+        "observation_id": "BNS-2024-0df6722116",
+        "district_name": "Thoubal",
+        "state": "Manipur",
+        "pc1": -4.961749,
+        "pc2": 0.068673
+      },
+      {
+        "observation_id": "BNS-2024-cbf276e042",
+        "district_name": "Ukhrul",
+        "state": "Manipur",
+        "pc1": -8.722397,
+        "pc2": 1.041482
+      },
+      {
+        "observation_id": "BNS-2024-2d2e1e8043",
+        "district_name": "Garo Hills East",
+        "state": "Meghalaya",
+        "pc1": -6.787467,
+        "pc2": 0.278715
+      },
+      {
+        "observation_id": "BNS-2024-4cc1204f47",
+        "district_name": "Garo Hills North",
+        "state": "Meghalaya",
+        "pc1": -7.127786,
+        "pc2": 0.653116
+      },
+      {
+        "observation_id": "BNS-2024-742a09b3cf",
+        "district_name": "Garo Hills South",
+        "state": "Meghalaya",
+        "pc1": -7.870618,
+        "pc2": 1.323666
+      },
+      {
+        "observation_id": "BNS-2024-1d3670d437",
+        "district_name": "Garo Hills South West",
+        "state": "Meghalaya",
+        "pc1": -6.65044,
+        "pc2": 0.678405
+      },
+      {
+        "observation_id": "BNS-2024-0cd2d83902",
+        "district_name": "Garo Hills West",
+        "state": "Meghalaya",
+        "pc1": -3.306272,
+        "pc2": 0.166543
+      },
+      {
+        "observation_id": "BNS-2024-b685c051e8",
+        "district_name": "Jaintia Hills East",
+        "state": "Meghalaya",
+        "pc1": -6.639134,
+        "pc2": 0.204578
+      },
+      {
+        "observation_id": "BNS-2024-8a63defe0a",
+        "district_name": "Jaintia Hills West",
+        "state": "Meghalaya",
+        "pc1": -5.752372,
+        "pc2": 1.423111
+      },
+      {
+        "observation_id": "BNS-2024-ed8144e9e0",
+        "district_name": "Khasi Hills East",
+        "state": "Meghalaya",
+        "pc1": 2.798469,
+        "pc2": 2.56365
+      },
+      {
+        "observation_id": "BNS-2024-ab3b61d9b8",
+        "district_name": "Khasi Hills Eastern West",
+        "state": "Meghalaya",
+        "pc1": -7.472,
+        "pc2": 1.103399
+      },
+      {
+        "observation_id": "BNS-2024-a0a41c3858",
+        "district_name": "Khasi Hills South West",
+        "state": "Meghalaya",
+        "pc1": -8.120327,
+        "pc2": 1.445351
+      },
+      {
+        "observation_id": "BNS-2024-73365b6a47",
+        "district_name": "Khasi Hills West",
+        "state": "Meghalaya",
+        "pc1": -7.322783,
+        "pc2": 1.105643
+      },
+      {
+        "observation_id": "BNS-2024-4d81e933ad",
+        "district_name": "Ri-Bhoi",
+        "state": "Meghalaya",
+        "pc1": -5.484287,
+        "pc2": 0.382985
+      },
+      {
+        "observation_id": "BNS-2024-c45cbcb3ee",
+        "district_name": "Aizawl",
+        "state": "Mizoram",
+        "pc1": -1.229838,
+        "pc2": 2.364485
+      },
+      {
+        "observation_id": "BNS-2024-d8804557bc",
+        "district_name": "Champhai",
+        "state": "Mizoram",
+        "pc1": -5.913493,
+        "pc2": 1.222359
+      },
+      {
+        "observation_id": "BNS-2024-03220891ae",
+        "district_name": "Crime and EOU",
+        "state": "Mizoram",
+        "pc1": -9.355857,
+        "pc2": 1.4554
+      },
+      {
+        "observation_id": "BNS-2024-3b80f7e63d",
+        "district_name": "Hnahthial",
+        "state": "Mizoram",
+        "pc1": -8.517758,
+        "pc2": 1.882314
+      },
+      {
+        "observation_id": "BNS-2024-83b82a0417",
+        "district_name": "Khawzawl",
+        "state": "Mizoram",
+        "pc1": -8.367712,
+        "pc2": 1.211452
+      },
+      {
+        "observation_id": "BNS-2024-e34abdfdac",
+        "district_name": "Kolasib",
+        "state": "Mizoram",
+        "pc1": -6.130165,
+        "pc2": 1.412877
+      },
+      {
+        "observation_id": "BNS-2024-b81aa4eeaf",
+        "district_name": "Lawngtlai",
+        "state": "Mizoram",
+        "pc1": -7.801886,
+        "pc2": 1.387426
+      },
+      {
+        "observation_id": "BNS-2024-6394bbcd55",
+        "district_name": "Lunglei",
+        "state": "Mizoram",
+        "pc1": -7.055738,
+        "pc2": 1.37828
+      },
+      {
+        "observation_id": "BNS-2024-7ca763f5bd",
+        "district_name": "Mamit",
+        "state": "Mizoram",
+        "pc1": -6.949053,
+        "pc2": 1.522182
+      },
+      {
+        "observation_id": "BNS-2024-3a55ae6730",
+        "district_name": "Saiha",
+        "state": "Mizoram",
+        "pc1": -7.400928,
+        "pc2": 1.289335
+      },
+      {
+        "observation_id": "BNS-2024-9f7377bd5e",
+        "district_name": "Saitual",
+        "state": "Mizoram",
+        "pc1": -8.451316,
+        "pc2": 1.795607
+      },
+      {
+        "observation_id": "BNS-2024-b185dd6329",
+        "district_name": "Serchhip",
+        "state": "Mizoram",
+        "pc1": -7.374563,
+        "pc2": 1.491343
+      },
+      {
+        "observation_id": "BNS-2024-7ee8f63566",
+        "district_name": "Spl Narcotic",
+        "state": "Mizoram",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-35f3b4b71e",
+        "district_name": "Crime",
+        "state": "Nagaland",
+        "pc1": -9.490916,
+        "pc2": 1.540714
+      },
+      {
+        "observation_id": "BNS-2024-eb24da6468",
+        "district_name": "Dimapur",
+        "state": "Nagaland",
+        "pc1": -3.85054,
+        "pc2": -0.438591
+      },
+      {
+        "observation_id": "BNS-2024-819f093c76",
+        "district_name": "Kiphire",
+        "state": "Nagaland",
+        "pc1": -9.059845,
+        "pc2": 1.299013
+      },
+      {
+        "observation_id": "BNS-2024-8908fcfc8e",
+        "district_name": "Kohima",
+        "state": "Nagaland",
+        "pc1": -6.835047,
+        "pc2": 0.472419
+      },
+      {
+        "observation_id": "BNS-2024-711523e502",
+        "district_name": "Longleng",
+        "state": "Nagaland",
+        "pc1": -8.989222,
+        "pc2": 1.524365
+      },
+      {
+        "observation_id": "BNS-2024-7950e4680d",
+        "district_name": "Mokokchung",
+        "state": "Nagaland",
+        "pc1": -8.608254,
+        "pc2": 1.182009
+      },
+      {
+        "observation_id": "BNS-2024-1869ba04b5",
+        "district_name": "Mon",
+        "state": "Nagaland",
+        "pc1": -8.038606,
+        "pc2": 1.033784
+      },
+      {
+        "observation_id": "BNS-2024-7bb46c10cb",
+        "district_name": "Narcotics",
+        "state": "Nagaland",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-0bf1dfd66b",
+        "district_name": "Noklak",
+        "state": "Nagaland",
+        "pc1": -9.278686,
+        "pc2": 1.388205
+      },
+      {
+        "observation_id": "BNS-2024-95589c7e26",
+        "district_name": "Peren",
+        "state": "Nagaland",
+        "pc1": -8.874224,
+        "pc2": 1.191729
+      },
+      {
+        "observation_id": "BNS-2024-b1cdf0d0d5",
+        "district_name": "Phek",
+        "state": "Nagaland",
+        "pc1": -8.93798,
+        "pc2": 1.402455
+      },
+      {
+        "observation_id": "BNS-2024-4ec79168c9",
+        "district_name": "Shamator",
+        "state": "Nagaland",
+        "pc1": -9.473851,
+        "pc2": 1.560566
+      },
+      {
+        "observation_id": "BNS-2024-0676f8d55d",
+        "district_name": "Tseminyu",
+        "state": "Nagaland",
+        "pc1": -9.321003,
+        "pc2": 1.396538
+      },
+      {
+        "observation_id": "BNS-2024-c689d30415",
+        "district_name": "Tuensang",
+        "state": "Nagaland",
+        "pc1": -8.436752,
+        "pc2": 1.136054
+      },
+      {
+        "observation_id": "BNS-2024-8b95dece81",
+        "district_name": "Wokha",
+        "state": "Nagaland",
+        "pc1": -8.560312,
+        "pc2": 1.058024
+      },
+      {
+        "observation_id": "BNS-2024-843850ad40",
+        "district_name": "Zunheboto",
+        "state": "Nagaland",
+        "pc1": -9.01262,
+        "pc2": 1.301868
+      },
+      {
+        "observation_id": "BNS-2024-b44a174f58",
+        "district_name": "Angul",
+        "state": "Odisha",
+        "pc1": 4.510284,
+        "pc2": -1.056586
+      },
+      {
+        "observation_id": "BNS-2024-8fbfaafb2b",
+        "district_name": "Balasore",
+        "state": "Odisha",
+        "pc1": 3.140451,
+        "pc2": -2.828666
+      },
+      {
+        "observation_id": "BNS-2024-5f6198bbbd",
+        "district_name": "Baragarh",
+        "state": "Odisha",
+        "pc1": 3.515988,
+        "pc2": 1.059661
+      },
+      {
+        "observation_id": "BNS-2024-952c124f29",
+        "district_name": "Berhampur",
+        "state": "Odisha",
+        "pc1": 2.947813,
+        "pc2": -0.204331
+      },
+      {
+        "observation_id": "BNS-2024-523b3c47a5",
+        "district_name": "Bhadrak",
+        "state": "Odisha",
+        "pc1": 2.735459,
+        "pc2": -1.849167
+      },
+      {
+        "observation_id": "BNS-2024-3c42271a5c",
+        "district_name": "Bolangir",
+        "state": "Odisha",
+        "pc1": 3.985952,
+        "pc2": -1.900517
+      },
+      {
+        "observation_id": "BNS-2024-3fcabccd67",
+        "district_name": "Boudh",
+        "state": "Odisha",
+        "pc1": -1.73442,
+        "pc2": -1.130235
+      },
+      {
+        "observation_id": "BNS-2024-cbe43cda4f",
+        "district_name": "Cuttack",
+        "state": "Odisha",
+        "pc1": 2.064703,
+        "pc2": -0.845702
+      },
+      {
+        "observation_id": "BNS-2024-fe73abce50",
+        "district_name": "DCP BBSR",
+        "state": "Odisha",
+        "pc1": 3.065003,
+        "pc2": -2.127711
+      },
+      {
+        "observation_id": "BNS-2024-659f8a353b",
+        "district_name": "DCP CTC",
+        "state": "Odisha",
+        "pc1": 1.374225,
+        "pc2": -1.633607
+      },
+      {
+        "observation_id": "BNS-2024-01cb62de05",
+        "district_name": "Deogarh",
+        "state": "Odisha",
+        "pc1": -2.778472,
+        "pc2": -0.253892
+      },
+      {
+        "observation_id": "BNS-2024-6747722a53",
+        "district_name": "Dhenkanal",
+        "state": "Odisha",
+        "pc1": 3.680262,
+        "pc2": -0.679602
+      },
+      {
+        "observation_id": "BNS-2024-11e8a924e5",
+        "district_name": "Gajapati",
+        "state": "Odisha",
+        "pc1": -2.215528,
+        "pc2": 0.377714
+      },
+      {
+        "observation_id": "BNS-2024-9a87842a06",
+        "district_name": "Ganjam",
+        "state": "Odisha",
+        "pc1": 4.615514,
+        "pc2": -1.253915
+      },
+      {
+        "observation_id": "BNS-2024-b31a63d92a",
+        "district_name": "Jagatsinghpur",
+        "state": "Odisha",
+        "pc1": 2.701786,
+        "pc2": -1.325798
+      },
+      {
+        "observation_id": "BNS-2024-4ae3aaf0f3",
+        "district_name": "Jajpur",
+        "state": "Odisha",
+        "pc1": 3.46079,
+        "pc2": -0.989217
+      },
+      {
+        "observation_id": "BNS-2024-6d0180ccb9",
+        "district_name": "Jharsuguda",
+        "state": "Odisha",
+        "pc1": 0.745746,
+        "pc2": -0.372361
+      },
+      {
+        "observation_id": "BNS-2024-c080fbf10e",
+        "district_name": "Kalahandi",
+        "state": "Odisha",
+        "pc1": 2.017524,
+        "pc2": -1.07534
+      },
+      {
+        "observation_id": "BNS-2024-b90dbfb73a",
+        "district_name": "Kandhamal",
+        "state": "Odisha",
+        "pc1": 0.423956,
+        "pc2": -0.651854
+      },
+      {
+        "observation_id": "BNS-2024-5737cb4e28",
+        "district_name": "Kendrapara",
+        "state": "Odisha",
+        "pc1": 2.483679,
+        "pc2": -1.507019
+      },
+      {
+        "observation_id": "BNS-2024-8d8a5af98d",
+        "district_name": "Keonjhar",
+        "state": "Odisha",
+        "pc1": 2.957606,
+        "pc2": -0.321528
+      },
+      {
+        "observation_id": "BNS-2024-f63573e3dd",
+        "district_name": "Khurda",
+        "state": "Odisha",
+        "pc1": 1.532986,
+        "pc2": -0.428504
+      },
+      {
+        "observation_id": "BNS-2024-cce88900b1",
+        "district_name": "Koraput",
+        "state": "Odisha",
+        "pc1": 1.466023,
+        "pc2": -0.591301
+      },
+      {
+        "observation_id": "BNS-2024-2fc1bb1045",
+        "district_name": "Malkangiri",
+        "state": "Odisha",
+        "pc1": -0.5323,
+        "pc2": -0.191235
+      },
+      {
+        "observation_id": "BNS-2024-0dea310f56",
+        "district_name": "Mayurbhanj",
+        "state": "Odisha",
+        "pc1": 3.461889,
+        "pc2": -1.82951
+      },
+      {
+        "observation_id": "BNS-2024-d47273120a",
+        "district_name": "Nabarangpur",
+        "state": "Odisha",
+        "pc1": -0.428056,
+        "pc2": -0.655541
+      },
+      {
+        "observation_id": "BNS-2024-4a7d18c230",
+        "district_name": "Nayagarh",
+        "state": "Odisha",
+        "pc1": -1.468607,
+        "pc2": -1.636883
+      },
+      {
+        "observation_id": "BNS-2024-b3c175ec80",
+        "district_name": "Nuapada",
+        "state": "Odisha",
+        "pc1": -2.375515,
+        "pc2": -0.602487
+      },
+      {
+        "observation_id": "BNS-2024-43d3bf7fd0",
+        "district_name": "Puri",
+        "state": "Odisha",
+        "pc1": 2.082863,
+        "pc2": -2.152369
+      },
+      {
+        "observation_id": "BNS-2024-3c2cfed1c6",
+        "district_name": "Rayagada",
+        "state": "Odisha",
+        "pc1": -0.47009,
+        "pc2": -0.206914
+      },
+      {
+        "observation_id": "BNS-2024-101026511c",
+        "district_name": "Rourkela",
+        "state": "Odisha",
+        "pc1": 1.7095,
+        "pc2": -1.319754
+      },
+      {
+        "observation_id": "BNS-2024-586fbb776c",
+        "district_name": "SRP(Cuttack)",
+        "state": "Odisha",
+        "pc1": -5.857557,
+        "pc2": 0.498373
+      },
+      {
+        "observation_id": "BNS-2024-1138655933",
+        "district_name": "SRP(Rourkela)",
+        "state": "Odisha",
+        "pc1": -7.218745,
+        "pc2": 0.754047
+      },
+      {
+        "observation_id": "BNS-2024-de9728c7bf",
+        "district_name": "Sambalpur",
+        "state": "Odisha",
+        "pc1": 2.290311,
+        "pc2": -1.412321
+      },
+      {
+        "observation_id": "BNS-2024-37368e0c23",
+        "district_name": "Sonepur",
+        "state": "Odisha",
+        "pc1": -0.476234,
+        "pc2": -0.281352
+      },
+      {
+        "observation_id": "BNS-2024-503df9cca1",
+        "district_name": "Sundargarh",
+        "state": "Odisha",
+        "pc1": 1.396536,
+        "pc2": -0.5811
+      },
+      {
+        "observation_id": "BNS-2024-aad2dceb84",
+        "district_name": "Karaikal",
+        "state": "Puducherry",
+        "pc1": -4.612007,
+        "pc2": 1.769242
+      },
+      {
+        "observation_id": "BNS-2024-16d671f567",
+        "district_name": "Puducherry",
+        "state": "Puducherry",
+        "pc1": 1.220243,
+        "pc2": 2.464313
+      },
+      {
+        "observation_id": "BNS-2024-f504279faa",
+        "district_name": "Amritsar Rural",
+        "state": "Punjab",
+        "pc1": 0.89525,
+        "pc2": -2.348233
+      },
+      {
+        "observation_id": "BNS-2024-48955e4aea",
+        "district_name": "Barnala",
+        "state": "Punjab",
+        "pc1": -1.04538,
+        "pc2": 0.081121
+      },
+      {
+        "observation_id": "BNS-2024-47f68a31dd",
+        "district_name": "Batala",
+        "state": "Punjab",
+        "pc1": 0.345337,
+        "pc2": -0.670714
+      },
+      {
+        "observation_id": "BNS-2024-21601c0372",
+        "district_name": "Bathinda",
+        "state": "Punjab",
+        "pc1": 1.200759,
+        "pc2": -1.284813
+      },
+      {
+        "observation_id": "BNS-2024-398ce8946b",
+        "district_name": "Bureau of Investigation",
+        "state": "Punjab",
+        "pc1": -8.927591,
+        "pc2": 1.354903
+      },
+      {
+        "observation_id": "BNS-2024-b47d92e8d3",
+        "district_name": "CP Amritsar",
+        "state": "Punjab",
+        "pc1": 1.633364,
+        "pc2": -1.453249
+      },
+      {
+        "observation_id": "BNS-2024-17e5b66da1",
+        "district_name": "CP Jalandhar",
+        "state": "Punjab",
+        "pc1": 2.285088,
+        "pc2": -1.005356
+      },
+      {
+        "observation_id": "BNS-2024-343b8bb479",
+        "district_name": "CP Ludhiana",
+        "state": "Punjab",
+        "pc1": 4.611714,
+        "pc2": -0.267836
+      },
+      {
+        "observation_id": "BNS-2024-3f770bf287",
+        "district_name": "Faridkot",
+        "state": "Punjab",
+        "pc1": -0.557886,
+        "pc2": -0.567953
+      },
+      {
+        "observation_id": "BNS-2024-3952402a9e",
+        "district_name": "Fatehgarh Sahib",
+        "state": "Punjab",
+        "pc1": -2.02254,
+        "pc2": -0.778798
+      },
+      {
+        "observation_id": "BNS-2024-377a733421",
+        "district_name": "Fazilka",
+        "state": "Punjab",
+        "pc1": -0.023725,
+        "pc2": -1.074551
+      },
+      {
+        "observation_id": "BNS-2024-ae50f04eb8",
+        "district_name": "Ferozepur",
+        "state": "Punjab",
+        "pc1": -0.082638,
+        "pc2": -0.915583
+      },
+      {
+        "observation_id": "BNS-2024-8dda3643f5",
+        "district_name": "Gurdaspur",
+        "state": "Punjab",
+        "pc1": -1.74279,
+        "pc2": 0.147763
+      },
+      {
+        "observation_id": "BNS-2024-61744621dc",
+        "district_name": "Hoshiarpur",
+        "state": "Punjab",
+        "pc1": 1.176603,
+        "pc2": -0.365786
+      },
+      {
+        "observation_id": "BNS-2024-2f2ab12e56",
+        "district_name": "Intelligence Wing",
+        "state": "Punjab",
+        "pc1": -9.308248,
+        "pc2": 1.392719
+      },
+      {
+        "observation_id": "BNS-2024-cbcb06c3aa",
+        "district_name": "Jalandhar Rural",
+        "state": "Punjab",
+        "pc1": 1.073543,
+        "pc2": -0.716212
+      },
+      {
+        "observation_id": "BNS-2024-759d9f29b9",
+        "district_name": "Kapurthala",
+        "state": "Punjab",
+        "pc1": -0.075142,
+        "pc2": -0.834939
+      },
+      {
+        "observation_id": "BNS-2024-c5292b7870",
+        "district_name": "Khanna",
+        "state": "Punjab",
+        "pc1": -1.421234,
+        "pc2": -0.577437
+      },
+      {
+        "observation_id": "BNS-2024-7ad125a091",
+        "district_name": "Ludhiana Rural",
+        "state": "Punjab",
+        "pc1": -1.249298,
+        "pc2": -0.240051
+      },
+      {
+        "observation_id": "BNS-2024-e605932132",
+        "district_name": "Malerkotla",
+        "state": "Punjab",
+        "pc1": -3.278278,
+        "pc2": -1.02059
+      },
+      {
+        "observation_id": "BNS-2024-584f324aad",
+        "district_name": "Mansa",
+        "state": "Punjab",
+        "pc1": -0.519813,
+        "pc2": -0.796239
+      },
+      {
+        "observation_id": "BNS-2024-ce4483d82f",
+        "district_name": "Moga",
+        "state": "Punjab",
+        "pc1": 0.468444,
+        "pc2": -1.039667
+      },
+      {
+        "observation_id": "BNS-2024-de353e1f88",
+        "district_name": "Muktsar",
+        "state": "Punjab",
+        "pc1": -1.440083,
+        "pc2": -0.300104
+      },
+      {
+        "observation_id": "BNS-2024-a16575d38b",
+        "district_name": "NRI Wing",
+        "state": "Punjab",
+        "pc1": -7.085848,
+        "pc2": 0.684671
+      },
+      {
+        "observation_id": "BNS-2024-5ac8f9edee",
+        "district_name": "Pathankot",
+        "state": "Punjab",
+        "pc1": -1.981929,
+        "pc2": -0.383843
+      },
+      {
+        "observation_id": "BNS-2024-8ad4ea8ef3",
+        "district_name": "Patiala",
+        "state": "Punjab",
+        "pc1": 3.063584,
+        "pc2": -0.616249
+      },
+      {
+        "observation_id": "BNS-2024-e344c43f43",
+        "district_name": "Ropar",
+        "state": "Punjab",
+        "pc1": -1.807808,
+        "pc2": -0.834969
+      },
+      {
+        "observation_id": "BNS-2024-add04abbc6",
+        "district_name": "SAS Nagar",
+        "state": "Punjab",
+        "pc1": 0.720631,
+        "pc2": -3.392824
+      },
+      {
+        "observation_id": "BNS-2024-ad3a1f047d",
+        "district_name": "SBS Nagar",
+        "state": "Punjab",
+        "pc1": -2.6299,
+        "pc2": -0.056475
+      },
+      {
+        "observation_id": "BNS-2024-08319109bc",
+        "district_name": "Sangrur",
+        "state": "Punjab",
+        "pc1": 0.446356,
+        "pc2": -1.070675
+      },
+      {
+        "observation_id": "BNS-2024-a3e4454a00",
+        "district_name": "Special Task Force",
+        "state": "Punjab",
+        "pc1": -9.514147,
+        "pc2": 1.52331
+      },
+      {
+        "observation_id": "BNS-2024-c188d88d1c",
+        "district_name": "Tarn Taran",
+        "state": "Punjab",
+        "pc1": 1.117252,
+        "pc2": -0.985822
+      },
+      {
+        "observation_id": "BNS-2024-9fabaded71",
+        "district_name": "ATS & SOG",
+        "state": "Rajasthan",
+        "pc1": -9.287151,
+        "pc2": 1.333196
+      },
+      {
+        "observation_id": "BNS-2024-99ad5da881",
+        "district_name": "Ajmer",
+        "state": "Rajasthan",
+        "pc1": 6.688081,
+        "pc2": -1.372216
+      },
+      {
+        "observation_id": "BNS-2024-e73717637a",
+        "district_name": "Alwar",
+        "state": "Rajasthan",
+        "pc1": 5.857001,
+        "pc2": -3.633881
+      },
+      {
+        "observation_id": "BNS-2024-20667d63ce",
+        "district_name": "Anupgarh",
+        "state": "Rajasthan",
+        "pc1": -0.807779,
+        "pc2": -2.453225
+      },
+      {
+        "observation_id": "BNS-2024-cc8a3ce5e7",
+        "district_name": "Balotra",
+        "state": "Rajasthan",
+        "pc1": 0.607559,
+        "pc2": -2.03004
+      },
+      {
+        "observation_id": "BNS-2024-05f572994f",
+        "district_name": "Banswara",
+        "state": "Rajasthan",
+        "pc1": 2.113954,
+        "pc2": -3.069583
+      },
+      {
+        "observation_id": "BNS-2024-37a18507df",
+        "district_name": "Baran",
+        "state": "Rajasthan",
+        "pc1": 2.235476,
+        "pc2": -1.719419
+      },
+      {
+        "observation_id": "BNS-2024-9db46bdbf2",
+        "district_name": "Barmer",
+        "state": "Rajasthan",
+        "pc1": 1.716987,
+        "pc2": -1.648739
+      },
+      {
+        "observation_id": "BNS-2024-57761b0661",
+        "district_name": "Beawar",
+        "state": "Rajasthan",
+        "pc1": 1.491081,
+        "pc2": -2.413982
+      },
+      {
+        "observation_id": "BNS-2024-5b4ded57ea",
+        "district_name": "Bharatpur",
+        "state": "Rajasthan",
+        "pc1": 2.534596,
+        "pc2": -4.089983
+      },
+      {
+        "observation_id": "BNS-2024-1c0297e0a5",
+        "district_name": "Bhilwara",
+        "state": "Rajasthan",
+        "pc1": 5.590808,
+        "pc2": -2.417554
+      },
+      {
+        "observation_id": "BNS-2024-a5fa1bf410",
+        "district_name": "Bhiwadi",
+        "state": "Rajasthan",
+        "pc1": -1.597374,
+        "pc2": -2.281089
+      },
+      {
+        "observation_id": "BNS-2024-f1b2e9dea4",
+        "district_name": "Bikaner",
+        "state": "Rajasthan",
+        "pc1": 2.392057,
+        "pc2": -2.986265
+      },
+      {
+        "observation_id": "BNS-2024-d76cf39c5d",
+        "district_name": "Bundi",
+        "state": "Rajasthan",
+        "pc1": 0.545958,
+        "pc2": -1.834873
+      },
+      {
+        "observation_id": "BNS-2024-8258a16a2e",
+        "district_name": "Chittorgarh",
+        "state": "Rajasthan",
+        "pc1": 4.599534,
+        "pc2": -1.604535
+      },
+      {
+        "observation_id": "BNS-2024-bc851b8cec",
+        "district_name": "Churu",
+        "state": "Rajasthan",
+        "pc1": 3.29462,
+        "pc2": -2.102429
+      },
+      {
+        "observation_id": "BNS-2024-1a430b9519",
+        "district_name": "Dausa",
+        "state": "Rajasthan",
+        "pc1": -1.138795,
+        "pc2": -2.608364
+      },
+      {
+        "observation_id": "BNS-2024-09c5893dbe",
+        "district_name": "Deeg",
+        "state": "Rajasthan",
+        "pc1": 0.588384,
+        "pc2": -3.726629
+      },
+      {
+        "observation_id": "BNS-2024-8a5fe85c39",
+        "district_name": "Dholpur",
+        "state": "Rajasthan",
+        "pc1": 1.204855,
+        "pc2": -3.701556
+      },
+      {
+        "observation_id": "BNS-2024-3939dfb1ae",
+        "district_name": "Didwana-Kuchaman",
+        "state": "Rajasthan",
+        "pc1": 2.548739,
+        "pc2": -1.509517
+      },
+      {
+        "observation_id": "BNS-2024-c8fda9bbdb",
+        "district_name": "Dudu",
+        "state": "Rajasthan",
+        "pc1": -2.795547,
+        "pc2": -0.729244
+      },
+      {
+        "observation_id": "BNS-2024-ee37ffcda1",
+        "district_name": "Dungarpur",
+        "state": "Rajasthan",
+        "pc1": -1.049931,
+        "pc2": -2.285979
+      },
+      {
+        "observation_id": "BNS-2024-21b7914ff0",
+        "district_name": "Ganganagar",
+        "state": "Rajasthan",
+        "pc1": 3.884083,
+        "pc2": -2.13469
+      },
+      {
+        "observation_id": "BNS-2024-bfa9a9035d",
+        "district_name": "Hanumangarh",
+        "state": "Rajasthan",
+        "pc1": 2.72879,
+        "pc2": -3.807939
+      },
+      {
+        "observation_id": "BNS-2024-e14a73612e",
+        "district_name": "Jaipur Crime",
+        "state": "Rajasthan",
+        "pc1": -9.292148,
+        "pc2": 1.701341
+      },
+      {
+        "observation_id": "BNS-2024-2b02eafaa7",
+        "district_name": "Jaipur East",
+        "state": "Rajasthan",
+        "pc1": 6.253264,
+        "pc2": -1.735608
+      },
+      {
+        "observation_id": "BNS-2024-690f51af96",
+        "district_name": "Jaipur North",
+        "state": "Rajasthan",
+        "pc1": 1.260075,
+        "pc2": -1.45259
+      },
+      {
+        "observation_id": "BNS-2024-84bc43aa46",
+        "district_name": "Jaipur Rural",
+        "state": "Rajasthan",
+        "pc1": 2.921974,
+        "pc2": -1.863943
+      },
+      {
+        "observation_id": "BNS-2024-743aa092f5",
+        "district_name": "Jaipur South",
+        "state": "Rajasthan",
+        "pc1": 4.124284,
+        "pc2": -2.279334
+      },
+      {
+        "observation_id": "BNS-2024-3c8153f7f4",
+        "district_name": "Jaipur West",
+        "state": "Rajasthan",
+        "pc1": 5.161405,
+        "pc2": -2.792792
+      },
+      {
+        "observation_id": "BNS-2024-8a5c22c1d6",
+        "district_name": "Jaisalmer",
+        "state": "Rajasthan",
+        "pc1": -1.184657,
+        "pc2": -2.124297
+      },
+      {
+        "observation_id": "BNS-2024-e5c37bdba4",
+        "district_name": "Jalore",
+        "state": "Rajasthan",
+        "pc1": -3.013357,
+        "pc2": -1.51106
+      },
+      {
+        "observation_id": "BNS-2024-425a8a2771",
+        "district_name": "Jhalawar",
+        "state": "Rajasthan",
+        "pc1": 5.356496,
+        "pc2": -1.375482
+      },
+      {
+        "observation_id": "BNS-2024-45080f260d",
+        "district_name": "Jhunjhunu",
+        "state": "Rajasthan",
+        "pc1": 1.426822,
+        "pc2": -3.048809
+      },
+      {
+        "observation_id": "BNS-2024-72ba86e62a",
+        "district_name": "Jodhpur Crime",
+        "state": "Rajasthan",
+        "pc1": -9.40889,
+        "pc2": 1.529502
+      },
+      {
+        "observation_id": "BNS-2024-1483c5ea3b",
+        "district_name": "Jodhpur East",
+        "state": "Rajasthan",
+        "pc1": 0.074693,
+        "pc2": -2.086087
+      },
+      {
+        "observation_id": "BNS-2024-90716f6643",
+        "district_name": "Jodhpur Rural",
+        "state": "Rajasthan",
+        "pc1": 2.478689,
+        "pc2": -1.075913
+      },
+      {
+        "observation_id": "BNS-2024-e6286f6a10",
+        "district_name": "Jodhpur West",
+        "state": "Rajasthan",
+        "pc1": 1.203836,
+        "pc2": -1.343613
+      },
+      {
+        "observation_id": "BNS-2024-e170d81d34",
+        "district_name": "Karauli",
+        "state": "Rajasthan",
+        "pc1": 3.871889,
+        "pc2": -3.510778
+      },
+      {
+        "observation_id": "BNS-2024-9cd6c57c04",
+        "district_name": "Kekri",
+        "state": "Rajasthan",
+        "pc1": 0.33374,
+        "pc2": -1.129036
+      },
+      {
+        "observation_id": "BNS-2024-0434bafd20",
+        "district_name": "Khairtal-Tijara",
+        "state": "Rajasthan",
+        "pc1": -1.231791,
+        "pc2": -1.852818
+      },
+      {
+        "observation_id": "BNS-2024-2459ef0817",
+        "district_name": "Kota Rural",
+        "state": "Rajasthan",
+        "pc1": -0.108424,
+        "pc2": -1.818542
+      },
+      {
+        "observation_id": "BNS-2024-816e3e0538",
+        "district_name": "Kotputli-Behror",
+        "state": "Rajasthan",
+        "pc1": 5.471784,
+        "pc2": -0.42776
+      },
+      {
+        "observation_id": "BNS-2024-21bd154947",
+        "district_name": "Nagaur",
+        "state": "Rajasthan",
+        "pc1": 2.664655,
+        "pc2": -3.188397
+      },
+      {
+        "observation_id": "BNS-2024-6d90de0e69",
+        "district_name": "Neem Ka Thana",
+        "state": "Rajasthan",
+        "pc1": 1.974013,
+        "pc2": -2.081771
+      },
+      {
+        "observation_id": "BNS-2024-6ed6ba8f63",
+        "district_name": "Pali",
+        "state": "Rajasthan",
+        "pc1": 6.110471,
+        "pc2": -1.59169
+      },
+      {
+        "observation_id": "BNS-2024-786c6aeba8",
+        "district_name": "Phalodi",
+        "state": "Rajasthan",
+        "pc1": 0.015671,
+        "pc2": -0.746725
+      },
+      {
+        "observation_id": "BNS-2024-c2e9bc10e7",
+        "district_name": "Pratapgarh",
+        "state": "Rajasthan",
+        "pc1": 2.132463,
+        "pc2": -2.330161
+      },
+      {
+        "observation_id": "BNS-2024-354f17f241",
+        "district_name": "Rajsamand",
+        "state": "Rajasthan",
+        "pc1": 1.963596,
+        "pc2": -0.922197
+      },
+      {
+        "observation_id": "BNS-2024-4eec28bb9d",
+        "district_name": "SCRB",
+        "state": "Rajasthan",
+        "pc1": -9.300282,
+        "pc2": 1.420755
+      },
+      {
+        "observation_id": "BNS-2024-0f4115d66d",
+        "district_name": "SSB",
+        "state": "Rajasthan",
+        "pc1": -9.633731,
+        "pc2": 1.621617
+      },
+      {
+        "observation_id": "BNS-2024-b94726bb06",
+        "district_name": "Salumbar",
+        "state": "Rajasthan",
+        "pc1": -0.757551,
+        "pc2": -0.194331
+      },
+      {
+        "observation_id": "BNS-2024-94bfc069e2",
+        "district_name": "Sanchore",
+        "state": "Rajasthan",
+        "pc1": -3.076956,
+        "pc2": -2.321243
+      },
+      {
+        "observation_id": "BNS-2024-2b2e179f5e",
+        "district_name": "Sawai Madhopur",
+        "state": "Rajasthan",
+        "pc1": 1.914158,
+        "pc2": -1.718963
+      },
+      {
+        "observation_id": "BNS-2024-621c6033de",
+        "district_name": "Shahpura",
+        "state": "Rajasthan",
+        "pc1": 1.113564,
+        "pc2": -1.431248
+      },
+      {
+        "observation_id": "BNS-2024-f16099a494",
+        "district_name": "Sikar",
+        "state": "Rajasthan",
+        "pc1": 4.843101,
+        "pc2": -2.057206
+      },
+      {
+        "observation_id": "BNS-2024-1608a8d57f",
+        "district_name": "Sirohi",
+        "state": "Rajasthan",
+        "pc1": -0.078872,
+        "pc2": -1.582875
+      },
+      {
+        "observation_id": "BNS-2024-595f3dc845",
+        "district_name": "Tonk",
+        "state": "Rajasthan",
+        "pc1": -1.10986,
+        "pc2": -2.972114
+      },
+      {
+        "observation_id": "BNS-2024-6fe3a308a0",
+        "district_name": "Udaipur",
+        "state": "Rajasthan",
+        "pc1": 6.171046,
+        "pc2": -1.877964
+      },
+      {
+        "observation_id": "BNS-2024-45f08769b9",
+        "district_name": "Gangtok (East)",
+        "state": "Sikkim",
+        "pc1": -4.839416,
+        "pc2": 2.614131
+      },
+      {
+        "observation_id": "BNS-2024-ef0bbceb4d",
+        "district_name": "Gyalshing (West)",
+        "state": "Sikkim",
+        "pc1": -8.381966,
+        "pc2": 1.647948
+      },
+      {
+        "observation_id": "BNS-2024-84f531f5e8",
+        "district_name": "Mangan (North)",
+        "state": "Sikkim",
+        "pc1": -8.661314,
+        "pc2": 1.607496
+      },
+      {
+        "observation_id": "BNS-2024-97d03beba6",
+        "district_name": "Namchi (South)",
+        "state": "Sikkim",
+        "pc1": -6.963176,
+        "pc2": 2.114934
+      },
+      {
+        "observation_id": "BNS-2024-e14a8d700d",
+        "district_name": "Pakyong (East)",
+        "state": "Sikkim",
+        "pc1": -7.307187,
+        "pc2": 2.178184
+      },
+      {
+        "observation_id": "BNS-2024-e91ca97517",
+        "district_name": "Soreng (West)",
+        "state": "Sikkim",
+        "pc1": -7.97091,
+        "pc2": 1.866832
+      },
+      {
+        "observation_id": "BNS-2024-33a9204e9a",
+        "district_name": "Ariyalur",
+        "state": "Tamil Nadu",
+        "pc1": -1.296573,
+        "pc2": 3.04521
+      },
+      {
+        "observation_id": "BNS-2024-fd5de4c07f",
+        "district_name": "Avadi",
+        "state": "Tamil Nadu",
+        "pc1": 2.463986,
+        "pc2": 1.213523
+      },
+      {
+        "observation_id": "BNS-2024-e51c97fd44",
+        "district_name": "Chengalpattu",
+        "state": "Tamil Nadu",
+        "pc1": -0.972073,
+        "pc2": 1.142766
+      },
+      {
+        "observation_id": "BNS-2024-8565809aad",
+        "district_name": "Chennai",
+        "state": "Tamil Nadu",
+        "pc1": 15.122709,
+        "pc2": 6.886866
+      },
+      {
+        "observation_id": "BNS-2024-5494929a0c",
+        "district_name": "Coimbatore",
+        "state": "Tamil Nadu",
+        "pc1": 0.317399,
+        "pc2": 0.776471
+      },
+      {
+        "observation_id": "BNS-2024-1fcac25e5f",
+        "district_name": "Cuddalore",
+        "state": "Tamil Nadu",
+        "pc1": 0.300768,
+        "pc2": 1.35178
+      },
+      {
+        "observation_id": "BNS-2024-d5d6634656",
+        "district_name": "Dharmapuri",
+        "state": "Tamil Nadu",
+        "pc1": 0.060349,
+        "pc2": 2.705628
+      },
+      {
+        "observation_id": "BNS-2024-54b8cc59e0",
+        "district_name": "Dindigul",
+        "state": "Tamil Nadu",
+        "pc1": 2.994857,
+        "pc2": 3.242633
+      },
+      {
+        "observation_id": "BNS-2024-aa02acb333",
+        "district_name": "Erode",
+        "state": "Tamil Nadu",
+        "pc1": -1.382823,
+        "pc2": 0.039771
+      },
+      {
+        "observation_id": "BNS-2024-d5261fbc85",
+        "district_name": "Kallakurichi",
+        "state": "Tamil Nadu",
+        "pc1": 0.557933,
+        "pc2": 2.701455
+      },
+      {
+        "observation_id": "BNS-2024-c46c17fd40",
+        "district_name": "Kanchipuram",
+        "state": "Tamil Nadu",
+        "pc1": -0.304529,
+        "pc2": 2.101003
+      },
+      {
+        "observation_id": "BNS-2024-543fc81d68",
+        "district_name": "Kanyakumari",
+        "state": "Tamil Nadu",
+        "pc1": 0.213354,
+        "pc2": 0.735253
+      },
+      {
+        "observation_id": "BNS-2024-117745b0a3",
+        "district_name": "Karur",
+        "state": "Tamil Nadu",
+        "pc1": -1.351935,
+        "pc2": 0.992372
+      },
+      {
+        "observation_id": "BNS-2024-4aecfc4eb7",
+        "district_name": "Krishnagiri",
+        "state": "Tamil Nadu",
+        "pc1": 1.840428,
+        "pc2": 2.733217
+      },
+      {
+        "observation_id": "BNS-2024-09933e7f86",
+        "district_name": "Madurai",
+        "state": "Tamil Nadu",
+        "pc1": 1.525821,
+        "pc2": 0.919597
+      },
+      {
+        "observation_id": "BNS-2024-6aae2e66d3",
+        "district_name": "Mayiladuthurai",
+        "state": "Tamil Nadu",
+        "pc1": -1.798093,
+        "pc2": 1.176499
+      },
+      {
+        "observation_id": "BNS-2024-2e913c3926",
+        "district_name": "Nagapattinam",
+        "state": "Tamil Nadu",
+        "pc1": -3.596898,
+        "pc2": 1.896392
+      },
+      {
+        "observation_id": "BNS-2024-a595b3d910",
+        "district_name": "Namakkal",
+        "state": "Tamil Nadu",
+        "pc1": -1.436213,
+        "pc2": 0.907036
+      },
+      {
+        "observation_id": "BNS-2024-d4f092a073",
+        "district_name": "Nilgiris",
+        "state": "Tamil Nadu",
+        "pc1": -5.118241,
+        "pc2": 0.532645
+      },
+      {
+        "observation_id": "BNS-2024-4744c409bc",
+        "district_name": "Other Units",
+        "state": "Tamil Nadu",
+        "pc1": -8.684058,
+        "pc2": 1.777077
+      },
+      {
+        "observation_id": "BNS-2024-92e28d6715",
+        "district_name": "Perambalur",
+        "state": "Tamil Nadu",
+        "pc1": -2.383237,
+        "pc2": 1.727323
+      },
+      {
+        "observation_id": "BNS-2024-2be0a07163",
+        "district_name": "Pudukottai",
+        "state": "Tamil Nadu",
+        "pc1": -0.081714,
+        "pc2": 2.596753
+      },
+      {
+        "observation_id": "BNS-2024-20e95fb6bb",
+        "district_name": "Ramnathapuram",
+        "state": "Tamil Nadu",
+        "pc1": 1.080351,
+        "pc2": 2.441349
+      },
+      {
+        "observation_id": "BNS-2024-2206eacc38",
+        "district_name": "Ranipet",
+        "state": "Tamil Nadu",
+        "pc1": -1.43337,
+        "pc2": 1.037853
+      },
+      {
+        "observation_id": "BNS-2024-5f45360648",
+        "district_name": "Salem",
+        "state": "Tamil Nadu",
+        "pc1": -1.458084,
+        "pc2": 1.002349
+      },
+      {
+        "observation_id": "BNS-2024-19dc36fe64",
+        "district_name": "Sivagangai",
+        "state": "Tamil Nadu",
+        "pc1": 1.815812,
+        "pc2": 1.636246
+      },
+      {
+        "observation_id": "BNS-2024-9d826856ce",
+        "district_name": "Tambaram",
+        "state": "Tamil Nadu",
+        "pc1": 1.764655,
+        "pc2": 0.522815
+      },
+      {
+        "observation_id": "BNS-2024-f27f838d48",
+        "district_name": "Tenkasi",
+        "state": "Tamil Nadu",
+        "pc1": 2.980231,
+        "pc2": 3.229537
+      },
+      {
+        "observation_id": "BNS-2024-1b642be88a",
+        "district_name": "Thanjavur",
+        "state": "Tamil Nadu",
+        "pc1": 4.834632,
+        "pc2": 4.652237
+      },
+      {
+        "observation_id": "BNS-2024-aaf77e21d8",
+        "district_name": "Theni",
+        "state": "Tamil Nadu",
+        "pc1": 4.104342,
+        "pc2": 4.446217
+      },
+      {
+        "observation_id": "BNS-2024-96fd4c792b",
+        "district_name": "Thirunelveli",
+        "state": "Tamil Nadu",
+        "pc1": 4.301889,
+        "pc2": 3.83645
+      },
+      {
+        "observation_id": "BNS-2024-3438d3970a",
+        "district_name": "Thiruvallur",
+        "state": "Tamil Nadu",
+        "pc1": 2.030641,
+        "pc2": 4.345968
+      },
+      {
+        "observation_id": "BNS-2024-2bf0a34cb1",
+        "district_name": "Thiruvannamalai",
+        "state": "Tamil Nadu",
+        "pc1": 0.929838,
+        "pc2": 1.317743
+      },
+      {
+        "observation_id": "BNS-2024-db15727ea3",
+        "district_name": "Thiruvarur",
+        "state": "Tamil Nadu",
+        "pc1": -2.222896,
+        "pc2": 0.559146
+      },
+      {
+        "observation_id": "BNS-2024-846349a208",
+        "district_name": "Thoothukudi",
+        "state": "Tamil Nadu",
+        "pc1": 4.597959,
+        "pc2": 1.985809
+      },
+      {
+        "observation_id": "BNS-2024-cdd73ec48b",
+        "district_name": "Tiruppattur",
+        "state": "Tamil Nadu",
+        "pc1": 0.297977,
+        "pc2": 1.591815
+      },
+      {
+        "observation_id": "BNS-2024-81cd2b89de",
+        "district_name": "Tiruppur",
+        "state": "Tamil Nadu",
+        "pc1": 0.884883,
+        "pc2": 1.493113
+      },
+      {
+        "observation_id": "BNS-2024-006ec423a3",
+        "district_name": "Trichy",
+        "state": "Tamil Nadu",
+        "pc1": 3.235893,
+        "pc2": 3.131217
+      },
+      {
+        "observation_id": "BNS-2024-292f1c5c22",
+        "district_name": "Vellore",
+        "state": "Tamil Nadu",
+        "pc1": -0.97423,
+        "pc2": 1.187176
+      },
+      {
+        "observation_id": "BNS-2024-4b612cb33d",
+        "district_name": "Villupuram",
+        "state": "Tamil Nadu",
+        "pc1": 2.440331,
+        "pc2": 5.307924
+      },
+      {
+        "observation_id": "BNS-2024-07a3f98757",
+        "district_name": "Virudhunagar",
+        "state": "Tamil Nadu",
+        "pc1": 1.77394,
+        "pc2": 1.733465
+      },
+      {
+        "observation_id": "BNS-2024-1a5151ebb2",
+        "district_name": "Adilabad",
+        "state": "Telangana",
+        "pc1": 2.671018,
+        "pc2": 2.719322
+      },
+      {
+        "observation_id": "BNS-2024-0a06f94b3d",
+        "district_name": "Bhadradri Kothagudem",
+        "state": "Telangana",
+        "pc1": 4.274269,
+        "pc2": 0.96902
+      },
+      {
+        "observation_id": "BNS-2024-21d6fb305b",
+        "district_name": "Jagityal",
+        "state": "Telangana",
+        "pc1": 2.369549,
+        "pc2": 1.58252
+      },
+      {
+        "observation_id": "BNS-2024-7408a8c326",
+        "district_name": "Jayashankar Bhupalpalli",
+        "state": "Telangana",
+        "pc1": -1.157853,
+        "pc2": 0.52037
+      },
+      {
+        "observation_id": "BNS-2024-192602e5bf",
+        "district_name": "Jogulamba Gadwal",
+        "state": "Telangana",
+        "pc1": 0.326453,
+        "pc2": 2.160807
+      },
+      {
+        "observation_id": "BNS-2024-0581de748a",
+        "district_name": "Kamareddy",
+        "state": "Telangana",
+        "pc1": 3.517363,
+        "pc2": 1.435513
+      },
+      {
+        "observation_id": "BNS-2024-4e685c6c9e",
+        "district_name": "Kumaram Bheem Asifabad",
+        "state": "Telangana",
+        "pc1": -1.215517,
+        "pc2": 1.531322
+      },
+      {
+        "observation_id": "BNS-2024-458d7ae667",
+        "district_name": "Mahabubabad",
+        "state": "Telangana",
+        "pc1": 1.432191,
+        "pc2": 1.076913
+      },
+      {
+        "observation_id": "BNS-2024-4f79dbd69a",
+        "district_name": "Mahabubnagar",
+        "state": "Telangana",
+        "pc1": 1.730619,
+        "pc2": 1.11494
+      },
+      {
+        "observation_id": "BNS-2024-8a42c7c4da",
+        "district_name": "Medak",
+        "state": "Telangana",
+        "pc1": 2.027569,
+        "pc2": 0.100623
+      },
+      {
+        "observation_id": "BNS-2024-4f73c7c221",
+        "district_name": "Mulug",
+        "state": "Telangana",
+        "pc1": -1.601955,
+        "pc2": 0.123015
+      },
+      {
+        "observation_id": "BNS-2024-83e9e6bd03",
+        "district_name": "Nagarkurnool",
+        "state": "Telangana",
+        "pc1": 1.863094,
+        "pc2": 1.459603
+      },
+      {
+        "observation_id": "BNS-2024-33f70d8796",
+        "district_name": "Nalgonda",
+        "state": "Telangana",
+        "pc1": 6.81276,
+        "pc2": 2.441476
+      },
+      {
+        "observation_id": "BNS-2024-507606c74b",
+        "district_name": "Narayanpet",
+        "state": "Telangana",
+        "pc1": -2.34474,
+        "pc2": 0.435642
+      },
+      {
+        "observation_id": "BNS-2024-929154c0da",
+        "district_name": "Nirmal",
+        "state": "Telangana",
+        "pc1": 1.911519,
+        "pc2": 2.051405
+      },
+      {
+        "observation_id": "BNS-2024-daf4d0e0f7",
+        "district_name": "Rajanna Siricilla",
+        "state": "Telangana",
+        "pc1": 0.412117,
+        "pc2": 0.151591
+      },
+      {
+        "observation_id": "BNS-2024-4acd50f055",
+        "district_name": "Sangareddy",
+        "state": "Telangana",
+        "pc1": 4.904972,
+        "pc2": 0.748819
+      },
+      {
+        "observation_id": "BNS-2024-606ec76282",
+        "district_name": "Suryapet",
+        "state": "Telangana",
+        "pc1": 3.926286,
+        "pc2": 2.231852
+      },
+      {
+        "observation_id": "BNS-2024-4cf7688f81",
+        "district_name": "Vikarabad",
+        "state": "Telangana",
+        "pc1": 2.285848,
+        "pc2": 1.711902
+      },
+      {
+        "observation_id": "BNS-2024-85caa36dc2",
+        "district_name": "Wanaparthy",
+        "state": "Telangana",
+        "pc1": -2.599648,
+        "pc2": 0.223104
+      },
+      {
+        "observation_id": "BNS-2024-b1afd9d69e",
+        "district_name": "Dhalai",
+        "state": "Tripura",
+        "pc1": -6.036898,
+        "pc2": 0.45034
+      },
+      {
+        "observation_id": "BNS-2024-a107583bb4",
+        "district_name": "Gomati",
+        "state": "Tripura",
+        "pc1": -4.949817,
+        "pc2": 0.229787
+      },
+      {
+        "observation_id": "BNS-2024-6216dd2317",
+        "district_name": "Kowai",
+        "state": "Tripura",
+        "pc1": -6.32647,
+        "pc2": 0.144098
+      },
+      {
+        "observation_id": "BNS-2024-22052d117c",
+        "district_name": "North",
+        "state": "Tripura",
+        "pc1": -4.1455,
+        "pc2": -1.297778
+      },
+      {
+        "observation_id": "BNS-2024-c9f8728fb2",
+        "district_name": "Sipahijala",
+        "state": "Tripura",
+        "pc1": -4.901363,
+        "pc2": -1.108416
+      },
+      {
+        "observation_id": "BNS-2024-14e1956b77",
+        "district_name": "South",
+        "state": "Tripura",
+        "pc1": -5.054443,
+        "pc2": -0.490511
+      },
+      {
+        "observation_id": "BNS-2024-a7e3ec1283",
+        "district_name": "Unakoti",
+        "state": "Tripura",
+        "pc1": -4.952839,
+        "pc2": -0.654793
+      },
+      {
+        "observation_id": "BNS-2024-85ad5e50e4",
+        "district_name": "West",
+        "state": "Tripura",
+        "pc1": -0.21927,
+        "pc2": -0.698406
+      },
+      {
+        "observation_id": "BNS-2024-1ddee9b30a",
+        "district_name": "Agra",
+        "state": "Uttar Pradesh",
+        "pc1": 8.027705,
+        "pc2": -3.201231
+      },
+      {
+        "observation_id": "BNS-2024-3cfef32faf",
+        "district_name": "Aligarh",
+        "state": "Uttar Pradesh",
+        "pc1": 3.722178,
+        "pc2": -4.283944
+      },
+      {
+        "observation_id": "BNS-2024-f8d12eadce",
+        "district_name": "Ambedkar Nagar",
+        "state": "Uttar Pradesh",
+        "pc1": -0.705829,
+        "pc2": -3.212654
+      },
+      {
+        "observation_id": "BNS-2024-ed3e81ec55",
+        "district_name": "Amethi",
+        "state": "Uttar Pradesh",
+        "pc1": -0.427724,
+        "pc2": -1.794639
+      },
+      {
+        "observation_id": "BNS-2024-dfd21c25d3",
+        "district_name": "Amroha",
+        "state": "Uttar Pradesh",
+        "pc1": -0.80691,
+        "pc2": -2.820914
+      },
+      {
+        "observation_id": "BNS-2024-cb02b01ae9",
+        "district_name": "Auraiya",
+        "state": "Uttar Pradesh",
+        "pc1": -1.789782,
+        "pc2": -2.24068
+      },
+      {
+        "observation_id": "BNS-2024-9ec7f1b128",
+        "district_name": "Ayodhya",
+        "state": "Uttar Pradesh",
+        "pc1": 1.047534,
+        "pc2": -1.710261
+      },
+      {
+        "observation_id": "BNS-2024-042dc017c0",
+        "district_name": "Azamgarh",
+        "state": "Uttar Pradesh",
+        "pc1": 1.966432,
+        "pc2": -4.26653
+      },
+      {
+        "observation_id": "BNS-2024-5e1aa3a962",
+        "district_name": "Badaun",
+        "state": "Uttar Pradesh",
+        "pc1": 2.281799,
+        "pc2": -3.02111
+      },
+      {
+        "observation_id": "BNS-2024-6a588dab45",
+        "district_name": "Baghpat",
+        "state": "Uttar Pradesh",
+        "pc1": -0.539103,
+        "pc2": -2.892796
+      },
+      {
+        "observation_id": "BNS-2024-59b8834112",
+        "district_name": "Bahraich",
+        "state": "Uttar Pradesh",
+        "pc1": 3.764865,
+        "pc2": -3.523494
+      },
+      {
+        "observation_id": "BNS-2024-f18f8aa49c",
+        "district_name": "Ballia",
+        "state": "Uttar Pradesh",
+        "pc1": 2.679808,
+        "pc2": -3.453141
+      },
+      {
+        "observation_id": "BNS-2024-1dbd5809ac",
+        "district_name": "Balrampur",
+        "state": "Uttar Pradesh",
+        "pc1": -0.003219,
+        "pc2": -0.438121
+      },
+      {
+        "observation_id": "BNS-2024-e5a26611e2",
+        "district_name": "Banda",
+        "state": "Uttar Pradesh",
+        "pc1": 2.885418,
+        "pc2": -1.116807
+      },
+      {
+        "observation_id": "BNS-2024-84b8372cdd",
+        "district_name": "Barabanki",
+        "state": "Uttar Pradesh",
+        "pc1": -2.079517,
+        "pc2": -1.73784
+      },
+      {
+        "observation_id": "BNS-2024-3b5f1f208e",
+        "district_name": "Bareilly",
+        "state": "Uttar Pradesh",
+        "pc1": 2.936739,
+        "pc2": -2.685973
+      },
+      {
+        "observation_id": "BNS-2024-2c576e2463",
+        "district_name": "Basti",
+        "state": "Uttar Pradesh",
+        "pc1": -2.16136,
+        "pc2": -2.952657
+      },
+      {
+        "observation_id": "BNS-2024-9dd148a7dc",
+        "district_name": "Bhadohi",
+        "state": "Uttar Pradesh",
+        "pc1": -0.5708,
+        "pc2": -1.458498
+      },
+      {
+        "observation_id": "BNS-2024-13b72718b7",
+        "district_name": "Bijnor",
+        "state": "Uttar Pradesh",
+        "pc1": 1.008092,
+        "pc2": -3.567617
+      },
+      {
+        "observation_id": "BNS-2024-313d3b2070",
+        "district_name": "Bulandshahar",
+        "state": "Uttar Pradesh",
+        "pc1": 5.018227,
+        "pc2": -2.298606
+      },
+      {
+        "observation_id": "BNS-2024-7aebfdaa20",
+        "district_name": "Chandoli",
+        "state": "Uttar Pradesh",
+        "pc1": -0.358911,
+        "pc2": -2.888148
+      },
+      {
+        "observation_id": "BNS-2024-1b8b2bbf2f",
+        "district_name": "Chitrakoot",
+        "state": "Uttar Pradesh",
+        "pc1": -1.662388,
+        "pc2": -3.077043
+      },
+      {
+        "observation_id": "BNS-2024-b90b24ade4",
+        "district_name": "Deoria",
+        "state": "Uttar Pradesh",
+        "pc1": -2.259683,
+        "pc2": -2.31575
+      },
+      {
+        "observation_id": "BNS-2024-950699cd01",
+        "district_name": "Etah",
+        "state": "Uttar Pradesh",
+        "pc1": 0.270824,
+        "pc2": -3.169543
+      },
+      {
+        "observation_id": "BNS-2024-6ce8fa8ca4",
+        "district_name": "Etawah",
+        "state": "Uttar Pradesh",
+        "pc1": -1.650979,
+        "pc2": -2.85512
+      },
+      {
+        "observation_id": "BNS-2024-40e5af9750",
+        "district_name": "Fatehgarh",
+        "state": "Uttar Pradesh",
+        "pc1": -1.718704,
+        "pc2": -2.692799
+      },
+      {
+        "observation_id": "BNS-2024-207a29051f",
+        "district_name": "Fatehpur",
+        "state": "Uttar Pradesh",
+        "pc1": 2.651907,
+        "pc2": -2.638363
+      },
+      {
+        "observation_id": "BNS-2024-12be0c265f",
+        "district_name": "Firozabad",
+        "state": "Uttar Pradesh",
+        "pc1": 0.198029,
+        "pc2": -3.933682
+      },
+      {
+        "observation_id": "BNS-2024-03fa87b7cf",
+        "district_name": "Gautambudh Nagar",
+        "state": "Uttar Pradesh",
+        "pc1": 4.337944,
+        "pc2": -4.31434
+      },
+      {
+        "observation_id": "BNS-2024-bdb65983e5",
+        "district_name": "Ghaziabad",
+        "state": "Uttar Pradesh",
+        "pc1": 11.652784,
+        "pc2": -2.798206
+      },
+      {
+        "observation_id": "BNS-2024-099dfea5ca",
+        "district_name": "Ghazipur",
+        "state": "Uttar Pradesh",
+        "pc1": 2.757625,
+        "pc2": -2.446708
+      },
+      {
+        "observation_id": "BNS-2024-f6b61cb013",
+        "district_name": "Gonda",
+        "state": "Uttar Pradesh",
+        "pc1": 3.092726,
+        "pc2": -4.519945
+      },
+      {
+        "observation_id": "BNS-2024-c31f4adb81",
+        "district_name": "Gorakhpur",
+        "state": "Uttar Pradesh",
+        "pc1": -0.830724,
+        "pc2": -3.817158
+      },
+      {
+        "observation_id": "BNS-2024-b4194dadbd",
+        "district_name": "Hamirpur",
+        "state": "Uttar Pradesh",
+        "pc1": -1.632185,
+        "pc2": -2.079933
+      },
+      {
+        "observation_id": "BNS-2024-146ad06b23",
+        "district_name": "Hapur",
+        "state": "Uttar Pradesh",
+        "pc1": 2.043861,
+        "pc2": -2.553869
+      },
+      {
+        "observation_id": "BNS-2024-6b24991887",
+        "district_name": "Hardoi",
+        "state": "Uttar Pradesh",
+        "pc1": -1.179814,
+        "pc2": -3.730168
+      },
+      {
+        "observation_id": "BNS-2024-d46b64b1ef",
+        "district_name": "Hathras",
+        "state": "Uttar Pradesh",
+        "pc1": 0.694283,
+        "pc2": -3.536296
+      },
+      {
+        "observation_id": "BNS-2024-122baac4e6",
+        "district_name": "Jalaun",
+        "state": "Uttar Pradesh",
+        "pc1": -0.136527,
+        "pc2": -2.592439
+      },
+      {
+        "observation_id": "BNS-2024-895c5fe67a",
+        "district_name": "Jaunpur",
+        "state": "Uttar Pradesh",
+        "pc1": 2.896387,
+        "pc2": -3.138811
+      },
+      {
+        "observation_id": "BNS-2024-41e4660a86",
+        "district_name": "Jhansi",
+        "state": "Uttar Pradesh",
+        "pc1": 2.015614,
+        "pc2": -1.738455
+      },
+      {
+        "observation_id": "BNS-2024-dead203e8c",
+        "district_name": "Kannauj",
+        "state": "Uttar Pradesh",
+        "pc1": -1.304984,
+        "pc2": -3.152038
+      },
+      {
+        "observation_id": "BNS-2024-14e0115bcb",
+        "district_name": "Kanpur Commissionarate",
+        "state": "Uttar Pradesh",
+        "pc1": 0.673155,
+        "pc2": -3.591671
+      },
+      {
+        "observation_id": "BNS-2024-589db87561",
+        "district_name": "Kanpur Dehat",
+        "state": "Uttar Pradesh",
+        "pc1": -0.928663,
+        "pc2": -3.125383
+      },
+      {
+        "observation_id": "BNS-2024-544e31cef1",
+        "district_name": "Kasganj",
+        "state": "Uttar Pradesh",
+        "pc1": 1.634579,
+        "pc2": -2.18863
+      },
+      {
+        "observation_id": "BNS-2024-0d1d401c63",
+        "district_name": "Kaushambi",
+        "state": "Uttar Pradesh",
+        "pc1": -2.24719,
+        "pc2": -2.924777
+      },
+      {
+        "observation_id": "BNS-2024-09b2e111da",
+        "district_name": "Khiri",
+        "state": "Uttar Pradesh",
+        "pc1": -1.460051,
+        "pc2": -3.760425
+      },
+      {
+        "observation_id": "BNS-2024-f98fa9e7c5",
+        "district_name": "Kushi Nagar",
+        "state": "Uttar Pradesh",
+        "pc1": 1.626206,
+        "pc2": -3.112327
+      },
+      {
+        "observation_id": "BNS-2024-aa302e44eb",
+        "district_name": "Lalitpur",
+        "state": "Uttar Pradesh",
+        "pc1": -1.404752,
+        "pc2": -1.149498
+      },
+      {
+        "observation_id": "BNS-2024-7b2753229c",
+        "district_name": "Lucknow Commissionarate",
+        "state": "Uttar Pradesh",
+        "pc1": 9.675354,
+        "pc2": -3.335216
+      },
+      {
+        "observation_id": "BNS-2024-4acff17c58",
+        "district_name": "Maharajganj",
+        "state": "Uttar Pradesh",
+        "pc1": -1.043011,
+        "pc2": -3.135505
+      },
+      {
+        "observation_id": "BNS-2024-8c1d579d1d",
+        "district_name": "Mahoba",
+        "state": "Uttar Pradesh",
+        "pc1": -1.262055,
+        "pc2": -2.180553
+      },
+      {
+        "observation_id": "BNS-2024-93eb580bf1",
+        "district_name": "Mainpuri",
+        "state": "Uttar Pradesh",
+        "pc1": 0.86899,
+        "pc2": -3.102461
+      },
+      {
+        "observation_id": "BNS-2024-71d7fdd522",
+        "district_name": "Mathura",
+        "state": "Uttar Pradesh",
+        "pc1": 2.613557,
+        "pc2": -3.945371
+      },
+      {
+        "observation_id": "BNS-2024-3bc52a1171",
+        "district_name": "Mau",
+        "state": "Uttar Pradesh",
+        "pc1": -2.156553,
+        "pc2": -2.475747
+      },
+      {
+        "observation_id": "BNS-2024-2b1a597034",
+        "district_name": "Meerut",
+        "state": "Uttar Pradesh",
+        "pc1": 7.694877,
+        "pc2": -2.119806
+      },
+      {
+        "observation_id": "BNS-2024-4f4b709a17",
+        "district_name": "Mirzapur",
+        "state": "Uttar Pradesh",
+        "pc1": -1.494569,
+        "pc2": -3.374326
+      },
+      {
+        "observation_id": "BNS-2024-42ddbe3878",
+        "district_name": "Moradabad",
+        "state": "Uttar Pradesh",
+        "pc1": 0.207841,
+        "pc2": -2.750401
+      },
+      {
+        "observation_id": "BNS-2024-78254c2359",
+        "district_name": "Muzaffarnagar",
+        "state": "Uttar Pradesh",
+        "pc1": 1.281134,
+        "pc2": -1.545484
+      },
+      {
+        "observation_id": "BNS-2024-82b1b888ce",
+        "district_name": "Pilibhit",
+        "state": "Uttar Pradesh",
+        "pc1": 2.622865,
+        "pc2": -4.060385
+      },
+      {
+        "observation_id": "BNS-2024-685a19c843",
+        "district_name": "Pratapgarh",
+        "state": "Uttar Pradesh",
+        "pc1": 0.786948,
+        "pc2": -3.901241
+      },
+      {
+        "observation_id": "BNS-2024-edbafbf872",
+        "district_name": "Prayagraj",
+        "state": "Uttar Pradesh",
+        "pc1": 6.512584,
+        "pc2": -3.480219
+      },
+      {
+        "observation_id": "BNS-2024-d8ed6e006d",
+        "district_name": "Raibareilly",
+        "state": "Uttar Pradesh",
+        "pc1": -1.770882,
+        "pc2": -3.652711
+      },
+      {
+        "observation_id": "BNS-2024-7ea7defad5",
+        "district_name": "Rampur",
+        "state": "Uttar Pradesh",
+        "pc1": 2.857617,
+        "pc2": -2.317742
+      },
+      {
+        "observation_id": "BNS-2024-0975bc6ed8",
+        "district_name": "Saharanpur",
+        "state": "Uttar Pradesh",
+        "pc1": 3.596988,
+        "pc2": -1.635692
+      },
+      {
+        "observation_id": "BNS-2024-2037f01849",
+        "district_name": "Sambhal",
+        "state": "Uttar Pradesh",
+        "pc1": 6.509435,
+        "pc2": -1.488348
+      },
+      {
+        "observation_id": "BNS-2024-55cc4cfb22",
+        "district_name": "Sant Kabirnagar",
+        "state": "Uttar Pradesh",
+        "pc1": -2.410481,
+        "pc2": -2.647147
+      },
+      {
+        "observation_id": "BNS-2024-0ede925aec",
+        "district_name": "Shahjahanpur",
+        "state": "Uttar Pradesh",
+        "pc1": 3.944668,
+        "pc2": -0.923465
+      },
+      {
+        "observation_id": "BNS-2024-4ddbaf527e",
+        "district_name": "Shamli",
+        "state": "Uttar Pradesh",
+        "pc1": 1.061841,
+        "pc2": -0.966214
+      },
+      {
+        "observation_id": "BNS-2024-eb4bfdf2a3",
+        "district_name": "Shrawasti",
+        "state": "Uttar Pradesh",
+        "pc1": -1.760833,
+        "pc2": -1.758338
+      },
+      {
+        "observation_id": "BNS-2024-c316e14573",
+        "district_name": "Sidharthnagar",
+        "state": "Uttar Pradesh",
+        "pc1": -1.680245,
+        "pc2": -1.363244
+      },
+      {
+        "observation_id": "BNS-2024-138b95632c",
+        "district_name": "Sitapur",
+        "state": "Uttar Pradesh",
+        "pc1": -1.132194,
+        "pc2": -3.772611
+      },
+      {
+        "observation_id": "BNS-2024-ccfe225fca",
+        "district_name": "Sonbhadra",
+        "state": "Uttar Pradesh",
+        "pc1": -1.925294,
+        "pc2": -3.226131
+      },
+      {
+        "observation_id": "BNS-2024-6157e74f5d",
+        "district_name": "Sultanpur",
+        "state": "Uttar Pradesh",
+        "pc1": 4.385819,
+        "pc2": -1.775982
+      },
+      {
+        "observation_id": "BNS-2024-c444daeae4",
+        "district_name": "Unnao",
+        "state": "Uttar Pradesh",
+        "pc1": 2.137252,
+        "pc2": -5.063147
+      },
+      {
+        "observation_id": "BNS-2024-d7a38a1d4f",
+        "district_name": "Varanasi Commissionarate",
+        "state": "Uttar Pradesh",
+        "pc1": 8.637507,
+        "pc2": 0.845319
+      },
+      {
+        "observation_id": "BNS-2024-5f96cbbc89",
+        "district_name": "Almora",
+        "state": "Uttarakhand",
+        "pc1": -4.861805,
+        "pc2": 0.84585
+      },
+      {
+        "observation_id": "BNS-2024-5e17df6c45",
+        "district_name": "Bageshwar",
+        "state": "Uttarakhand",
+        "pc1": -7.10199,
+        "pc2": 0.577419
+      },
+      {
+        "observation_id": "BNS-2024-b2d949087a",
+        "district_name": "Chamoli",
+        "state": "Uttarakhand",
+        "pc1": -5.327357,
+        "pc2": 0.435292
+      },
+      {
+        "observation_id": "BNS-2024-334351a48b",
+        "district_name": "Champawat",
+        "state": "Uttarakhand",
+        "pc1": -5.916308,
+        "pc2": -0.110158
+      },
+      {
+        "observation_id": "BNS-2024-4282932dcb",
+        "district_name": "Dehradun",
+        "state": "Uttarakhand",
+        "pc1": 6.496062,
+        "pc2": -1.506025
+      },
+      {
+        "observation_id": "BNS-2024-c52bbcbd2e",
+        "district_name": "Haridwar",
+        "state": "Uttarakhand",
+        "pc1": 5.013357,
+        "pc2": -4.066225
+      },
+      {
+        "observation_id": "BNS-2024-3ffbd8cf30",
+        "district_name": "Nainital",
+        "state": "Uttarakhand",
+        "pc1": -0.924505,
+        "pc2": -1.103518
+      },
+      {
+        "observation_id": "BNS-2024-4977d091c1",
+        "district_name": "Pauri Garhwal",
+        "state": "Uttarakhand",
+        "pc1": -3.900935,
+        "pc2": 0.297939
+      },
+      {
+        "observation_id": "BNS-2024-ed26a09510",
+        "district_name": "Pithoragarh",
+        "state": "Uttarakhand",
+        "pc1": -4.697433,
+        "pc2": 0.665213
+      },
+      {
+        "observation_id": "BNS-2024-ff97563048",
+        "district_name": "Rudra Prayag",
+        "state": "Uttarakhand",
+        "pc1": -7.092772,
+        "pc2": 0.630312
+      },
+      {
+        "observation_id": "BNS-2024-6c39b2c653",
+        "district_name": "Tehri Garhwal",
+        "state": "Uttarakhand",
+        "pc1": -5.483345,
+        "pc2": -0.063332
+      },
+      {
+        "observation_id": "BNS-2024-01ada72461",
+        "district_name": "Udhamsingh Nagar",
+        "state": "Uttarakhand",
+        "pc1": 0.50932,
+        "pc2": -3.46019
+      },
+      {
+        "observation_id": "BNS-2024-3689df514d",
+        "district_name": "Uttarkashi",
+        "state": "Uttarakhand",
+        "pc1": -5.971824,
+        "pc2": 0.678437
+      },
+      {
+        "observation_id": "BNS-2024-0628b927ba",
+        "district_name": "Alipurduar",
+        "state": "West Bengal",
+        "pc1": 2.107847,
+        "pc2": -2.06612
+      },
+      {
+        "observation_id": "BNS-2024-8d950873f2",
+        "district_name": "Asansol-Durgapur PC",
+        "state": "West Bengal",
+        "pc1": 1.456321,
+        "pc2": -4.11239
+      },
+      {
+        "observation_id": "BNS-2024-18aa1fe355",
+        "district_name": "Bangaon",
+        "state": "West Bengal",
+        "pc1": 0.076561,
+        "pc2": -2.869733
+      },
+      {
+        "observation_id": "BNS-2024-ae38c44a67",
+        "district_name": "Bankura",
+        "state": "West Bengal",
+        "pc1": 2.422625,
+        "pc2": -3.088867
+      },
+      {
+        "observation_id": "BNS-2024-13f724798c",
+        "district_name": "Barasat",
+        "state": "West Bengal",
+        "pc1": 2.856667,
+        "pc2": -3.801568
+      },
+      {
+        "observation_id": "BNS-2024-e82b665977",
+        "district_name": "Barrackpur PC",
+        "state": "West Bengal",
+        "pc1": 3.833087,
+        "pc2": -2.807198
+      },
+      {
+        "observation_id": "BNS-2024-524cffc700",
+        "district_name": "Baruipur Police",
+        "state": "West Bengal",
+        "pc1": 1.182448,
+        "pc2": -4.386975
+      },
+      {
+        "observation_id": "BNS-2024-a8bf8b0676",
+        "district_name": "Basirhat",
+        "state": "West Bengal",
+        "pc1": 1.657678,
+        "pc2": -3.470324
+      },
+      {
+        "observation_id": "BNS-2024-2726ecd080",
+        "district_name": "Bidhannagar PC",
+        "state": "West Bengal",
+        "pc1": 0.805173,
+        "pc2": -2.474372
+      },
+      {
+        "observation_id": "BNS-2024-025adeb322",
+        "district_name": "Birbhum",
+        "state": "West Bengal",
+        "pc1": 2.302545,
+        "pc2": -2.827467
+      },
+      {
+        "observation_id": "BNS-2024-bf14ca0e5c",
+        "district_name": "Chandannagar PC",
+        "state": "West Bengal",
+        "pc1": -2.908512,
+        "pc2": -1.868291
+      },
+      {
+        "observation_id": "BNS-2024-7871090e69",
+        "district_name": "Coochbehar",
+        "state": "West Bengal",
+        "pc1": 1.671867,
+        "pc2": -2.594554
+      },
+      {
+        "observation_id": "BNS-2024-8aaabf097d",
+        "district_name": "Dakshin Dinajpur",
+        "state": "West Bengal",
+        "pc1": 1.740245,
+        "pc2": -2.223445
+      },
+      {
+        "observation_id": "BNS-2024-12bb6aebdd",
+        "district_name": "Darjeeling",
+        "state": "West Bengal",
+        "pc1": -2.071487,
+        "pc2": -1.705275
+      },
+      {
+        "observation_id": "BNS-2024-63208fa6db",
+        "district_name": "Diamond Harbour Police",
+        "state": "West Bengal",
+        "pc1": 1.379308,
+        "pc2": -3.311871
+      },
+      {
+        "observation_id": "BNS-2024-38c316eee4",
+        "district_name": "Hooghly Rural Police",
+        "state": "West Bengal",
+        "pc1": 0.137172,
+        "pc2": -3.726193
+      },
+      {
+        "observation_id": "BNS-2024-18b60a017e",
+        "district_name": "Howrah PC",
+        "state": "West Bengal",
+        "pc1": 0.459671,
+        "pc2": -3.39607
+      },
+      {
+        "observation_id": "BNS-2024-93ba5392df",
+        "district_name": "Howrah Rural",
+        "state": "West Bengal",
+        "pc1": -0.27834,
+        "pc2": -2.603369
+      },
+      {
+        "observation_id": "BNS-2024-2f58e2696c",
+        "district_name": "Islampur",
+        "state": "West Bengal",
+        "pc1": 1.488421,
+        "pc2": -2.010275
+      },
+      {
+        "observation_id": "BNS-2024-c94b1a0981",
+        "district_name": "Jalpaiguri",
+        "state": "West Bengal",
+        "pc1": -1.252514,
+        "pc2": -2.378697
+      },
+      {
+        "observation_id": "BNS-2024-dcffb358fc",
+        "district_name": "Jangipur Police District",
+        "state": "West Bengal",
+        "pc1": -1.618624,
+        "pc2": -2.791358
+      },
+      {
+        "observation_id": "BNS-2024-dbba3afa6a",
+        "district_name": "Jhargram",
+        "state": "West Bengal",
+        "pc1": -2.802217,
+        "pc2": -2.279574
+      },
+      {
+        "observation_id": "BNS-2024-951589e517",
+        "district_name": "Kalimpong",
+        "state": "West Bengal",
+        "pc1": -5.631616,
+        "pc2": -0.154985
+      },
+      {
+        "observation_id": "BNS-2024-ba1319687f",
+        "district_name": "Kolkata",
+        "state": "West Bengal",
+        "pc1": 7.140331,
+        "pc2": -1.73502
+      },
+      {
+        "observation_id": "BNS-2024-f7fc913169",
+        "district_name": "Krishnagar",
+        "state": "West Bengal",
+        "pc1": 2.096317,
+        "pc2": -5.156536
+      },
+      {
+        "observation_id": "BNS-2024-e13ff2f9ac",
+        "district_name": "Malda",
+        "state": "West Bengal",
+        "pc1": 6.939495,
+        "pc2": -4.542548
+      },
+      {
+        "observation_id": "BNS-2024-072a174327",
+        "district_name": "Murshidabad Police District",
+        "state": "West Bengal",
+        "pc1": 5.034977,
+        "pc2": -3.920534
+      },
+      {
+        "observation_id": "BNS-2024-47a0f296ce",
+        "district_name": "Paschim Medinipur",
+        "state": "West Bengal",
+        "pc1": 3.327708,
+        "pc2": -2.895666
+      },
+      {
+        "observation_id": "BNS-2024-875d6ebb48",
+        "district_name": "Purab Medinipur",
+        "state": "West Bengal",
+        "pc1": 3.191336,
+        "pc2": -5.038001
+      },
+      {
+        "observation_id": "BNS-2024-703e8701f4",
+        "district_name": "Purba Bardhaman",
+        "state": "West Bengal",
+        "pc1": 4.070011,
+        "pc2": -4.347445
+      },
+      {
+        "observation_id": "BNS-2024-0a8f2153e2",
+        "district_name": "Purulia",
+        "state": "West Bengal",
+        "pc1": -0.281547,
+        "pc2": -3.133553
+      },
+      {
+        "observation_id": "BNS-2024-3d6528ea26",
+        "district_name": "Raiganj",
+        "state": "West Bengal",
+        "pc1": -0.440989,
+        "pc2": -1.502943
+      },
+      {
+        "observation_id": "BNS-2024-8e5c0345fd",
+        "district_name": "Ranaghat",
+        "state": "West Bengal",
+        "pc1": 0.589748,
+        "pc2": -3.981328
+      },
+      {
+        "observation_id": "BNS-2024-9201b38a4b",
+        "district_name": "Siliguri PC",
+        "state": "West Bengal",
+        "pc1": 0.237847,
+        "pc2": -2.162941
+      },
+      {
+        "observation_id": "BNS-2024-6c1996d042",
+        "district_name": "Sundarban Police",
+        "state": "West Bengal",
+        "pc1": 0.739673,
+        "pc2": -0.72414
+      }
+    ]
+  }
+}

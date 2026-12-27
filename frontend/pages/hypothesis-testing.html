@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hypothesis Testing — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <!-- 1. Hypothesis overview -->
+      <header class="page-header">
+        <div class="page-eyebrow">Behind the Scenes · Inference</div>
+        <h1>Hypothesis Tests</h1>
+        <p>Formal hypothesis definitions, test statistics, assumptions, decisions, and Benjamini–Hochberg FDR adjustments across five research questions.</p>
+      </header>
+
+      <!-- Section A — Hypothesis testing summary -->
+      <div class="section-heading" style="margin-top:0;">1. Summary Indicators</div>
+      <div id="ht-summary-kpis" class="grid grid-4"></div>
+
+      <!-- 2, 3, 4. Formulation, Statistical Test, Decision & Interpretation -->
+      <div class="section-heading">2–4. Individual Hypothesis Tests (Expand for Full Calculations)</div>
+      <div id="ht-cards"></div>
+
+      <!-- Supporting Graphs -->
+      <div class="section-heading">Supporting Statistical Visualisations</div>
+      <div class="grid grid-2">
+        <section class="card">
+          <h2>1. Paired Comparison Plot (HT-01: 2021 vs 2023 IPC)</h2>
+          <div class="card-sub">Top 60 matched districts by 2023 recorded IPC count, with connecting lines.</div>
+          <div id="chart-ht01" class="plot-box"></div>
+        </section>
+        <section class="card">
+          <h2>2. Distribution Comparison (HT-02: 2021–2024 SLL)</h2>
+          <div class="card-sub">Distribution of log1p-transformed recorded SLL counts across matched districts.</div>
+          <div id="chart-ht02" class="plot-box"></div>
+        </section>
+        <section class="card">
+          <h2>3. Correlation Scatterplot (HT-03: 2024 BNS)</h2>
+          <div class="card-sub">Relationship between the primary selected crime-category pair across districts.</div>
+          <div id="chart-ht03" class="plot-box"></div>
+        </section>
+        <section class="card">
+          <h2>4. State Distribution Comparison (HT-04: 2024 BNS)</h2>
+          <div class="card-sub">log1p recorded BNS counts across major states (Welch's ANOVA / Kruskal–Wallis).</div>
+          <div id="chart-ht04" class="plot-box"></div>
+        </section>
+      </div>
+
+      <div id="moran-note" class="callout callout-warn section-spacer" style="display:none;"></div>
+
+      <!-- 5. Final hypothesis-testing results table -->
+      <div class="section-heading">5. Summary of All Hypothesis-Testing Results</div>
+      <section class="card">
+        <div class="controls">
+          <div class="control-field" style="flex:1; min-width:220px;">
+            <label for="ht-search">Search table</label>
+            <input id="ht-search" type="search" placeholder="Search ID, question, test, decision…" />
+          </div>
+          <button id="btn-ht-csv" class="btn btn-primary" type="button">Download CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table id="ht-results-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Research Question</th>
+                <th>Test</th>
+                <th class="num">Statistic</th>
+                <th class="num">P-value</th>
+                <th class="num">FDR q-value</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="error-container"></div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      CrimeScopeUI.mountSidebar("hypothesis");
+      try {
+        const data = await CrimeScopeAPI.loadJson("hypothesis_tests");
+        const s = data.summary;
+        const tests = data.tests || [];
+
+        // Section A KPIs
+        document.getElementById("ht-summary-kpis").innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">Total Hypotheses Tested</div>
+            <div class="kpi-value">${s.total_hypotheses_tested}</div>
+            <div class="kpi-note">${s.unavailable_tests} blocked on missing boundary data</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Null Hypotheses Rejected</div>
+            <div class="kpi-value" style="color:var(--ok);">${s.null_hypotheses_rejected}</div>
+            <div class="kpi-note">Statistically significant at α = ${s.alpha}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Failed to Reject H₀</div>
+            <div class="kpi-value">${s.failed_to_reject_h0}</div>
+            <div class="kpi-note">No significant evidence against H₀</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Significant After FDR</div>
+            <div class="kpi-value" style="color:var(--accent);">${s.significant_after_fdr}</div>
+            <div class="kpi-note">${CrimeScopeAPI.escapeHtml(s.fdr_method)} correction</div>
+          </div>
+        `;
+
+        // Section B — Expandable 17-field cards
+        function badgeClass(dec) {
+          if (dec === "Reject H₀") return "badge-reject";
+          if (dec === "Fail to reject H₀") return "badge-fail";
+          return "badge-warn";
+        }
+
+        const cardsEl = document.getElementById("ht-cards");
+        cardsEl.innerHTML = tests.map((t, idx) => {
+          const rows = [
+            ["Statistical test", t.statistical_test],
+            ["Variables", t.variables],
+            ["Data scope", t.data_scope],
+            ["Sample size (n)", t.sample_size ? CrimeScopeAPI.fmtNum(t.sample_size) : "—"],
+            ["Significance level (α)", t.alpha],
+            ["Test statistic", t.test_statistic != null ? `${t.test_statistic_label} = ${CrimeScopeAPI.fmtNum(t.test_statistic, 4)}` : "—"],
+            ["Degrees of freedom", t.degrees_of_freedom != null ? t.degrees_of_freedom : "Not applicable"],
+            ["Critical value", t.critical_value != null ? t.critical_value : "Not applicable"],
+            ["P-value", CrimeScopeAPI.fmtP(t.p_value)],
+            ["FDR-adjusted p (q)", CrimeScopeAPI.fmtP(t.fdr_p_value)],
+            ["95% Confidence Interval", t.ci_95 != null ? t.ci_95 : "Not applicable"],
+            ["Effect size", t.effect_size != null ? t.effect_size : "Not applicable"],
+          ];
+          if (t.secondary_statistic) {
+            rows.push(["Additional check", t.secondary_statistic]);
+          }
+          const extraPairs = t.all_pairs ? `
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead><tr><th>Category Pair</th><th class="num">n</th><th class="num">Spearman ρ</th><th class="num">Pearson r (log1p)</th><th>95% CI</th><th class="num">P-value</th><th class="num">FDR q</th></tr></thead>
+                <tbody>
+                  ${t.all_pairs.map(p => `<tr>
+                    <td>${CrimeScopeAPI.escapeHtml(p.pair)}</td>
+                    <td class="num">${p.n}</td>
+                    <td class="num">${p.spearman_rho.toFixed(4)}</td>
+                    <td class="num">${p.pearson_log1p_r.toFixed(4)}</td>
+                    <td>${CrimeScopeAPI.escapeHtml(p.ci_95)}</td>
+                    <td class="num">${CrimeScopeAPI.fmtP(p.p_value)}</td>
+                    <td class="num">${CrimeScopeAPI.fmtP(p.fdr_p_value)}</td>
+                  </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>` : "";
+
+          return `
+            <details class="ht-card" ${idx === 0 ? "open" : ""}>
+              <summary class="ht-summary">
+                <div class="ht-summary-left">
+                  <span class="ht-id">${CrimeScopeAPI.escapeHtml(t.id)}</span>
+                  <span class="ht-title">${CrimeScopeAPI.escapeHtml(t.title)}</span>
+                  <span class="ht-meta">${CrimeScopeAPI.escapeHtml(t.statistical_test)} · n = ${t.sample_size ? CrimeScopeAPI.fmtNum(t.sample_size) : "0"} · p = ${CrimeScopeAPI.fmtP(t.p_value)}</span>
+                </div>
+                <span class="badge ${badgeClass(t.decision)}">${CrimeScopeAPI.escapeHtml(t.decision)}</span>
+              </summary>
+              <div class="ht-body">
+                <div class="ht-section-grid">
+                  <div class="ht-box"><strong>Research Question</strong>${CrimeScopeAPI.escapeHtml(t.research_question)}</div>
+                  <div class="ht-box"><strong>Assumptions &amp; Diagnostics</strong>${CrimeScopeAPI.escapeHtml(t.assumptions)}</div>
+                  <div class="ht-box"><strong>Null Hypothesis (H₀)</strong>${CrimeScopeAPI.escapeHtml(t.h0)}</div>
+                  <div class="ht-box"><strong>Alternative Hypothesis (H₁)</strong>${CrimeScopeAPI.escapeHtml(t.h1)}</div>
+                </div>
+                <div class="table-wrap" style="margin-top:12px;">
+                  <table>
+                    <thead><tr><th style="width:220px;">Field</th><th>Result</th></tr></thead>
+                    <tbody>
+                      ${rows.map(([k, v]) => `<tr><td style="font-weight:600;color:var(--text-secondary);">${CrimeScopeAPI.escapeHtml(k)}</td><td>${CrimeScopeAPI.escapeHtml(v)}</td></tr>`).join("")}
+                    </tbody>
+                  </table>
+                </div>
+                ${extraPairs}
+                <div class="callout" style="margin-top:12px;">
+                  <strong>Decision: ${CrimeScopeAPI.escapeHtml(t.decision)}.</strong> ${CrimeScopeAPI.escapeHtml(t.interpretation)}
+                </div>
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        // Charts
+        const ht1 = tests.find(t => t.id === "HT-01");
+        if (ht1 && ht1.chart_data) {
+          const d = ht1.chart_data;
+          const traces = [];
+          for (let i = 0; i < d.labels.length; i++) {
+            traces.push({
+              x: ["2021 (IPC)", "2023 (IPC)"],
+              y: [d.y2021[i], d.y2023[i]],
+              type: "scatter",
+              mode: "lines+markers",
+              showlegend: false,
+              line: { color: "rgba(15, 118, 110, 0.28)", width: 1.3 },
+              marker: { color: ["#0f766e", "#2563eb"], size: 5 },
+              text: [d.labels[i], d.labels[i]],
+              hovertemplate: "%{text}<br>%{x}: %{y:,.0f} cases<extra></extra>",
+            });
+          }
+          Plotly.newPlot("chart-ht01", traces, CrimeScopeUI.mergeLayout({
+            height: 350,
+            yaxis: { title: "Recorded IPC Cases" },
+            margin: { t: 16, r: 20, b: 44, l: 70 },
+          }), { responsive: true });
+        }
+
+        const ht2 = tests.find(t => t.id === "HT-02");
+        if (ht2 && ht2.chart_data) {
+          const d = ht2.chart_data;
+          const traces = d.groups.map((g, i) => ({
+            name: g,
+            y: d.values[i],
+            type: "box",
+            boxmean: true,
+            marker: { color: CrimeScopeUI.CLUSTER_PALETTE[i % CrimeScopeUI.CLUSTER_PALETTE.length] },
+          }));
+          Plotly.newPlot("chart-ht02", traces, CrimeScopeUI.mergeLayout({
+            height: 350,
+            showlegend: false,
+            yaxis: { title: d.y_axis_label },
+          }), { responsive: true });
+        }
+
+        const ht3 = tests.find(t => t.id === "HT-03");
+        if (ht3 && ht3.chart_data) {
+          const d = ht3.chart_data;
+          Plotly.newPlot("chart-ht03", [{
+            x: d.x,
+            y: d.y,
+            type: "scattergl",
+            mode: "markers",
+            text: d.labels,
+            hovertemplate: "%{text}<br>x=%{x:.2f}, y=%{y:.2f}<extra></extra>",
+            marker: { size: 6, color: "#0f766e", opacity: 0.65 },
+          }], CrimeScopeUI.mergeLayout({
+            height: 350,
+            xaxis: { title: d.x_label },
+            yaxis: { title: d.y_label },
+          }), { responsive: true });
+        }
+
+        const ht4 = tests.find(t => t.id === "HT-04");
+        if (ht4 && ht4.chart_data) {
+          const d = ht4.chart_data;
+          const traces = d.groups.map((g, i) => ({
+            name: g,
+            y: d.values[i],
+            type: "box",
+            marker: { color: CrimeScopeUI.CLUSTER_PALETTE[i % CrimeScopeUI.CLUSTER_PALETTE.length] },
+          }));
+          Plotly.newPlot("chart-ht04", traces, CrimeScopeUI.mergeLayout({
+            height: 350,
+            showlegend: false,
+            xaxis: { tickangle: -28 },
+            yaxis: { title: d.y_axis_label },
+            margin: { t: 16, r: 20, b: 86, l: 64 },
+          }), { responsive: true });
+        }
+
+        const ht5 = tests.find(t => t.id === "HT-05");
+        if (ht5 && ht5.p_value === null) {
+          const mn = document.getElementById("moran-note");
+          mn.style.display = "block";
+          mn.innerHTML = `<strong>Moran's I Scatterplot (HT-05):</strong> ${CrimeScopeAPI.escapeHtml(ht5.interpretation)}`;
+        }
+
+        // Results table (searchable + downloadable)
+        const tbody = document.querySelector("#ht-results-table tbody");
+        const searchInp = document.getElementById("ht-search");
+        function renderTable() {
+          const q = searchInp.value.trim().toLowerCase();
+          const filtered = tests.filter(t =>
+            !q || `${t.id} ${t.title} ${t.statistical_test} ${t.decision}`.toLowerCase().includes(q)
+          );
+          tbody.innerHTML = filtered.map(t => `
+            <tr>
+              <td style="font-family:var(--mono);font-weight:700;color:var(--accent);">${CrimeScopeAPI.escapeHtml(t.id)}</td>
+              <td>${CrimeScopeAPI.escapeHtml(t.title)}</td>
+              <td>${CrimeScopeAPI.escapeHtml(t.statistical_test)}</td>
+              <td class="num">${t.test_statistic != null ? CrimeScopeAPI.fmtNum(t.test_statistic, 4) : "—"}</td>
+              <td class="num">${CrimeScopeAPI.fmtP(t.p_value)}</td>
+              <td class="num">${CrimeScopeAPI.fmtP(t.fdr_p_value)}</td>
+              <td><span class="badge ${badgeClass(t.decision)}">${CrimeScopeAPI.escapeHtml(t.decision)}</span></td>
+            </tr>
+          `).join("");
+          return filtered;
+        }
+        renderTable();
+        searchInp.addEventListener("input", renderTable);
+        document.getElementById("btn-ht-csv").addEventListener("click", () => {
+          const rows = renderTable().map(t => ({
+            id: t.id,
+            research_question: t.title,
+            test: t.statistical_test,
+            sample_size: t.sample_size,
+            statistic: t.test_statistic,
+            p_value: t.p_value,
+            fdr_q_value: t.fdr_p_value,
+            decision: t.decision,
+          }));
+          CrimeScopeAPI.downloadCsv("crimescope_hypothesis_tests.csv", rows);
+        });
+      } catch (err) {
+        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

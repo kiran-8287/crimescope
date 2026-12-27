@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Missing Values &amp; Data Cleaning — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div class="page-eyebrow">Behind the Scenes · Data Quality</div>
+        <h1>Missing Values &amp; Cleaning</h1>
+        <p>Audit of blank cells, reporting-unit filtering, duplicate removal, constant and subtotal separation, and missingness mechanism tests across 2021–2024 IPC, BNS, and SLL tables.</p>
+      </header>
+
+      <div id="dq-kpis" class="grid grid-4"></div>
+
+      <section class="card section-spacer">
+        <h2>Missingness Mechanisms Reference</h2>
+        <div class="grid grid-3" id="mech-grid" style="margin-top:8px;"></div>
+        <div class="callout" id="imputation-policy" style="margin-top:12px;"></div>
+      </section>
+
+      <section class="card section-spacer">
+        <h2>Dataset-Level Missingness &amp; Feature Audit</h2>
+        <div class="table-wrap">
+          <table id="ds-audit-table">
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Family</th>
+                <th class="num">Raw Rows</th>
+                <th class="num">Admin Dist.</th>
+                <th class="num">Dups Removed</th>
+                <th class="num">Total Cols</th>
+                <th class="num">Leaf Cols</th>
+                <th class="num">Const Cols</th>
+                <th class="num">Missing %</th>
+                <th>Likely Mechanism</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section-spacer">
+        <h2>Missingness % by Dataset</h2>
+        <div id="plot-miss-pct" class="plot-box"></div>
+      </section>
+
+      <section class="card section-spacer">
+        <h2>Top Features with Missing Values</h2>
+        <div class="card-sub">Blank cells are kept as explicit NaN during auditing — never silently converted to 0.</div>
+        <div class="table-wrap">
+          <table id="top-miss-table">
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Feature</th>
+                <th class="num">Missing Count</th>
+                <th class="num">Missing %</th>
+                <th>Handling</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="error-container"></div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      CrimeScopeUI.mountSidebar("quality");
+      try {
+        const m = await CrimeScopeAPI.loadJson("missingness_audit");
+        const ds = m.datasets || [];
+        const totalAdmin = ds.reduce((a, r) => a + r.admin_district_rows, 0);
+        const totalDups = ds.reduce((a, r) => a + r.duplicates_removed, 0);
+
+        document.getElementById("dq-kpis").innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">Total Cells Audited</div><div class="kpi-value">${CrimeScopeAPI.fmtNum(m.total_cells)}</div><div class="kpi-note">Across ${ds.length} dataset-years</div></div>
+          <div class="kpi-card"><div class="kpi-label">Missing Cells</div><div class="kpi-value">${CrimeScopeAPI.fmtNum(m.total_missing_cells)}</div><div class="kpi-note">${m.overall_missing_pct.toFixed(4)}% overall</div></div>
+          <div class="kpi-card"><div class="kpi-label">Admin District-Years</div><div class="kpi-value">${CrimeScopeAPI.fmtNum(totalAdmin)}</div><div class="kpi-note">Aggregates, GRP &amp; city units separated</div></div>
+          <div class="kpi-card"><div class="kpi-label">Duplicates Removed</div><div class="kpi-value">${CrimeScopeAPI.fmtNum(totalDups)}</div><div class="kpi-note">Exact (state, district) deduplication</div></div>
+        `;
+
+        document.getElementById("mech-grid").innerHTML = Object.entries(m.mechanism_definitions || {}).map(([k, v]) => `
+          <div class="ht-box"><strong>${k}</strong>${CrimeScopeAPI.escapeHtml(v)}</div>
+        `).join("");
+        document.getElementById("imputation-policy").innerHTML = `<strong>Policy:</strong> ${CrimeScopeAPI.escapeHtml(m.imputation_policy)}`;
+
+        document.querySelector("#ds-audit-table tbody").innerHTML = ds.map(r => `
+          <tr>
+            <td style="font-family:var(--mono);font-weight:600;">${r.dataset}</td>
+            <td><span class="badge badge-teal">${r.family}</span></td>
+            <td class="num">${CrimeScopeAPI.fmtNum(r.raw_rows)}</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(r.admin_district_rows)}</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(r.duplicates_removed)}</td>
+            <td class="num">${r.total_crime_features}</td>
+            <td class="num">${r.leaf_component_features}</td>
+            <td class="num">${r.constant_features}</td>
+            <td class="num">${r.missing_pct.toFixed(3)}%</td>
+            <td>${CrimeScopeAPI.escapeHtml(r.missingness_mechanism)}</td>
+          </tr>
+        `).join("");
+
+        Plotly.newPlot("plot-miss-pct", [{
+          x: ds.map(r => r.dataset),
+          y: ds.map(r => r.missing_pct),
+          type: "bar",
+          marker: { color: "#0f766e" },
+          text: ds.map(r => `${r.missing_pct.toFixed(3)}%`),
+          textposition: "outside",
+        }], CrimeScopeUI.mergeLayout({
+          height: 320,
+          yaxis: { title: "Missing Cells (%)" },
+        }), { responsive: true });
+
+        const topMiss = m.top_missing_features || [];
+        document.querySelector("#top-miss-table tbody").innerHTML = topMiss.length
+          ? topMiss.map(f => `
+              <tr>
+                <td style="font-family:var(--mono);">${f.dataset}</td>
+                <td>${CrimeScopeAPI.escapeHtml(f.feature)}</td>
+                <td class="num">${f.missing_count}</td>
+                <td class="num">${f.missing_pct.toFixed(2)}%</td>
+                <td>${CrimeScopeAPI.escapeHtml(f.handling)}</td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="5" class="muted" style="text-align:center;">No missing values detected in administrative district rows.</td></tr>`;
+      } catch (err) {
+        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

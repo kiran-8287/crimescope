@@ -1,63 +1,11 @@
-# Dependencies
-node_modules/
-.env
-dist/
-build/
-
 # Python
 .venv/
-venv/
-*.pyc
 __pycache__/
-*.egg-info/
-.eggs/
+*.pyc
 .pytest_cache/
 
-# Data
-data/raw/**/*
-!data/raw/README.md
-!data/raw/source_index.csv
-data/interim/
-data/processed/
-data/serving/releases/*
-!data/serving/releases/.gitkeep
-
-# Generated analysis output (regenerate via scripts)
-analysis/output/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-
-# OS
+# OS / Editor
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
-
-# Browser-verification Chrome profiles (regenerable caches, not evidence)
-data/verification/**/chrome-profile*/
-
-# Test-run debug logs (regenerable)
-*_output.txt
-vitest_*.txt
-/test-results/
-/playwright-report/
-
-# Ad-hoc debugging dumps and one-off scratch scripts (repository root)
-/browser_verify.js
-/test_api.js
-/check_chrome.ps1
-/check_chrome.py
-/compare_datasets.py
-/dash2024.json
-/qual2024.json
-/qualreport.json
-/rules.json
-/rules_default.json
-/export_canonical.csv
-
-# Stray nested lockfile (root package-lock.json is authoritative for the workspace)
-/backend/package-lock.json
+.vscode/
+.idea/

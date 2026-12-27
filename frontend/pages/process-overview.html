@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Behind the Scenes Overview — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div class="page-eyebrow">Behind the Scenes · Overview</div>
+        <h1>Analytical Pipeline Overview</h1>
+        <p>Summary of the NCRB 2021–2024 district datasets behind CrimeScope, covering data quality checks, outlier screening, log1p/PCA/t-SNE transformations, clustering, association rules, and hypothesis tests.</p>
+      </header>
+
+      <div id="kpi-row" class="grid grid-4"></div>
+
+      <div class="grid grid-2 section-spacer">
+        <section class="card">
+          <h2>Annual Recorded IPC / BNS Totals</h2>
+          <div class="card-sub">Administrative districts only. 2023 (IPC) and 2024 (BNS) are separated because the legal framework changed.</div>
+          <div id="plot-ipc-annual" class="plot-box"></div>
+        </section>
+        <section class="card">
+          <h2>Annual Recorded SLL Totals (2021–2024)</h2>
+          <div class="card-sub">Special &amp; Local Laws across administrative districts (consistent SLL family).</div>
+          <div id="plot-sll-annual" class="plot-box"></div>
+        </section>
+      </div>
+
+      <section class="card section-spacer">
+        <h2>Top 15 States/UTs by Recorded BNS Cases (2024)</h2>
+        <div class="card-sub">Recorded counts only — not adjusted for resident population.</div>
+        <div id="plot-states-2024" class="plot-box"></div>
+      </section>
+
+      <div class="callout section-spacer">
+        <strong>Interpretation Note:</strong> All metrics report NCRB <em>recorded</em> district crime counts — not crime prevalence, safety rankings, or population-adjusted rates. No missing value is silently replaced with zero.
+      </div>
+
+      <div id="error-container"></div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      CrimeScopeUI.mountSidebar("process-overview");
+      try {
+        const data = await CrimeScopeAPI.loadJson("overview");
+        const h = data.headline;
+        document.getElementById("kpi-row").innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">Missing Data Rate</div>
+            <div class="kpi-value">${CrimeScopeAPI.fmtNum(h.missing_pct, 2)}%</div>
+            <div class="kpi-note">Blank cells audited (never zero-filled)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">PCA PC1 + PC2 Variance</div>
+            <div class="kpi-value">${CrimeScopeAPI.fmtNum(h.pca_pc1_plus_pc2_pct, 2)}%</div>
+            <div class="kpi-note">${h.pca_k_for_80pct} PCs needed for 80% variance</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Best K-Means K</div>
+            <div class="kpi-value">k = ${h.selected_k}</div>
+            <div class="kpi-note">Silhouette ${CrimeScopeAPI.fmtNum(h.best_silhouette, 3)} (n_init=20)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Hypothesis Tests</div>
+            <div class="kpi-value">${h.hypotheses_rejected} / ${h.hypotheses_tested}</div>
+            <div class="kpi-note">Rejected H₀ at α = 0.05</div>
+          </div>
+        `;
+
+        const ipc = data.ipc_bns_annual;
+        Plotly.newPlot("plot-ipc-annual", [{
+          x: ipc.map(d => `${d.year} (${d.law_family})`),
+          y: ipc.map(d => d.total_cases),
+          type: "bar",
+          marker: { color: ipc.map(d => d.law_family === "BNS" ? "#9f2b1c" : "#0f5c54") },
+          text: ipc.map(d => `${CrimeScopeAPI.fmtNum(d.total_cases)} (${d.n_districts} dist.)`),
+          textposition: "outside",
+          cliponaxis: false,
+        }], CrimeScopeUI.mergeLayout({
+          yaxis: { title: "Recorded Cases" },
+          margin: { t: 28, r: 20, b: 48, l: 74 },
+        }), { responsive: true });
+
+        const sll = data.sll_annual;
+        Plotly.newPlot("plot-sll-annual", [{
+          x: sll.map(d => String(d.year)),
+          y: sll.map(d => d.total_cases),
+          type: "bar",
+          marker: { color: "#1e4b8a" },
+          text: sll.map(d => `${CrimeScopeAPI.fmtNum(d.total_cases)} (${d.n_districts} dist.)`),
+          textposition: "outside",
+          cliponaxis: false,
+        }], CrimeScopeUI.mergeLayout({
+          yaxis: { title: "Recorded SLL Cases" },
+          margin: { t: 28, r: 20, b: 48, l: 74 },
+        }), { responsive: true });
+
+        const topSt = data.state_summary_2024.slice(0, 15).reverse();
+        Plotly.newPlot("plot-states-2024", [{
+          y: topSt.map(s => s.state),
+          x: topSt.map(s => s.total_cases),
+          type: "bar",
+          orientation: "h",
+          marker: { color: "#0f5c54" },
+          hovertemplate: "%{y}<br>Cases: %{x:,.0f}<extra></extra>",
+        }], CrimeScopeUI.mergeLayout({
+          height: 460,
+          margin: { t: 18, r: 30, b: 46, l: 160 },
+          xaxis: { title: "Total Recorded BNS Cases (2024)" },
+        }), { responsive: true });
+      } catch (err) {
+        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

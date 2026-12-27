@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rankings &amp; State Leaderboards — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div class="page-eyebrow">Explore · National Rankings</div>
+        <h1>Rankings &amp; States</h1>
+        <p>Sort all 860 administrative districts by recorded volume or 2021–2023 IPC change. Select any row to jump directly to that district on the map.</p>
+      </header>
+
+      <div class="callout callout-warn">
+        <strong>Note:</strong> Recorded case totals are <em>not</em> adjusted for population. 2023 (IPC) and 2024 (BNS) use different legal codes and are never combined into a single change percentage.
+      </div>
+
+      <section class="card section-spacer">
+        <div class="controls">
+          <div class="control-field" style="flex:1;min-width:200px;">
+            <label for="rank-search">Search district or state</label>
+            <input id="rank-search" type="search" placeholder="Filter districts…" />
+          </div>
+          <div class="control-field">
+            <label for="rank-sort">Sort by</label>
+            <select id="rank-sort">
+              <option value="bns_desc">Highest BNS 2024 Total</option>
+              <option value="bns_asc">Lowest BNS 2024 Total</option>
+              <option value="rise_desc">Biggest Rise (IPC 2021–23 %)</option>
+              <option value="drop_asc">Biggest Drop (IPC 2021–23 %)</option>
+              <option value="sll_desc">Highest SLL 2024 Total</option>
+            </select>
+          </div>
+          <div class="control-field">
+            <label for="rank-state">State / UT</label>
+            <select id="rank-state"><option value="ALL">All states / UTs</option></select>
+          </div>
+          <button id="btn-rank-csv" class="btn btn-primary" type="button">Download CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table id="rank-table">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>District</th>
+                <th>State / UT</th>
+                <th class="num">BNS 2024</th>
+                <th class="num">SLL 2024</th>
+                <th class="num">IPC 2021–23 %</th>
+                <th>Trend</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="error-container"></div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      CrimeScopeUI.mountSidebar("trends");
+      try {
+        const res = await fetch("../../analysis/output/explorer/index.json", { cache: "no-store" });
+        const data = await res.json();
+        const dists = data.districts || [];
+        const selState = document.getElementById("rank-state");
+        const selSort = document.getElementById("rank-sort");
+        const inpSearch = document.getElementById("rank-search");
+
+        selState.innerHTML += data.states.map(s => `<option value="${s.state_slug}">${CrimeScopeAPI.escapeHtml(s.state)}</option>`).join("");
+
+        const badgeHtml = (d) => {
+          if (d.trend_badge === "Rising") return `<span class="badge badge-rising">Rising</span>`;
+          if (d.trend_badge === "Falling") return `<span class="badge badge-falling">Falling</span>`;
+          if (d.trend_badge === "Stable") return `<span class="badge badge-stable">Stable</span>`;
+          return `<span class="badge badge-fail">New</span>`;
+        };
+
+        const render = () => {
+          const q = inpSearch.value.trim().toLowerCase();
+          const st = selState.value;
+          const sort = selSort.value;
+          let rows = dists.filter(d => {
+            if (st !== "ALL" && d.state_slug !== st) return false;
+            if (q && !`${d.district} ${d.state}`.toLowerCase().includes(q)) return false;
+            return true;
+          });
+          if (sort === "bns_desc") rows.sort((a, b) => b.bns_2024 - a.bns_2024);
+          else if (sort === "bns_asc") rows.sort((a, b) => a.bns_2024 - b.bns_2024);
+          else if (sort === "sll_desc") rows.sort((a, b) => b.sll_2024 - a.sll_2024);
+          else if (sort === "rise_desc") rows = rows.filter(d => d.change_21_23_pct != null).sort((a, b) => b.change_21_23_pct - a.change_21_23_pct);
+          else if (sort === "drop_asc") rows = rows.filter(d => d.change_21_23_pct != null).sort((a, b) => a.change_21_23_pct - b.change_21_23_pct);
+
+          document.querySelector("#rank-table tbody").innerHTML = rows.slice(0, 120).map((d, i) => `
+            <tr>
+              <td class="num">${i + 1}</td>
+              <td style="font-weight:600;">${CrimeScopeAPI.escapeHtml(d.district)}</td>
+              <td>${CrimeScopeAPI.escapeHtml(d.state)}</td>
+              <td class="num">${CrimeScopeAPI.fmtNum(d.bns_2024)}</td>
+              <td class="num">${CrimeScopeAPI.fmtNum(d.sll_2024)}</td>
+              <td class="num">${d.change_21_23_pct != null ? `${d.change_21_23_pct > 0 ? "+" : ""}${d.change_21_23_pct}%` : "—"}</td>
+              <td>${badgeHtml(d)}</td>
+              <td><a class="btn" style="padding:3px 9px;font-size:12px;" href="../index.html#state=${d.state_slug}&district=${encodeURIComponent(d.geo_key)}">Open Map</a></td>
+            </tr>
+          `).join("");
+          return rows;
+        };
+
+        [inpSearch, selSort, selState].forEach(el => el.addEventListener("input", render));
+        document.getElementById("btn-rank-csv").addEventListener("click", () => {
+          CrimeScopeAPI.downloadCsv("crimescope_district_rankings.csv", render().map(d => ({
+            district: d.district, state: d.state, bns_2024: d.bns_2024, sll_2024: d.sll_2024,
+            ipc_2021: d.ipc_2021, ipc_2023: d.ipc_2023, change_21_23_pct: d.change_21_23_pct, trend: d.trend_badge,
+          })));
+        });
+        render();
+      } catch (err) {
+        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

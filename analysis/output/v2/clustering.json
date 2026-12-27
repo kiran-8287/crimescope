@@ -1,0 +1,6393 @@
+{
+  "algorithm": "K-Means (scikit-learn, n_init=20, random_state=42) on log1p + StandardScaler features",
+  "k_range_evaluated": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "selected_k": 2,
+  "selection_reason": "k=2 maximizes Silhouette Score (0.1065) among non-degenerate solutions (min cluster size \u2265 15 districts). Note: K-Means groups descriptive crime profiles and does NOT measure safety or risk.",
+  "metrics_by_k": [
+    {
+      "k": 2,
+      "inertia": 100143.622161,
+      "silhouette": 0.10645,
+      "davies_bouldin": 2.467068,
+      "calinski_harabasz": 107.236506,
+      "cluster_sizes": [
+        500,
+        360
+      ],
+      "min_cluster_size": 360
+    },
+    {
+      "k": 3,
+      "inertia": 94734.079105,
+      "silhouette": 0.068822,
+      "davies_bouldin": 3.002904,
+      "calinski_harabasz": 81.082301,
+      "cluster_sizes": [
+        196,
+        192,
+        472
+      ],
+      "min_cluster_size": 192
+    },
+    {
+      "k": 4,
+      "inertia": 92202.793126,
+      "silhouette": 0.074166,
+      "davies_bouldin": 2.910399,
+      "calinski_harabasz": 63.307443,
+      "cluster_sizes": [
+        68,
+        188,
+        180,
+        424
+      ],
+      "min_cluster_size": 68
+    },
+    {
+      "k": 5,
+      "inertia": 90086.903702,
+      "silhouette": 0.082492,
+      "davies_bouldin": 2.60184,
+      "calinski_harabasz": 53.559387,
+      "cluster_sizes": [
+        40,
+        188,
+        420,
+        30,
+        182
+      ],
+      "min_cluster_size": 30
+    },
+    {
+      "k": 6,
+      "inertia": 88028.069792,
+      "silhouette": 0.079305,
+      "davies_bouldin": 2.85877,
+      "calinski_harabasz": 47.793092,
+      "cluster_sizes": [
+        111,
+        39,
+        30,
+        355,
+        145,
+        180
+      ],
+      "min_cluster_size": 30
+    },
+    {
+      "k": 7,
+      "inertia": 86097.333354,
+      "silhouette": 0.078671,
+      "davies_bouldin": 2.892826,
+      "calinski_harabasz": 43.861124,
+      "cluster_sizes": [
+        315,
+        38,
+        30,
+        164,
+        25,
+        116,
+        172
+      ],
+      "min_cluster_size": 25
+    },
+    {
+      "k": 8,
+      "inertia": 84770.33839,
+      "silhouette": 0.087635,
+      "davies_bouldin": 2.697645,
+      "calinski_harabasz": 40.044316,
+      "cluster_sizes": [
+        115,
+        337,
+        181,
+        128,
+        30,
+        1,
+        38,
+        30
+      ],
+      "min_cluster_size": 1
+    },
+    {
+      "k": 9,
+      "inertia": 83904.383441,
+      "silhouette": 0.067127,
+      "davies_bouldin": 2.756143,
+      "calinski_harabasz": 36.456721,
+      "cluster_sizes": [
+        162,
+        264,
+        46,
+        26,
+        31,
+        53,
+        137,
+        1,
+        140
+      ],
+      "min_cluster_size": 1
+    },
+    {
+      "k": 10,
+      "inertia": 82577.77862,
+      "silhouette": 0.076583,
+      "davies_bouldin": 2.843834,
+      "calinski_harabasz": 34.405124,
+      "cluster_sizes": [
+        166,
+        160,
+        38,
+        32,
+        67,
+        29,
+        30,
+        77,
+        3,
+        258
+      ],
+      "min_cluster_size": 3
+    }
+  ],
+  "cluster_profiles": [
+    {
+      "cluster_id": "Cluster 1",
+      "size": 500,
+      "top_high_features": [
+        {
+          "feature": "b) Vehicle Theft (Section 305(b)BNS)",
+          "z": 0.571011
+        },
+        {
+          "feature": "Cruelty by Husband or Relatives (Section\u2026",
+          "z": 0.569478
+        },
+        {
+          "feature": "Attempt to commit Murder (Section 109 BNS\u2026",
+          "z": 0.560936
+        },
+        {
+          "feature": "Robbery (Section 309 (4), 309(6), 311 BNS\u2026",
+          "z": 0.560293
+        },
+        {
+          "feature": "a) Murder (Section 103 (1) BNS/Section 30\u2026",
+          "z": 0.552747
+        },
+        {
+          "feature": "g) Other Thefts (Section 303(2)/305/307 B\u2026",
+          "z": 0.552694
+        }
+      ],
+      "top_low_features": [
+        {
+          "feature": "b) Counterfeiting Government Stamp (Secti\u2026",
+          "z": -0.047087
+        },
+        {
+          "feature": "c) Murder by life Convict (Section 104 BN\u2026",
+          "z": -0.021433
+        },
+        {
+          "feature": "Terrorist act (Section 113 BNS)",
+          "z": -0.008451
+        },
+        {
+          "feature": "ii) Boys upto 18 yrs",
+          "z": -0.006759
+        }
+      ]
+    },
+    {
+      "cluster_id": "Cluster 2",
+      "size": 360,
+      "top_high_features": [
+        {
+          "feature": "b) Counterfeiting Government Stamp (Secti\u2026",
+          "z": 0.065399
+        },
+        {
+          "feature": "c) Murder by life Convict (Section 104 BN\u2026",
+          "z": 0.029768
+        },
+        {
+          "feature": "Terrorist act (Section 113 BNS)",
+          "z": 0.011737
+        },
+        {
+          "feature": "ii) Boys upto 18 yrs",
+          "z": 0.009388
+        },
+        {
+          "feature": "c) Sectarian (Riots between Sects of same\u2026",
+          "z": -0.001863
+        },
+        {
+          "feature": "b) Other offences against State (Section\u2026",
+          "z": -0.00339
+        }
+      ],
+      "top_low_features": [
+        {
+          "feature": "b) Vehicle Theft (Section 305(b)BNS)",
+          "z": -0.793071
+        },
+        {
+          "feature": "Cruelty by Husband or Relatives (Section\u2026",
+          "z": -0.790942
+        },
+        {
+          "feature": "Attempt to commit Murder (Section 109 BNS\u2026",
+          "z": -0.779077
+        },
+        {
+          "feature": "Robbery (Section 309 (4), 309(6), 311 BNS\u2026",
+          "z": -0.778185
+        }
+      ]
+    }
+  ],
+  "ward_hierarchical": {
+    "method": "scipy.cluster.hierarchy.linkage(method='ward') \u2014 true \u0394SSE increase (fixed bug from legacy code)",
+    "n_clusters_cut": 2,
+    "silhouette": 0.064918,
+    "cluster_sizes": [
+      216,
+      644
+    ],
+    "top_merge_distances": [
+      {
+        "step": 859,
+        "distance": 151.307512,
+        "clusters_after": 1
+      },
+      {
+        "step": 858,
+        "distance": 84.709742,
+        "clusters_after": 2
+      },
+      {
+        "step": 857,
+        "distance": 72.757767,
+        "clusters_after": 3
+      },
+      {
+        "step": 856,
+        "distance": 64.971318,
+        "clusters_after": 4
+      },
+      {
+        "step": 855,
+        "distance": 63.58922,
+        "clusters_after": 5
+      },
+      {
+        "step": 854,
+        "distance": 58.864177,
+        "clusters_after": 6
+      },
+      {
+        "step": 853,
+        "distance": 58.727082,
+        "clusters_after": 7
+      },
+      {
+        "step": 852,
+        "distance": 54.566236,
+        "clusters_after": 8
+      },
+      {
+        "step": 851,
+        "distance": 50.508388,
+        "clusters_after": 9
+      },
+      {
+        "step": 850,
+        "distance": 49.323767,
+        "clusters_after": 10
+      },
+      {
+        "step": 849,
+        "distance": 48.940955,
+        "clusters_after": 11
+      },
+      {
+        "step": 848,
+        "distance": 46.715306,
+        "clusters_after": 12
+      },
+      {
+        "step": 847,
+        "distance": 46.13818,
+        "clusters_after": 13
+      },
+      {
+        "step": 846,
+        "distance": 45.198829,
+        "clusters_after": 14
+      },
+      {
+        "step": 845,
+        "distance": 44.962476,
+        "clusters_after": 15
+      },
+      {
+        "step": 844,
+        "distance": 44.280542,
+        "clusters_after": 16
+      },
+      {
+        "step": 843,
+        "distance": 44.267213,
+        "clusters_after": 17
+      },
+      {
+        "step": 842,
+        "distance": 43.924836,
+        "clusters_after": 18
+      },
+      {
+        "step": 841,
+        "distance": 43.215895,
+        "clusters_after": 19
+      },
+      {
+        "step": 840,
+        "distance": 42.590869,
+        "clusters_after": 20
+      }
+    ]
+  },
+  "assignments": [
+    {
+      "observation_id": "BNS-2024-68d16a5e61",
+      "district_name": "Nicobar",
+      "state": "A&N Islands",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1054503b04",
+      "district_name": "North & Middle Andaman",
+      "state": "A&N Islands",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-274794f785",
+      "district_name": "South Andaman",
+      "state": "A&N Islands",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-28f575c267",
+      "district_name": "Alluri Sitharama Raju",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0bb11b25a3",
+      "district_name": "Anakapalli",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-723483fe76",
+      "district_name": "Anantapuramu",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-340a3788bf",
+      "district_name": "Annamayya",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-17a6d4af0a",
+      "district_name": "Bapatla",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c06d9ab013",
+      "district_name": "Chittoor",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-858350ba44",
+      "district_name": "Dr BR Ambedkar Konaseema",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-755c7034fc",
+      "district_name": "East Godavari",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ee4fa091e8",
+      "district_name": "Eluru",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8b4ab31cad",
+      "district_name": "Guntur",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-801b546b7a",
+      "district_name": "Kakinada",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-82aa751c92",
+      "district_name": "Krishna",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2b74b4233f",
+      "district_name": "Kurnool",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d61ce1e239",
+      "district_name": "NTR",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8f054fb24b",
+      "district_name": "Nandyal",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-902b185cd6",
+      "district_name": "Palnadu",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-78496df3d9",
+      "district_name": "Parvathipuram Manyam",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cabe92091e",
+      "district_name": "Prakasam",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1d23a4c39e",
+      "district_name": "Sri Potti Sriramulu Nellore",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2829aa540e",
+      "district_name": "Sri Sathya Sai",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0877e6b043",
+      "district_name": "Srikakulam",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-aa5d4be9fd",
+      "district_name": "Tirupati",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0a541617e2",
+      "district_name": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e982ec58ba",
+      "district_name": "Vizianagaram",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1dc443449f",
+      "district_name": "West Godavari",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1a7ea9c9d9",
+      "district_name": "YSR",
+      "state": "Andhra Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-af7599128f",
+      "district_name": "Anjaw",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-6363fcb049",
+      "district_name": "Changlang",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-f300a4b378",
+      "district_name": "Dibang Valley",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-c14e15df80",
+      "district_name": "Kameng East",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-c90bdb36a6",
+      "district_name": "Kameng West",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-dd7ab5edb4",
+      "district_name": "Kamle",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ad4c7f4734",
+      "district_name": "Kra Dadi",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-c1f55b5c4b",
+      "district_name": "Kurung Kumey",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-23c582a908",
+      "district_name": "Leparada",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-7d01b9bb98",
+      "district_name": "Lohit",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-173cb89207",
+      "district_name": "Longding",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-689250eaa5",
+      "district_name": "Lower Dibang Valley",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-4105fd4444",
+      "district_name": "Lower Siang",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-f797bc9d45",
+      "district_name": "Namsai",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-e5122d05c5",
+      "district_name": "Pakkessang",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-df55b70fb5",
+      "district_name": "Papum Pare Rural",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-d440f0e6fa",
+      "district_name": "Shiyomi",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ccf633e9f9",
+      "district_name": "Siang",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-043591dbeb",
+      "district_name": "Siang East",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-0d5d899880",
+      "district_name": "Siang Upper",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-6b256519e4",
+      "district_name": "Siang West",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-8952ea5827",
+      "district_name": "Subansiri Lower",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-a536a9feba",
+      "district_name": "Subansiri Upper",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-130b9a9327",
+      "district_name": "Tawang",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-29b7bc59bc",
+      "district_name": "Tirap",
+      "state": "Arunachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-046a5077d8",
+      "district_name": "BIEO",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-302f47ddb9",
+      "district_name": "Bajali",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b457dd1456",
+      "district_name": "Baksa",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1fb99d6569",
+      "district_name": "Barpeta",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-83f510b39f",
+      "district_name": "Biswanath",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-50fb606791",
+      "district_name": "Bongaigaon",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-60e7aec38a",
+      "district_name": "Cachar",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a565a1488b",
+      "district_name": "Charaideo",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9dbe48d16b",
+      "district_name": "Chirang",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-f7b15b187e",
+      "district_name": "Darrang",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-23d814ad4c",
+      "district_name": "Dhemaji",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-9c011d88b9",
+      "district_name": "Dhubri",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-7459e49fd6",
+      "district_name": "Dibrugarh",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8d5f1e3e7d",
+      "district_name": "Dima Hasao",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-84a53d7b89",
+      "district_name": "Goalpara",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-77c39ec260",
+      "district_name": "Golaghat",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-f7a7720d9d",
+      "district_name": "Hailakandi",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d439a8a946",
+      "district_name": "Hamren",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-fc2935dfe8",
+      "district_name": "Hojai",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7d86546c97",
+      "district_name": "Jorhat",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-705556efb1",
+      "district_name": "Kamrup",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7d2e39e117",
+      "district_name": "Karbi Anglong",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d6d8363559",
+      "district_name": "Karimganj",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2e325c63ef",
+      "district_name": "Kokrajhar",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-00ce709966",
+      "district_name": "Lakhimpur",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6e40ef7c55",
+      "district_name": "Majuli",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-631a1fb9f8",
+      "district_name": "Morigaon",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d227b7372b",
+      "district_name": "Nagaon",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ebe82ed410",
+      "district_name": "Nalbari",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a1b8552515",
+      "district_name": "RPO",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-fb795153c4",
+      "district_name": "SOU",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-902c5733d1",
+      "district_name": "Sadia",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-d1626176de",
+      "district_name": "Sibsagar",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b30942fa86",
+      "district_name": "Sonitpur",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ef2f2e3d56",
+      "district_name": "South Salmara",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-57917d9b88",
+      "district_name": "Tamulpur",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-5a64f95bd6",
+      "district_name": "Tinsukia",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8a42039db4",
+      "district_name": "Udalguri",
+      "state": "Assam",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-626fade898",
+      "district_name": "Anti Terrorist Squad",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-f272be2a32",
+      "district_name": "Araria",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e82fb46d7e",
+      "district_name": "Arwal",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-fb1bbcb0c1",
+      "district_name": "Aurangabad",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-89d2a21c77",
+      "district_name": "Bagaha",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0643f95f39",
+      "district_name": "Banka",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6c29de841f",
+      "district_name": "Begusarai",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-dca9b1a381",
+      "district_name": "Bettiah",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a40ec46fba",
+      "district_name": "Bhagalpur",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3eb53ac999",
+      "district_name": "Bhojpur",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-becdd721b0",
+      "district_name": "Buxar",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-007030be2f",
+      "district_name": "Darbhanga",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3f35f48d58",
+      "district_name": "Economic Offences Unit",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ce0011e634",
+      "district_name": "Gaya",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0ae19aca7b",
+      "district_name": "Gopalganj",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6cb942691f",
+      "district_name": "Jamui",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0e1864301a",
+      "district_name": "Jehanabad",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-64b4cff47a",
+      "district_name": "Kaimur(Bhabhua)",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8233af4a87",
+      "district_name": "Katihar",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f0b831de25",
+      "district_name": "Khagaria",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6a47023121",
+      "district_name": "Kishanganj",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9349171291",
+      "district_name": "Lakhisarai",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a3913f5861",
+      "district_name": "Madhepura",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9e68f90090",
+      "district_name": "Madhubani",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b4e8f62eac",
+      "district_name": "Motihari",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-91a8edc861",
+      "district_name": "Munger",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-261ad0ea9d",
+      "district_name": "Muzaffarpur",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-110960c736",
+      "district_name": "Nalanda",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9935370715",
+      "district_name": "Naugachia",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f9b026b1ee",
+      "district_name": "Nawadah",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f3a9870eb0",
+      "district_name": "Patna",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2a34b429bd",
+      "district_name": "Purnea",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-34c6c107c7",
+      "district_name": "Rohtas",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f95197b287",
+      "district_name": "Saharsa",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1c4089a06f",
+      "district_name": "Samastipur",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3dd7211f66",
+      "district_name": "Saran",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1fd632f45f",
+      "district_name": "Sheikhpura",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c7b41272f1",
+      "district_name": "Sheohar",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-74e82a9393",
+      "district_name": "Sitamarhi",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4d9426a0e9",
+      "district_name": "Siwan",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ae6b08cfb9",
+      "district_name": "Supaul",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9e800dd3eb",
+      "district_name": "Vaishali",
+      "state": "Bihar",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-35cd9b0042",
+      "district_name": "Chandigarh",
+      "state": "Chandigarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6f4fec253d",
+      "district_name": "Balod",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-4f09816a97",
+      "district_name": "Balodbazar",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9f02e68b1c",
+      "district_name": "Balrampur",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f3fc17e989",
+      "district_name": "Bemetra",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c559b8a09b",
+      "district_name": "Bilaspur",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-773673aec5",
+      "district_name": "Bizapur",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-aa141fb477",
+      "district_name": "Dantewara",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-c479881a3b",
+      "district_name": "Dhamtari",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2b41056796",
+      "district_name": "Durg",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1a19f08abe",
+      "district_name": "Gariyaband",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-7764ef0734",
+      "district_name": "Gaurela-Pendra-Marwari",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-d59f664e7c",
+      "district_name": "Jagdalpur",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-8fb1cd36d0",
+      "district_name": "Janjgir",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-fb83c15a51",
+      "district_name": "Jashpur",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-63b081bb89",
+      "district_name": "Kabirdham",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0a6a202dd0",
+      "district_name": "Kanker",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-57ff23c4b5",
+      "district_name": "Khairagarh - Chhuikhadan-Gandai",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-9f568d9781",
+      "district_name": "Kondagaon",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7feb0b382b",
+      "district_name": "Korba",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-02c8d25a63",
+      "district_name": "Koriya",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-7d8b99d9db",
+      "district_name": "Mahasamund",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-39ed0d3083",
+      "district_name": "Manendragarh-Chirmiri-Bharatpur",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-a34243c33d",
+      "district_name": "Mohla-Manpur-Ambagarh Chouki",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1b1483268a",
+      "district_name": "Mungali",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-793ffc87d3",
+      "district_name": "Narayanpur",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-bcb5015de6",
+      "district_name": "Raigarh",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-033875ca7a",
+      "district_name": "Raipur",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b52c3de607",
+      "district_name": "Rajnandgaon",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3576eb4634",
+      "district_name": "Sakti",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-dfc4f3ed8b",
+      "district_name": "Sarangarh-Bilaigarh",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-e7e8e9536a",
+      "district_name": "Sarguja",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-29a2e8db39",
+      "district_name": "Sukma",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-c2f601c0a5",
+      "district_name": "Surajpur",
+      "state": "Chhattisgarh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-06a7eea698",
+      "district_name": "D&N Haveli",
+      "state": "D&N Haveli and Daman & Diu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-3e57d5edc7",
+      "district_name": "Daman",
+      "state": "D&N Haveli and Daman & Diu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-fe883c3e9b",
+      "district_name": "Diu",
+      "state": "D&N Haveli and Daman & Diu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-3f58be461f",
+      "district_name": "Central",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-995bada0e0",
+      "district_name": "Dwarka",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f891c1137b",
+      "district_name": "East",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d49edf1a2f",
+      "district_name": "IGI Airport",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-17ef98f63b",
+      "district_name": "New Delhi",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8a514b0c82",
+      "district_name": "North",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a75a706342",
+      "district_name": "North-East",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0d32db3fbf",
+      "district_name": "North-West",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b66b14b210",
+      "district_name": "Outer",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b303503782",
+      "district_name": "Outer North",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-32bd491292",
+      "district_name": "Rohini",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7946a4771e",
+      "district_name": "SPUWAC",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-a5ddbe59c6",
+      "district_name": "Shahdara",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cf6c220c06",
+      "district_name": "South",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-66a7f8b5a6",
+      "district_name": "South-East",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9c871c8217",
+      "district_name": "South-West",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-18f9bb8424",
+      "district_name": "Spl Cell",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-5a15aad8d1",
+      "district_name": "West",
+      "state": "Delhi",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a605ba366e",
+      "district_name": "North Goa",
+      "state": "Goa",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-19d7b44f8e",
+      "district_name": "South Goa",
+      "state": "Goa",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3acf704d5a",
+      "district_name": "Ahmedabad Rural",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f5ed4ef4bc",
+      "district_name": "Amreli",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-bd3eed7e1b",
+      "district_name": "Anand",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ece6a5ec1c",
+      "district_name": "Arvalli",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-525559b6bb",
+      "district_name": "Banaskantha",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cf5b32045b",
+      "district_name": "Bharuch",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c6c60d8812",
+      "district_name": "Bhavnagar",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-095348718d",
+      "district_name": "Botad",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-942ec77be5",
+      "district_name": "Chhotaudepur",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c6eab2ab7f",
+      "district_name": "Dahod",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ef1c7cf0f0",
+      "district_name": "Dang",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-6b9911a7a5",
+      "district_name": "Devbhumi Dwarka",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9596f6e994",
+      "district_name": "Gandhinagar",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4d8cfdc9bf",
+      "district_name": "Gir Somnath",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-87dbb1dba4",
+      "district_name": "Jamnagar",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c32693fa57",
+      "district_name": "Junagadh",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-09814a6191",
+      "district_name": "Kachchh East(G)",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c8e05b3129",
+      "district_name": "Kachchh West(B)",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-db91cefdaf",
+      "district_name": "Kheda",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3231bda2c0",
+      "district_name": "Mahisagar",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a63527e79c",
+      "district_name": "Mehsana",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-63bd4a8041",
+      "district_name": "Morbi",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-58973917a7",
+      "district_name": "Narmada",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a6e20d71e3",
+      "district_name": "Navsari",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-44fb713e96",
+      "district_name": "Panchmahal",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-49b2668291",
+      "district_name": "Patan",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-453906cb0f",
+      "district_name": "Porbandar",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-df204b3954",
+      "district_name": "Rajkot Rural",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-698d5185c4",
+      "district_name": "Sabarkantha",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e347851363",
+      "district_name": "Surat Rural",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a248e634c3",
+      "district_name": "Surendranagar",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8c6d266c35",
+      "district_name": "Tapi",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a7b6beda20",
+      "district_name": "Vadodara Rural",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d6ce203f45",
+      "district_name": "Valsad",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0180adc4eb",
+      "district_name": "W Rly Ahmedabad",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0d3412ed56",
+      "district_name": "W Rly Vadodara",
+      "state": "Gujarat",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-22bae9892a",
+      "district_name": "Ambala",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6f10c1cd9d",
+      "district_name": "Bhiwani",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2d06e3ee5d",
+      "district_name": "Charkhi Dadri",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c62bfed46c",
+      "district_name": "Dabwali",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cfbda65984",
+      "district_name": "Faridabad",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4b36a8614d",
+      "district_name": "Fatehabad",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b738179228",
+      "district_name": "Gurugram",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cae5bc84db",
+      "district_name": "Hansi",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-553a8528e2",
+      "district_name": "Hissar",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-defd2b7e2d",
+      "district_name": "Irrigation & Power",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-d08291e82c",
+      "district_name": "Jhajjar",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2dbe8d1ca4",
+      "district_name": "Jind",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1089f4b8b8",
+      "district_name": "Kaithal",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3b50746bbe",
+      "district_name": "Karnal",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-42d990e968",
+      "district_name": "Kurukshetra",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-07c5f5e25d",
+      "district_name": "Mahendergarh",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-953197f701",
+      "district_name": "Nuh",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-bde72d4c03",
+      "district_name": "Palwal",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-077af55519",
+      "district_name": "Panchkula",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e5f7ede96b",
+      "district_name": "Panipat",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d5aeb82156",
+      "district_name": "Rewari",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a9bdda4a3b",
+      "district_name": "Rohtak",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-254222b76c",
+      "district_name": "Sirsa",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b0ad56edb4",
+      "district_name": "Sonipat",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6df5883bf4",
+      "district_name": "Yamunanagar",
+      "state": "Haryana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-62d8f101b5",
+      "district_name": "Baddi",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cdbf1a5810",
+      "district_name": "Bilaspur",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6651beab29",
+      "district_name": "Chamba",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1e0f9ef2bd",
+      "district_name": "Hamirpur",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-946009b838",
+      "district_name": "Kangra",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b7dc588dad",
+      "district_name": "Kinnaur",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-6ca942e2bd",
+      "district_name": "Kullu",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-adb252e234",
+      "district_name": "Lahaul & Spiti",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-de31eea302",
+      "district_name": "Mandi",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-493f0d5b74",
+      "district_name": "Nurpur",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6f329f7419",
+      "district_name": "Shimla",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-63d1d152f4",
+      "district_name": "Sirmaur",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f6d53b8bf1",
+      "district_name": "Solan",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c2856fff9e",
+      "district_name": "Una",
+      "state": "Himachal Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-dbd20cbcbe",
+      "district_name": "Anantnag",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-2a38f75720",
+      "district_name": "Anti Narcotic Task Force Jammu",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-9d4628b276",
+      "district_name": "Anti Narcotic Task Force Kashmir",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-6718b1e9c9",
+      "district_name": "Awantipora",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-f58f30d823",
+      "district_name": "Bandipora",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-304ce167b8",
+      "district_name": "Baramulla",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1442149395",
+      "district_name": "Budgam",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-15dbe299f8",
+      "district_name": "CICE Jammu",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-5f78d977a2",
+      "district_name": "CICE Kashmir",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-549aee1986",
+      "district_name": "Doda",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b287b7ff91",
+      "district_name": "Ganderbal",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4e1f844096",
+      "district_name": "Handwara",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-08643dd2d7",
+      "district_name": "Jammu",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-9d4c3a8b0a",
+      "district_name": "Kathua",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-563e77f63e",
+      "district_name": "Kishtwar",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-c269ebc37b",
+      "district_name": "Kulgam",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-aab8628bea",
+      "district_name": "Kupwara",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b866a1a559",
+      "district_name": "Poonch",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-708bdf7ad5",
+      "district_name": "Pulwama",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-5596018907",
+      "district_name": "Rajouri",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-5aec93e413",
+      "district_name": "Ramban",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-bc95807a0f",
+      "district_name": "Reasi",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1639125592",
+      "district_name": "Samba",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-acf56951b7",
+      "district_name": "Shopian",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-4a2f1adb97",
+      "district_name": "Sopore",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-77f2a1ecba",
+      "district_name": "Special Crime Wing Jammu",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-75caa88b5d",
+      "district_name": "Special Crime Wing Kashmir",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-35eeacad36",
+      "district_name": "Srinagar",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c04b1699c8",
+      "district_name": "Udhampur",
+      "state": "Jammu & Kashmir",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-610dc48c16",
+      "district_name": "Bokaro",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a99faed4c6",
+      "district_name": "Chaibasa",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c423cff409",
+      "district_name": "Chatra",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6af9ffa2f0",
+      "district_name": "Deoghar",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-463bc0aa94",
+      "district_name": "Dhanbad",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-69359e0d5f",
+      "district_name": "Dumka",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-748e498fb8",
+      "district_name": "Garhwa",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-59e956b34b",
+      "district_name": "Giridih",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7b475dafde",
+      "district_name": "Godda",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4bf5e74702",
+      "district_name": "Gumla",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-2284be4828",
+      "district_name": "Hazaribagh",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8c94440eb2",
+      "district_name": "Jamshedpur",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-24b5f6db62",
+      "district_name": "Jamtara",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-63511848c3",
+      "district_name": "Khunti",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1f217cecb8",
+      "district_name": "Koderma",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-5ef6e56791",
+      "district_name": "Latehar",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7db2d3d6fe",
+      "district_name": "Lohardagga",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-2668d8a493",
+      "district_name": "Pakur",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-73f77338aa",
+      "district_name": "Palamu",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e29e0dcdb9",
+      "district_name": "Ramgarh",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4d0bc63794",
+      "district_name": "Ranchi",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-121417dcc5",
+      "district_name": "Sahebganj",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-d005388fc1",
+      "district_name": "Saraikela",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-bd2c63b638",
+      "district_name": "Simdega",
+      "state": "Jharkhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ba944bbfd8",
+      "district_name": "Bagalkot",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6cb9590ba7",
+      "district_name": "Ballari",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-420f68656b",
+      "district_name": "Belagavi District",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-be81e1b071",
+      "district_name": "Bengaluru District",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-184e1d67bb",
+      "district_name": "Bidar",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9fde11ce8b",
+      "district_name": "Chamarajnagar",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-600ad93458",
+      "district_name": "Chikkaballapura",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c25c362f61",
+      "district_name": "Chikkamagaluru",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6fb03bfde4",
+      "district_name": "Chitradurga",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-361fc1b040",
+      "district_name": "Dakshina Kannada",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-59a85f86a1",
+      "district_name": "Davanagere",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-35994ba13e",
+      "district_name": "Dharwad",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c64f643e33",
+      "district_name": "Gadag",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2f7dfaa450",
+      "district_name": "Hassan",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a86ce0c3d9",
+      "district_name": "Haveri",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-98b4b705dd",
+      "district_name": "KGF",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2424359bdb",
+      "district_name": "KRailways",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ea20b711eb",
+      "district_name": "Kalaburgi",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cac637bb95",
+      "district_name": "Kodagu",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2e5a899ba6",
+      "district_name": "Kolar",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-356e171a21",
+      "district_name": "Koppal",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b416c860fe",
+      "district_name": "Mandya",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-71efce589e",
+      "district_name": "Mysuru District",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-75bb7f3a3d",
+      "district_name": "Raichur",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-574c080432",
+      "district_name": "Ramanagara",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-da23e1ac79",
+      "district_name": "Shimoga",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-892c3baaf7",
+      "district_name": "Tumakuru",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2a312caa3c",
+      "district_name": "Udupi",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-714d181d9d",
+      "district_name": "Uttara Kannada",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-37b27b9596",
+      "district_name": "Vijayanagara",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-164a44671e",
+      "district_name": "Vijayapura",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-23769075f2",
+      "district_name": "Yadgiri",
+      "state": "Karnataka",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-400da39e13",
+      "district_name": "Alapuzha",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1bd760af1d",
+      "district_name": "Ernakulam Commr",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a82317e971",
+      "district_name": "Ernakulam Rural",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-320342c644",
+      "district_name": "Idukki",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-fac34be4c2",
+      "district_name": "Kannur Rural",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9b42aaf6f8",
+      "district_name": "Kasargod",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-80fd3d8f8b",
+      "district_name": "Kollam Commr",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-5d9835457d",
+      "district_name": "Kollam Rural",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ba3867942f",
+      "district_name": "Kottayam",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a4a168f23d",
+      "district_name": "Kozhikode Commr",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-fd7b8d1357",
+      "district_name": "Kozhikode Rural",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0986f525a7",
+      "district_name": "Malappuram",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ff0bbd677e",
+      "district_name": "Palakkad",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ca2f4f37ec",
+      "district_name": "Pathanamthitta",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c8a866f8be",
+      "district_name": "Thrissur Commr",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6c84794466",
+      "district_name": "Thrissur Rural",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-46deb69f45",
+      "district_name": "Trivandrum Commr",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ea787794ac",
+      "district_name": "Trivandrum Rural",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d5e017bdbf",
+      "district_name": "Wayanadu",
+      "state": "Kerala",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d2ccaf348b",
+      "district_name": "Kargil",
+      "state": "Ladakh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-efabd8971a",
+      "district_name": "Leh",
+      "state": "Ladakh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-dc26fcf8fa",
+      "district_name": "Lakshadweep",
+      "state": "Lakshadweep",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-4e2354b4c6",
+      "district_name": "Agar",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2a721a44df",
+      "district_name": "Alirajpur",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4fd4d1c325",
+      "district_name": "Anuppur",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-33843f6469",
+      "district_name": "Ashok Nagar",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6c903f679a",
+      "district_name": "Balaghat",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1841c25ad7",
+      "district_name": "Barwani",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-569c87b64c",
+      "district_name": "Betul",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0524b16d7e",
+      "district_name": "Bhind",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9a8df0fe63",
+      "district_name": "Bhopal Commissionarate",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6cf58031cc",
+      "district_name": "Bhopal Rural",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b30f1555cd",
+      "district_name": "Burhanpur",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-512746f507",
+      "district_name": "Chhatarpur",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-78bea27fe2",
+      "district_name": "Chhindwara",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a3599abf92",
+      "district_name": "Damoh",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d98e137f29",
+      "district_name": "Datia",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-52278db6e3",
+      "district_name": "Dewas",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3065d15f64",
+      "district_name": "Dhar",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-92498c6f74",
+      "district_name": "Dindori",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-dee3d3ac2a",
+      "district_name": "Guna",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e6d9debb96",
+      "district_name": "Gwalior",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7813dc7f72",
+      "district_name": "Harda",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6fd98ca399",
+      "district_name": "Indore Commissionarate",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7d2d3033d3",
+      "district_name": "Indore Rural",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e875b724d8",
+      "district_name": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8b6aeee5f4",
+      "district_name": "Jhabua",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e699e8d11c",
+      "district_name": "Katni",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ba4dd84f55",
+      "district_name": "Khandwa",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-52914b6e86",
+      "district_name": "Khargone",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-006628e929",
+      "district_name": "Maihar",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f948eaa26b",
+      "district_name": "Mandla",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f26f9f1a49",
+      "district_name": "Mandsaur",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7a6e0b1230",
+      "district_name": "Mauganj",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8658d79cef",
+      "district_name": "Morena",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8909ff215b",
+      "district_name": "Narmadapuram",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-47409658f3",
+      "district_name": "Narsinghpur",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c8f2c1e70b",
+      "district_name": "Neemuch",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4c530efce7",
+      "district_name": "Niwari",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9ef881b9d0",
+      "district_name": "Pandhurna",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-4d7137d0b6",
+      "district_name": "Panna",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-be9ab6e158",
+      "district_name": "Raisen",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9a7b4c5012",
+      "district_name": "Rajgarh",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-31368173af",
+      "district_name": "Ratlam",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0860c54add",
+      "district_name": "Rewa",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d407e3430b",
+      "district_name": "Sagar",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-985211bd87",
+      "district_name": "Satna",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-5311854652",
+      "district_name": "Sehore",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-558b06261a",
+      "district_name": "Seoni",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d9c4bc97d3",
+      "district_name": "Shahdol",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8ed19683a4",
+      "district_name": "Shajapur",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a12116bcf3",
+      "district_name": "Sheopur",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2fe3de2ad4",
+      "district_name": "Shivpuri",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0ccb49c12e",
+      "district_name": "Sidhi",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-fe0de230d2",
+      "district_name": "Singrauli",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-25f9739aa7",
+      "district_name": "Tikamgarh",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9c6fc8b18e",
+      "district_name": "Ujjain",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c8fc9db8af",
+      "district_name": "Umaria",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e4e739b510",
+      "district_name": "Vidisha",
+      "state": "Madhya Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a044ac4498",
+      "district_name": "Ahilyanagar",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ff23aa55f2",
+      "district_name": "Akola",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-16bfb1f4ed",
+      "district_name": "Amravati Commr",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-977b13ebfe",
+      "district_name": "Amravati Rural",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f9e15a801a",
+      "district_name": "Beed",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0456cc9469",
+      "district_name": "Bhandara",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-dd87ccac27",
+      "district_name": "Buldhana",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-825de8bebb",
+      "district_name": "Chandrapur",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3358913ab2",
+      "district_name": "Chhatrapati Sambhajinagar Commr",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6b39859378",
+      "district_name": "Chhatrapati Sambhajinagar Rural",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4fe8624262",
+      "district_name": "Dharashiv",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f6522e79d0",
+      "district_name": "Dhule",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a7c6d1017c",
+      "district_name": "Gadchiroli",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3569a10ef2",
+      "district_name": "Gondia",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-30d0a0f358",
+      "district_name": "Hingoli",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d9b74d912f",
+      "district_name": "Jalgaon",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2fdcf92045",
+      "district_name": "Jalna",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f6e779ed4a",
+      "district_name": "Kolhapur",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-494e119971",
+      "district_name": "Latur",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-25f29a733d",
+      "district_name": "Mira Bhayandar Vasai Virar Commr",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-218856b029",
+      "district_name": "Mumbai Commr",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1f3e2fca22",
+      "district_name": "Nagpur Commr",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cd2310513b",
+      "district_name": "Nagpur Rural",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ce55d6c926",
+      "district_name": "Nanded",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-80d541f1c3",
+      "district_name": "Nandurbar",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6c930ced62",
+      "district_name": "Nasik Commr",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-58c91d890e",
+      "district_name": "Nasik Rural",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9949e2e552",
+      "district_name": "Navi Mumbai",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e6580e4bc3",
+      "district_name": "Palghar",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-db047ec92e",
+      "district_name": "Parbhani",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-82156ae617",
+      "district_name": "Pimpri Chinchwad Commr",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3b4e32afcc",
+      "district_name": "Pune Commr",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8025aa2591",
+      "district_name": "Pune Rural",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-00f9406deb",
+      "district_name": "Raigad",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cdf5ab605b",
+      "district_name": "Ratnagiri",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-dd32ca759c",
+      "district_name": "Sangli",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d81ac0788d",
+      "district_name": "Satara",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-095c1ebb1b",
+      "district_name": "Sindhudurg",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-288538c96b",
+      "district_name": "Solapur Commr",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ccc26a011e",
+      "district_name": "Solapur Rural",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e4258cf9dd",
+      "district_name": "Thane Commr",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9fd88391bb",
+      "district_name": "Thane Rural",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d594097bf6",
+      "district_name": "Wardha",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ae06dd93ac",
+      "district_name": "Washim",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9c25b76950",
+      "district_name": "Yavatmal",
+      "state": "Maharashtra",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1f95c4ed4d",
+      "district_name": "Bishnupur",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-cb71208c4d",
+      "district_name": "Chandel",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-58d7258dbf",
+      "district_name": "Churachandpur",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1db2fa8b91",
+      "district_name": "Imphal East",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-0ce477cadd",
+      "district_name": "Imphal West",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e3da4b6ca8",
+      "district_name": "Jiribam",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-86f9923b63",
+      "district_name": "Kakching",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b36301336f",
+      "district_name": "Kamjong",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-2103d8efc6",
+      "district_name": "Kangpokpi",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-67636e7d2f",
+      "district_name": "Narcotic",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ee4254f3ca",
+      "district_name": "Noney",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-36e52eb082",
+      "district_name": "Pherzawl",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-6d65f8ec33",
+      "district_name": "Senapati",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-3701b80759",
+      "district_name": "Tamenglong",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-943d6c064e",
+      "district_name": "Tengnoupal",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-0df6722116",
+      "district_name": "Thoubal",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-cbf276e042",
+      "district_name": "Ukhrul",
+      "state": "Manipur",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-2d2e1e8043",
+      "district_name": "Garo Hills East",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-4cc1204f47",
+      "district_name": "Garo Hills North",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-742a09b3cf",
+      "district_name": "Garo Hills South",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1d3670d437",
+      "district_name": "Garo Hills South West",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-0cd2d83902",
+      "district_name": "Garo Hills West",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b685c051e8",
+      "district_name": "Jaintia Hills East",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-8a63defe0a",
+      "district_name": "Jaintia Hills West",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ed8144e9e0",
+      "district_name": "Khasi Hills East",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ab3b61d9b8",
+      "district_name": "Khasi Hills Eastern West",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-a0a41c3858",
+      "district_name": "Khasi Hills South West",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-73365b6a47",
+      "district_name": "Khasi Hills West",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-4d81e933ad",
+      "district_name": "Ri-Bhoi",
+      "state": "Meghalaya",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-c45cbcb3ee",
+      "district_name": "Aizawl",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d8804557bc",
+      "district_name": "Champhai",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-03220891ae",
+      "district_name": "Crime and EOU",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-3b80f7e63d",
+      "district_name": "Hnahthial",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-83b82a0417",
+      "district_name": "Khawzawl",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-e34abdfdac",
+      "district_name": "Kolasib",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b81aa4eeaf",
+      "district_name": "Lawngtlai",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-6394bbcd55",
+      "district_name": "Lunglei",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-7ca763f5bd",
+      "district_name": "Mamit",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-3a55ae6730",
+      "district_name": "Saiha",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-9f7377bd5e",
+      "district_name": "Saitual",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b185dd6329",
+      "district_name": "Serchhip",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-7ee8f63566",
+      "district_name": "Spl Narcotic",
+      "state": "Mizoram",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-35f3b4b71e",
+      "district_name": "Crime",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-eb24da6468",
+      "district_name": "Dimapur",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-819f093c76",
+      "district_name": "Kiphire",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-8908fcfc8e",
+      "district_name": "Kohima",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-711523e502",
+      "district_name": "Longleng",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-7950e4680d",
+      "district_name": "Mokokchung",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1869ba04b5",
+      "district_name": "Mon",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-7bb46c10cb",
+      "district_name": "Narcotics",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-0bf1dfd66b",
+      "district_name": "Noklak",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-95589c7e26",
+      "district_name": "Peren",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b1cdf0d0d5",
+      "district_name": "Phek",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-4ec79168c9",
+      "district_name": "Shamator",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-0676f8d55d",
+      "district_name": "Tseminyu",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-c689d30415",
+      "district_name": "Tuensang",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-8b95dece81",
+      "district_name": "Wokha",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-843850ad40",
+      "district_name": "Zunheboto",
+      "state": "Nagaland",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b44a174f58",
+      "district_name": "Angul",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8fbfaafb2b",
+      "district_name": "Balasore",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-5f6198bbbd",
+      "district_name": "Baragarh",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-952c124f29",
+      "district_name": "Berhampur",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-523b3c47a5",
+      "district_name": "Bhadrak",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3c42271a5c",
+      "district_name": "Bolangir",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3fcabccd67",
+      "district_name": "Boudh",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-cbe43cda4f",
+      "district_name": "Cuttack",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-fe73abce50",
+      "district_name": "DCP BBSR",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-659f8a353b",
+      "district_name": "DCP CTC",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-01cb62de05",
+      "district_name": "Deogarh",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-6747722a53",
+      "district_name": "Dhenkanal",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-11e8a924e5",
+      "district_name": "Gajapati",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-9a87842a06",
+      "district_name": "Ganjam",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b31a63d92a",
+      "district_name": "Jagatsinghpur",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4ae3aaf0f3",
+      "district_name": "Jajpur",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6d0180ccb9",
+      "district_name": "Jharsuguda",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c080fbf10e",
+      "district_name": "Kalahandi",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b90dbfb73a",
+      "district_name": "Kandhamal",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-5737cb4e28",
+      "district_name": "Kendrapara",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8d8a5af98d",
+      "district_name": "Keonjhar",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f63573e3dd",
+      "district_name": "Khurda",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cce88900b1",
+      "district_name": "Koraput",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2fc1bb1045",
+      "district_name": "Malkangiri",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-0dea310f56",
+      "district_name": "Mayurbhanj",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d47273120a",
+      "district_name": "Nabarangpur",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4a7d18c230",
+      "district_name": "Nayagarh",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b3c175ec80",
+      "district_name": "Nuapada",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-43d3bf7fd0",
+      "district_name": "Puri",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3c2cfed1c6",
+      "district_name": "Rayagada",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-101026511c",
+      "district_name": "Rourkela",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-586fbb776c",
+      "district_name": "SRP(Cuttack)",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1138655933",
+      "district_name": "SRP(Rourkela)",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-de9728c7bf",
+      "district_name": "Sambalpur",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-37368e0c23",
+      "district_name": "Sonepur",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-503df9cca1",
+      "district_name": "Sundargarh",
+      "state": "Odisha",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-aad2dceb84",
+      "district_name": "Karaikal",
+      "state": "Puducherry",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-16d671f567",
+      "district_name": "Puducherry",
+      "state": "Puducherry",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f504279faa",
+      "district_name": "Amritsar Rural",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-48955e4aea",
+      "district_name": "Barnala",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-47f68a31dd",
+      "district_name": "Batala",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-21601c0372",
+      "district_name": "Bathinda",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-398ce8946b",
+      "district_name": "Bureau of Investigation",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b47d92e8d3",
+      "district_name": "CP Amritsar",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-17e5b66da1",
+      "district_name": "CP Jalandhar",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-343b8bb479",
+      "district_name": "CP Ludhiana",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3f770bf287",
+      "district_name": "Faridkot",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3952402a9e",
+      "district_name": "Fatehgarh Sahib",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-377a733421",
+      "district_name": "Fazilka",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ae50f04eb8",
+      "district_name": "Ferozepur",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8dda3643f5",
+      "district_name": "Gurdaspur",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-61744621dc",
+      "district_name": "Hoshiarpur",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2f2ab12e56",
+      "district_name": "Intelligence Wing",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-cbcb06c3aa",
+      "district_name": "Jalandhar Rural",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-759d9f29b9",
+      "district_name": "Kapurthala",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c5292b7870",
+      "district_name": "Khanna",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7ad125a091",
+      "district_name": "Ludhiana Rural",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e605932132",
+      "district_name": "Malerkotla",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-584f324aad",
+      "district_name": "Mansa",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ce4483d82f",
+      "district_name": "Moga",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-de353e1f88",
+      "district_name": "Muktsar",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a16575d38b",
+      "district_name": "NRI Wing",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-5ac8f9edee",
+      "district_name": "Pathankot",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8ad4ea8ef3",
+      "district_name": "Patiala",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e344c43f43",
+      "district_name": "Ropar",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-add04abbc6",
+      "district_name": "SAS Nagar",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ad3a1f047d",
+      "district_name": "SBS Nagar",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-08319109bc",
+      "district_name": "Sangrur",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a3e4454a00",
+      "district_name": "Special Task Force",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-c188d88d1c",
+      "district_name": "Tarn Taran",
+      "state": "Punjab",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9fabaded71",
+      "district_name": "ATS & SOG",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-99ad5da881",
+      "district_name": "Ajmer",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e73717637a",
+      "district_name": "Alwar",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-20667d63ce",
+      "district_name": "Anupgarh",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cc8a3ce5e7",
+      "district_name": "Balotra",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-05f572994f",
+      "district_name": "Banswara",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-37a18507df",
+      "district_name": "Baran",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9db46bdbf2",
+      "district_name": "Barmer",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-57761b0661",
+      "district_name": "Beawar",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-5b4ded57ea",
+      "district_name": "Bharatpur",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1c0297e0a5",
+      "district_name": "Bhilwara",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a5fa1bf410",
+      "district_name": "Bhiwadi",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f1b2e9dea4",
+      "district_name": "Bikaner",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d76cf39c5d",
+      "district_name": "Bundi",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8258a16a2e",
+      "district_name": "Chittorgarh",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-bc851b8cec",
+      "district_name": "Churu",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1a430b9519",
+      "district_name": "Dausa",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-09c5893dbe",
+      "district_name": "Deeg",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8a5fe85c39",
+      "district_name": "Dholpur",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3939dfb1ae",
+      "district_name": "Didwana-Kuchaman",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c8fda9bbdb",
+      "district_name": "Dudu",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ee37ffcda1",
+      "district_name": "Dungarpur",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-21b7914ff0",
+      "district_name": "Ganganagar",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-bfa9a9035d",
+      "district_name": "Hanumangarh",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e14a73612e",
+      "district_name": "Jaipur Crime",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-2b02eafaa7",
+      "district_name": "Jaipur East",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-690f51af96",
+      "district_name": "Jaipur North",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-84bc43aa46",
+      "district_name": "Jaipur Rural",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-743aa092f5",
+      "district_name": "Jaipur South",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3c8153f7f4",
+      "district_name": "Jaipur West",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8a5c22c1d6",
+      "district_name": "Jaisalmer",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e5c37bdba4",
+      "district_name": "Jalore",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-425a8a2771",
+      "district_name": "Jhalawar",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-45080f260d",
+      "district_name": "Jhunjhunu",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-72ba86e62a",
+      "district_name": "Jodhpur Crime",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1483c5ea3b",
+      "district_name": "Jodhpur East",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-90716f6643",
+      "district_name": "Jodhpur Rural",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e6286f6a10",
+      "district_name": "Jodhpur West",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e170d81d34",
+      "district_name": "Karauli",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9cd6c57c04",
+      "district_name": "Kekri",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0434bafd20",
+      "district_name": "Khairtal-Tijara",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2459ef0817",
+      "district_name": "Kota Rural",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-816e3e0538",
+      "district_name": "Kotputli-Behror",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-21bd154947",
+      "district_name": "Nagaur",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6d90de0e69",
+      "district_name": "Neem Ka Thana",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6ed6ba8f63",
+      "district_name": "Pali",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-786c6aeba8",
+      "district_name": "Phalodi",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c2e9bc10e7",
+      "district_name": "Pratapgarh",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-354f17f241",
+      "district_name": "Rajsamand",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4eec28bb9d",
+      "district_name": "SCRB",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-0f4115d66d",
+      "district_name": "SSB",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b94726bb06",
+      "district_name": "Salumbar",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-94bfc069e2",
+      "district_name": "Sanchore",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2b2e179f5e",
+      "district_name": "Sawai Madhopur",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-621c6033de",
+      "district_name": "Shahpura",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f16099a494",
+      "district_name": "Sikar",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1608a8d57f",
+      "district_name": "Sirohi",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-595f3dc845",
+      "district_name": "Tonk",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6fe3a308a0",
+      "district_name": "Udaipur",
+      "state": "Rajasthan",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-45f08769b9",
+      "district_name": "Gangtok (East)",
+      "state": "Sikkim",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ef0bbceb4d",
+      "district_name": "Gyalshing (West)",
+      "state": "Sikkim",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-84f531f5e8",
+      "district_name": "Mangan (North)",
+      "state": "Sikkim",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-97d03beba6",
+      "district_name": "Namchi (South)",
+      "state": "Sikkim",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-e14a8d700d",
+      "district_name": "Pakyong (East)",
+      "state": "Sikkim",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-e91ca97517",
+      "district_name": "Soreng (West)",
+      "state": "Sikkim",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-33a9204e9a",
+      "district_name": "Ariyalur",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-fd5de4c07f",
+      "district_name": "Avadi",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e51c97fd44",
+      "district_name": "Chengalpattu",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8565809aad",
+      "district_name": "Chennai",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-5494929a0c",
+      "district_name": "Coimbatore",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1fcac25e5f",
+      "district_name": "Cuddalore",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d5d6634656",
+      "district_name": "Dharmapuri",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-54b8cc59e0",
+      "district_name": "Dindigul",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-aa02acb333",
+      "district_name": "Erode",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d5261fbc85",
+      "district_name": "Kallakurichi",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c46c17fd40",
+      "district_name": "Kanchipuram",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-543fc81d68",
+      "district_name": "Kanyakumari",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-117745b0a3",
+      "district_name": "Karur",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4aecfc4eb7",
+      "district_name": "Krishnagiri",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-09933e7f86",
+      "district_name": "Madurai",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6aae2e66d3",
+      "district_name": "Mayiladuthurai",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2e913c3926",
+      "district_name": "Nagapattinam",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a595b3d910",
+      "district_name": "Namakkal",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d4f092a073",
+      "district_name": "Nilgiris",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-4744c409bc",
+      "district_name": "Other Units",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-92e28d6715",
+      "district_name": "Perambalur",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2be0a07163",
+      "district_name": "Pudukottai",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-20e95fb6bb",
+      "district_name": "Ramnathapuram",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2206eacc38",
+      "district_name": "Ranipet",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-5f45360648",
+      "district_name": "Salem",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-19dc36fe64",
+      "district_name": "Sivagangai",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9d826856ce",
+      "district_name": "Tambaram",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f27f838d48",
+      "district_name": "Tenkasi",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1b642be88a",
+      "district_name": "Thanjavur",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-aaf77e21d8",
+      "district_name": "Theni",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-96fd4c792b",
+      "district_name": "Thirunelveli",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3438d3970a",
+      "district_name": "Thiruvallur",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2bf0a34cb1",
+      "district_name": "Thiruvannamalai",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-db15727ea3",
+      "district_name": "Thiruvarur",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-846349a208",
+      "district_name": "Thoothukudi",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cdd73ec48b",
+      "district_name": "Tiruppattur",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-81cd2b89de",
+      "district_name": "Tiruppur",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-006ec423a3",
+      "district_name": "Trichy",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-292f1c5c22",
+      "district_name": "Vellore",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4b612cb33d",
+      "district_name": "Villupuram",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-07a3f98757",
+      "district_name": "Virudhunagar",
+      "state": "Tamil Nadu",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1a5151ebb2",
+      "district_name": "Adilabad",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0a06f94b3d",
+      "district_name": "Bhadradri Kothagudem",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-21d6fb305b",
+      "district_name": "Jagityal",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7408a8c326",
+      "district_name": "Jayashankar Bhupalpalli",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-192602e5bf",
+      "district_name": "Jogulamba Gadwal",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0581de748a",
+      "district_name": "Kamareddy",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4e685c6c9e",
+      "district_name": "Kumaram Bheem Asifabad",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-458d7ae667",
+      "district_name": "Mahabubabad",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4f79dbd69a",
+      "district_name": "Mahabubnagar",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8a42c7c4da",
+      "district_name": "Medak",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4f73c7c221",
+      "district_name": "Mulug",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-83e9e6bd03",
+      "district_name": "Nagarkurnool",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-33f70d8796",
+      "district_name": "Nalgonda",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-507606c74b",
+      "district_name": "Narayanpet",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-929154c0da",
+      "district_name": "Nirmal",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-daf4d0e0f7",
+      "district_name": "Rajanna Siricilla",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4acd50f055",
+      "district_name": "Sangareddy",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-606ec76282",
+      "district_name": "Suryapet",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4cf7688f81",
+      "district_name": "Vikarabad",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-85caa36dc2",
+      "district_name": "Wanaparthy",
+      "state": "Telangana",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b1afd9d69e",
+      "district_name": "Dhalai",
+      "state": "Tripura",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-a107583bb4",
+      "district_name": "Gomati",
+      "state": "Tripura",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-6216dd2317",
+      "district_name": "Kowai",
+      "state": "Tripura",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-22052d117c",
+      "district_name": "North",
+      "state": "Tripura",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-c9f8728fb2",
+      "district_name": "Sipahijala",
+      "state": "Tripura",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-14e1956b77",
+      "district_name": "South",
+      "state": "Tripura",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-a7e3ec1283",
+      "district_name": "Unakoti",
+      "state": "Tripura",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-85ad5e50e4",
+      "district_name": "West",
+      "state": "Tripura",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-1ddee9b30a",
+      "district_name": "Agra",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3cfef32faf",
+      "district_name": "Aligarh",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f8d12eadce",
+      "district_name": "Ambedkar Nagar",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ed3e81ec55",
+      "district_name": "Amethi",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-dfd21c25d3",
+      "district_name": "Amroha",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-cb02b01ae9",
+      "district_name": "Auraiya",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9ec7f1b128",
+      "district_name": "Ayodhya",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-042dc017c0",
+      "district_name": "Azamgarh",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-5e1aa3a962",
+      "district_name": "Badaun",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6a588dab45",
+      "district_name": "Baghpat",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-59b8834112",
+      "district_name": "Bahraich",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f18f8aa49c",
+      "district_name": "Ballia",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1dbd5809ac",
+      "district_name": "Balrampur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e5a26611e2",
+      "district_name": "Banda",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-84b8372cdd",
+      "district_name": "Barabanki",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3b5f1f208e",
+      "district_name": "Bareilly",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2c576e2463",
+      "district_name": "Basti",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9dd148a7dc",
+      "district_name": "Bhadohi",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-13b72718b7",
+      "district_name": "Bijnor",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-313d3b2070",
+      "district_name": "Bulandshahar",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7aebfdaa20",
+      "district_name": "Chandoli",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-1b8b2bbf2f",
+      "district_name": "Chitrakoot",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b90b24ade4",
+      "district_name": "Deoria",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-950699cd01",
+      "district_name": "Etah",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6ce8fa8ca4",
+      "district_name": "Etawah",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-40e5af9750",
+      "district_name": "Fatehgarh",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-207a29051f",
+      "district_name": "Fatehpur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-12be0c265f",
+      "district_name": "Firozabad",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-03fa87b7cf",
+      "district_name": "Gautambudh Nagar",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-bdb65983e5",
+      "district_name": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-099dfea5ca",
+      "district_name": "Ghazipur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f6b61cb013",
+      "district_name": "Gonda",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c31f4adb81",
+      "district_name": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-b4194dadbd",
+      "district_name": "Hamirpur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-146ad06b23",
+      "district_name": "Hapur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6b24991887",
+      "district_name": "Hardoi",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d46b64b1ef",
+      "district_name": "Hathras",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-122baac4e6",
+      "district_name": "Jalaun",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-895c5fe67a",
+      "district_name": "Jaunpur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-41e4660a86",
+      "district_name": "Jhansi",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-dead203e8c",
+      "district_name": "Kannauj",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-14e0115bcb",
+      "district_name": "Kanpur Commissionarate",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-589db87561",
+      "district_name": "Kanpur Dehat",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-544e31cef1",
+      "district_name": "Kasganj",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0d1d401c63",
+      "district_name": "Kaushambi",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-09b2e111da",
+      "district_name": "Khiri",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f98fa9e7c5",
+      "district_name": "Kushi Nagar",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-aa302e44eb",
+      "district_name": "Lalitpur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7b2753229c",
+      "district_name": "Lucknow Commissionarate",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4acff17c58",
+      "district_name": "Maharajganj",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8c1d579d1d",
+      "district_name": "Mahoba",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-93eb580bf1",
+      "district_name": "Mainpuri",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-71d7fdd522",
+      "district_name": "Mathura",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3bc52a1171",
+      "district_name": "Mau",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2b1a597034",
+      "district_name": "Meerut",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4f4b709a17",
+      "district_name": "Mirzapur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-42ddbe3878",
+      "district_name": "Moradabad",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-78254c2359",
+      "district_name": "Muzaffarnagar",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-82b1b888ce",
+      "district_name": "Pilibhit",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-685a19c843",
+      "district_name": "Pratapgarh",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-edbafbf872",
+      "district_name": "Prayagraj",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d8ed6e006d",
+      "district_name": "Raibareilly",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7ea7defad5",
+      "district_name": "Rampur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0975bc6ed8",
+      "district_name": "Saharanpur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2037f01849",
+      "district_name": "Sambhal",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-55cc4cfb22",
+      "district_name": "Sant Kabirnagar",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0ede925aec",
+      "district_name": "Shahjahanpur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4ddbaf527e",
+      "district_name": "Shamli",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-eb4bfdf2a3",
+      "district_name": "Shrawasti",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c316e14573",
+      "district_name": "Sidharthnagar",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-138b95632c",
+      "district_name": "Sitapur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ccfe225fca",
+      "district_name": "Sonbhadra",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6157e74f5d",
+      "district_name": "Sultanpur",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c444daeae4",
+      "district_name": "Unnao",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-d7a38a1d4f",
+      "district_name": "Varanasi Commissionarate",
+      "state": "Uttar Pradesh",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-5f96cbbc89",
+      "district_name": "Almora",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-5e17df6c45",
+      "district_name": "Bageshwar",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-b2d949087a",
+      "district_name": "Chamoli",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-334351a48b",
+      "district_name": "Champawat",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-4282932dcb",
+      "district_name": "Dehradun",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c52bbcbd2e",
+      "district_name": "Haridwar",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3ffbd8cf30",
+      "district_name": "Nainital",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-4977d091c1",
+      "district_name": "Pauri Garhwal",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ed26a09510",
+      "district_name": "Pithoragarh",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ff97563048",
+      "district_name": "Rudra Prayag",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-6c39b2c653",
+      "district_name": "Tehri Garhwal",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-01ada72461",
+      "district_name": "Udhamsingh Nagar",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3689df514d",
+      "district_name": "Uttarkashi",
+      "state": "Uttarakhand",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-0628b927ba",
+      "district_name": "Alipurduar",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8d950873f2",
+      "district_name": "Asansol-Durgapur PC",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-18aa1fe355",
+      "district_name": "Bangaon",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-ae38c44a67",
+      "district_name": "Bankura",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-13f724798c",
+      "district_name": "Barasat",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e82b665977",
+      "district_name": "Barrackpur PC",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-524cffc700",
+      "district_name": "Baruipur Police",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-a8bf8b0676",
+      "district_name": "Basirhat",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2726ecd080",
+      "district_name": "Bidhannagar PC",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-025adeb322",
+      "district_name": "Birbhum",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-bf14ca0e5c",
+      "district_name": "Chandannagar PC",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-7871090e69",
+      "district_name": "Coochbehar",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8aaabf097d",
+      "district_name": "Dakshin Dinajpur",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-12bb6aebdd",
+      "district_name": "Darjeeling",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-63208fa6db",
+      "district_name": "Diamond Harbour Police",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-38c316eee4",
+      "district_name": "Hooghly Rural Police",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-18b60a017e",
+      "district_name": "Howrah PC",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-93ba5392df",
+      "district_name": "Howrah Rural",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-2f58e2696c",
+      "district_name": "Islampur",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-c94b1a0981",
+      "district_name": "Jalpaiguri",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-dcffb358fc",
+      "district_name": "Jangipur Police District",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-dbba3afa6a",
+      "district_name": "Jhargram",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-951589e517",
+      "district_name": "Kalimpong",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 2",
+      "ward_cluster": "Ward 1"
+    },
+    {
+      "observation_id": "BNS-2024-ba1319687f",
+      "district_name": "Kolkata",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-f7fc913169",
+      "district_name": "Krishnagar",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-e13ff2f9ac",
+      "district_name": "Malda",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-072a174327",
+      "district_name": "Murshidabad Police District",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-47a0f296ce",
+      "district_name": "Paschim Medinipur",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-875d6ebb48",
+      "district_name": "Purab Medinipur",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-703e8701f4",
+      "district_name": "Purba Bardhaman",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-0a8f2153e2",
+      "district_name": "Purulia",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-3d6528ea26",
+      "district_name": "Raiganj",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-8e5c0345fd",
+      "district_name": "Ranaghat",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-9201b38a4b",
+      "district_name": "Siliguri PC",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    },
+    {
+      "observation_id": "BNS-2024-6c1996d042",
+      "district_name": "Sundarban Police",
+      "state": "West Bengal",
+      "kmeans_cluster": "Cluster 1",
+      "ward_cluster": "Ward 2"
+    }
+  ]
+}

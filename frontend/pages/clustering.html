@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clustering — CrimeScope</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div class="page-eyebrow">Behind the Scenes · Clustering</div>
+        <h1>K-Means &amp; Ward Clustering</h1>
+        <p>Evaluation of k = 2 to 10 using inertia, silhouette, Davies–Bouldin, and Calinski–Harabasz metrics, paired with Ward hierarchical linkage on ΔSSE.</p>
+      </header>
+
+      <div id="cl-kpis" class="grid grid-4"></div>
+      <div id="cl-reason" class="callout section-spacer"></div>
+
+      <div class="grid grid-2 section-spacer">
+        <section class="card">
+          <h2>Elbow Curve (Inertia vs k)</h2>
+          <div id="plot-elbow" class="plot-box"></div>
+        </section>
+        <section class="card">
+          <h2>Silhouette Score vs k (Higher = Better Separation)</h2>
+          <div id="plot-sil" class="plot-box"></div>
+        </section>
+      </div>
+
+      <section class="card section-spacer">
+        <h2>Evaluation Metrics Across k = 2…10</h2>
+        <div class="table-wrap">
+          <table id="k-table">
+            <thead>
+              <tr>
+                <th class="num">k</th>
+                <th class="num">Inertia</th>
+                <th class="num">Silhouette</th>
+                <th class="num">Davies–Bouldin</th>
+                <th class="num">Calinski–Harabasz</th>
+                <th>Cluster Sizes</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section-spacer">
+        <h2>Selected K-Means Cluster Profiles (Standardized Centroid z-scores)</h2>
+        <div id="profiles-grid" class="grid grid-3" style="margin-top:8px;"></div>
+      </section>
+
+      <section class="card section-spacer">
+        <h2>Fixed Ward Hierarchical Linkage — Top Merge Distances</h2>
+        <div class="card-sub" id="ward-meta"></div>
+        <div id="plot-ward" class="plot-box"></div>
+      </section>
+
+      <div id="error-container"></div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      CrimeScopeUI.mountSidebar("clustering");
+      try {
+        const d = await CrimeScopeAPI.loadJson("clustering");
+        const ms = d.metrics_by_k || [];
+        const sel = ms.find(m => m.k === d.selected_k) || ms[0];
+        document.getElementById("cl-kpis").innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">Selected K</div><div class="kpi-value">k = ${d.selected_k}</div><div class="kpi-note">Evaluated k = 2…10</div></div>
+          <div class="kpi-card"><div class="kpi-label">Silhouette Score</div><div class="kpi-value">${sel.silhouette.toFixed(4)}</div><div class="kpi-note">Higher = tighter, separated</div></div>
+          <div class="kpi-card"><div class="kpi-label">Davies–Bouldin</div><div class="kpi-value">${sel.davies_bouldin.toFixed(3)}</div><div class="kpi-note">Lower = better separation</div></div>
+          <div class="kpi-card"><div class="kpi-label">Ward Silhouette</div><div class="kpi-value">${d.ward_hierarchical.silhouette.toFixed(4)}</div><div class="kpi-note">Fixed scipy ΔSSE Ward</div></div>
+        `;
+        document.getElementById("cl-reason").innerHTML = `<strong>Selection Rationale:</strong> ${CrimeScopeAPI.escapeHtml(d.selection_reason)}`;
+
+        Plotly.newPlot("plot-elbow", [{
+          x: ms.map(m => m.k), y: ms.map(m => m.inertia),
+          type: "scatter", mode: "lines+markers", line: { color: "#0f766e", width: 2.2 }, marker: { size: 7 },
+        }], CrimeScopeUI.mergeLayout({ height: 320, xaxis: { title: "Number of clusters (k)", dtick: 1 }, yaxis: { title: "Inertia (Within-Cluster SSE)" } }), { responsive: true });
+
+        Plotly.newPlot("plot-sil", [{
+          x: ms.map(m => m.k), y: ms.map(m => m.silhouette),
+          type: "scatter", mode: "lines+markers", line: { color: "#2563eb", width: 2.2 }, marker: { size: 7 },
+        }], CrimeScopeUI.mergeLayout({ height: 320, xaxis: { title: "Number of clusters (k)", dtick: 1 }, yaxis: { title: "Silhouette Score" } }), { responsive: true });
+
+        document.querySelector("#k-table tbody").innerHTML = ms.map(m => `
+          <tr ${m.k === d.selected_k ? 'style="background:var(--accent-soft);font-weight:600;"' : ""}>
+            <td class="num">${m.k}${m.k === d.selected_k ? " ★" : ""}</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(m.inertia, 1)}</td>
+            <td class="num">${m.silhouette.toFixed(4)}</td>
+            <td class="num">${m.davies_bouldin.toFixed(4)}</td>
+            <td class="num">${CrimeScopeAPI.fmtNum(m.calinski_harabasz, 2)}</td>
+            <td style="font-family:var(--mono);font-size:12px;">[${m.cluster_sizes.join(", ")}]</td>
+          </tr>
+        `).join("");
+
+        document.getElementById("profiles-grid").innerHTML = (d.cluster_profiles || []).map(cp => `
+          <div class="ht-box">
+            <strong>${CrimeScopeAPI.escapeHtml(cp.cluster_id)} · n = ${cp.size}</strong>
+            <div style="font-size:12px;margin-top:4px;"><b>High:</b> ${cp.top_high_features.slice(0, 4).map(f => `${CrimeScopeAPI.escapeHtml(f.feature)} (${f.z > 0 ? "+" : ""}${f.z.toFixed(2)})`).join(", ")}</div>
+            <div style="font-size:12px;margin-top:4px;color:var(--text-muted);"><b>Low:</b> ${cp.top_low_features.slice(0, 3).map(f => `${CrimeScopeAPI.escapeHtml(f.feature)} (${f.z.toFixed(2)})`).join(", ")}</div>
+          </div>
+        `).join("");
+
+        const w = d.ward_hierarchical;
+        document.getElementById("ward-meta").textContent = `${w.method}. Cluster sizes at k=${w.n_clusters_cut}: [${w.cluster_sizes.join(", ")}].`;
+        const merges = w.top_merge_distances.slice().reverse();
+        Plotly.newPlot("plot-ward", [{
+          x: merges.map(m => `${m.clusters_after}`),
+          y: merges.map(m => m.distance),
+          type: "bar",
+          marker: { color: "#6d28d9" },
+        }], CrimeScopeUI.mergeLayout({
+          height: 300,
+          xaxis: { title: "Clusters Remaining After Merge" },
+          yaxis: { title: "Ward Merge Distance (ΔSSE)" },
+        }), { responsive: true });
+      } catch (err) {
+        document.getElementById("error-container").innerHTML = `<div class="error-box">${CrimeScopeAPI.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
