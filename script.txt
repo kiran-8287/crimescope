@@ -1,0 +1,2213 @@
+Target Folder Structure
+Directory tree
+
+Tree
+
+Code
+
+crimescope-launch-film/
+
+Copy path
+
+package.json
+
+Copy path
+
+STORY.md
+
+Copy path
+
+PRODUCT_AUDIT.md
+
+Copy path
+
+README.md
+
+Copy path
+
+assets/
+Populated from real repo during audit
+
+Copy path
+
+crimescope-logo.svg
+Original unmodified SVG logo
+
+Copy path
+
+india-districts.geojson
+Real district boundary GeoJSON
+
+Copy path
+
+ncrb-data.json
+Extracted genuine IPC / BNS records
+
+Copy path
+
+tokens.css
+Real CSS variables / @font-face rules
+
+Copy path
+
+src/
+
+Copy path
+
+config.js
+Single source of truth: timing, copy, refs
+
+Copy path
+
+index.html
+Single-stage 16:9 / 9:16 DOM composition
+
+Copy path
+
+styles.css
+Dedicated landscape & portrait layouts
+
+Copy path
+
+animation.js
+Pure deterministic seek(t) engine
+
+Copy path
+
+audio.js
+Offline 48 kHz PCM soundtrack & SFX synth
+
+Copy path
+
+scripts/
+
+Copy path
+
+render.js
+Headless Chromium → FFmpeg + contact sheets
+
+Copy path
+
+verify.js
+Determinism hash test + FFprobe + URL check
+
+Copy path
+
+landscape/
+Render output (1920×1080, 60 fps, H.264)
+
+Copy path
+
+portrait/
+Render output (1080×1920, 60 fps, H.264)
+
+Copy path
+1. crimescope-launch-film/STORY.md
+Markdown
+# CrimeScope — Launch Film Storyboard (45.0s)
+
+- **Product:** CrimeScope (interactive regional dashboard for NCRB district-wise recorded crime records)
+- **Audience:** Data journalists, researchers, students, civic analysts
+- **One message:** "Explore India's recorded crime data, district by district."
+- **Closing line:** "See the record. Explore the district. Understand the pattern."
+- **Closing URL (must verify before final render):** `https://kiran-8287.github.io/crimescope/`
+- **Formats:**
+  - Landscape: `1920×1080`, 60 fps, H.264 (yuv420p), 2,700 frames
+  - Portrait: `1080×1920`, 60 fps, H.264 (yuv420p), 2,700 frames (dedicated layout, not cropped)
+- **Central visual motif:** Genuine district boundary polygons from `assets/india-districts.geojson`, projected without distortion via Web Mercator uniform scaling.
+- **Motion language:**
+  - Single easing family: `cubic-bezier(0.22, 1, 0.36, 1)` (fast deceleration, zero bounce)
+  - Three movement durations: `0.4s` (UI state / click response), `0.8s` (panel / copy / highlight), `1.4s` (camera move / boundary assembly)
+  - Consistent stagger: `0.06s`
+  - Single visual stage: camera transforms (`translate3d` + `scale`) driven purely by `t`—no hard cuts, no fade-to-black.
+- **Data integrity rules enforced on screen:**
+  - IPC 2021–2023 and BNS 2024 remain visibly separate frameworks (never a continuous trend line).
+  - Recorded crime counts are never labeled as crime prevalence or safety scores.
+  - Zero invented rankings, population-adjusted rates, or fabricated deltas.
+
+---
+
+## Beat Sheet
+
+| Beat | Time | Duration | On-Screen Copy | Emotional Intent | Audio Cue |
+|---|---|---|---|---|---|
+| **1. The Hook** | `0.0–6.0s` | `6.0s` | `Every district has a story in the data.` | Quiet curiosity, scale of fragmented public records | Soft low pulse enters (`0.2s`); gentle paper/grid tick cadence |
+| **2. The Turn** | `6.0–12.0s` | `6.0s` | `Meet CrimeScope.` + tagline: `Explore India's recorded crime data, district by district.` | Order emerging from fragmentation; precision | Cohesive harmonic swell (`6.0s`), soft lock chime (`8.8s`) |
+| **3. The Demonstration** | `12.0–29.0s` | `17.0s` | Real UI labels from repository only + framework notice `IPC 2021–2023 and BNS 2024 shown separately` | Clarity, agency, trust in real controls | Deliberate pointer clicks (`13.8s`, `16.4s`, `19.2s`, `24.0s`) + subtle geo-select tones |
+| **4. The Proof** | `29.0–37.0s` | `8.0s` | Real comparison panel labels (District A vs District B) | Insight through structured side-by-side exploration | Panel glide whoosh (`29.2s`), soft dual-confirm click (`31.0s`) |
+| **5. The Payoff** | `37.0–41.0s` | `4.0s` | `See the record. Explore the district. Understand the pattern.` | Resolution, confidence, memorability | Warm tonal lift + gentle filter open (`37.0s`) |
+| **6. The Sign-off** | `41.0–45.0s` | `4.0s` | Original SVG logo + `CrimeScope` + closing line + verified URL | Calm authority; works as a standalone thumbnail | Brand-signature chord (`41.1s`), clean tail decay to `-inf` by `44.9s` |
+
+---
+
+## Shot-by-Shot Direction
+
+### Beat 1 — The Hook (`0.0–6.0s`)
+- **Visual (16:9):** Clean flat surface matching repository background token. Real district polygon paths from India's GeoJSON float at restrained, deterministic offsets and subtle rotations—grouped loosely around three faint typographic meta-labels: `YEARS`, `CATEGORIES`, `DISTRICTS`. No glow, no 3D, no particles.
+- **Visual (9:16):** Vertical dispersion spanning top 70% of frame; headline sits cleanly below center inside safe mobile margins (`padding: 72px`).
+- **Copy reveal:** `"Every district has a story in the data."` fades/slides up (`0.8s`) starting at `1.2s`; holds cleanly from `2.0s–5.2s`.
+- **Transition out (`4.6–6.0s`):** Disconnected district boundaries begin pulling smoothly toward their true projected coordinates—camera nudges slightly outward (`scale 1.06 -> 1.0`).
+
+### Beat 2 — The Turn (`6.0–12.0s`)
+- **Visual (16:9):** By `8.2s`, every district boundary locks cleanly into the accurate, undistorted map of India on the left/center stage. At `8.4s`, a crisp hairline mask reveals the original unmodified CrimeScope SVG logo alongside the wordmark `"CrimeScope"` and `"Meet CrimeScope."`
+- **Visual (9:16):** India map centers in upper 58% of frame; logo lockup, `"Meet CrimeScope."`, and tagline stack cleanly underneath with generous leading for phone screens.
+- **Transition out (`10.8–12.0s`):** The outer chrome of the real CrimeScope dashboard (topbar, navigation controls, sidebar slot) slides into place around the exact same live map element (shared-element handoff, no fade).
+
+### Beat 3 — The Demonstration (`12.0–29.0s`)
+*(Update exact step labels after completing `PRODUCT_AUDIT.md`.)*
+- **`12.0–14.2s` — Map overview → State hover/click:** Visible pointer arcs smoothly from neutral position to the target state bounding box centroid. Soft hover highlight at `13.4s`, click ripple at `13.8s`.
+- **`14.2–17.0s` — State focus → Districts visible:** Camera pushes gently (`scale 1.0 -> 1.55` in 16:9; `1.0 -> 1.4` in 9:16) centered on the selected state. District boundaries remain crisp vector strokes; pointer glides to District A (`16.0s`) and clicks (`16.4s`).
+- **`17.0–23.0s` — District profile revealed:** Profile panel slides in beside the map (16:9: right drawer; 9:16: lower bottom-sheet so both map and data stay legible). Shows District A name, state, genuine `IPC (2021–2023)` recorded-crime breakdown bars with staggered `0.06s` growth. No prevalence claims or safety badges.
+- **`23.0–29.0s` — Separate statutory framework state (`BNS 2024`):** Pointer moves to the `BNS 2024` tab/toggle (`23.6s`), clicks (`24.0s`). Panel transitions cleanly (`0.4s`) to show the separate `BNS (2024)` recorded counts alongside the persistent note explaining IPC and BNS are separate statutory frameworks.
+
+### Beat 4 — The Proof (`29.0–37.0s`)
+- **`29.0–31.4s` — Enter comparison view:** Pointer clicks the real Compare control (`29.2s`). Camera eases smoothly out (`scale 1.55 -> 1.12`) and pans to frame the two selected districts highlighted on the map and the comparison view.
+- **`31.4–37.0s` — Side-by-side district comparison:**
+  - **16:9:** Two equal columns side-by-side (District A vs District B) with aligned category scales and explicit framework tag (`IPC 2021–2023` or `BNS 2024`—never mixed in one bar group).
+  - **9:16:** Compact paired horizontal bar rows stacked vertically for readability on phone screens—zero side-scrolling or tiny 9px labels.
+  - Strictly factual labels (no winner badge, no "safer" callout, no unverified percentages).
+
+### Beat 5 — The Payoff (`37.0–41.0s`)
+- **Visual:** UI chrome retracts (`0.8s`), leaving only the highlighted district boundary on the full quiet stage. Camera centers on the boundary, scales it cleanly, and performs a smooth hairline-mask cross-dissolve into the original unmodified CrimeScope logo silhouette/frame (`38.2–39.8s`).
+- **Copy:** `"See the record. Explore the district. Understand the pattern."` appears in three deliberate staggered lines (`0.06s` stagger offset multiplied into readable phrase cadence: `37.4s`, `38.0s`, `38.6s`).
+
+### Beat 6 — The Sign-off (`41.0–45.0s`)
+- **Visual (16:9 thumbnail composition):** Centered optical lockup with generous quiet margin—original CrimeScope SVG logo, `"CrimeScope"` wordmark, tagline `"Explore India's recorded crime data, district by district."`, closing line `"See the record. Explore the district. Understand the pattern."`, and verified URL at bottom in crisp tabular/mono face. Faint undistorted India boundary watermark at 6% opacity grounds the frame.
+- **Visual (9:16 thumbnail composition):** Vertical optical center with logo scaled for thumb readability, stacked phrase lines, high-contrast URL button/caption row safely above mobile UI bottom chrome (`bottom >= 140px`).
+- **Hold:** Fully settled static hold from `42.2–45.0s` so the final frame works cleanly as a standalone launch thumbnail.
+2. crimescope-launch-film/PRODUCT_AUDIT.md
+Markdown
+# CrimeScope Product Audit (PRE-RENDER CHECKLIST — UNVERIFIED)
+
+> **Status:** NOT YET AUDITED against `https://github.com/kiran-8287/crimescope`.  
+> Do not render final release films until every `UNVERIFIED` row below is inspected locally from the cloned repository and copied into `src/config.js` and `assets/`.
+
+## 1. Repository & Stack Inspection
+- [ ] Default branch inspected (`git rev-parse --abbrev-ref HEAD` / commit hash): `UNVERIFIED`
+- [ ] Frontend framework (plain HTML/CSS/JS vs React/Vite/Next/etc.): `UNVERIFIED`
+- [ ] Real entry point(s) and build scripts: `UNVERIFIED`
+- [ ] Deployment URL checked live (`https://kiran-8287.github.io/crimescope/` HTTP status): `UNVERIFIED`
+- [ ] Alternative verified deployment URL (if above fails): `UNVERIFIED`
+
+## 2. Branding & Design Tokens Extracted
+- [ ] Original logo SVG copied unmodified to `assets/crimescope-logo.svg`: `UNVERIFIED`
+- [ ] Background, surface, border, text, muted, primary accent, secondary accent hex tokens copied to `assets/tokens.css`: `UNVERIFIED`
+- [ ] Exact font family names, weights, and local/bundled font files verified: `UNVERIFIED`
+- [ ] Exact button labels, tab names, header title, and disclaimers copied verbatim to `src/config.js`: `UNVERIFIED`
+
+## 3. Geography & Dataset Verification
+- [ ] District GeoJSON copied to `assets/india-districts.geojson`: `UNVERIFIED`
+- [ ] State name property key (`ST_NM`, `STATE`, etc.) and District name property key (`DISTRICT`, etc.) confirmed: `UNVERIFIED`
+- [ ] Projection / outline integrity checked visually (no distortion or invented boundaries): `UNVERIFIED`
+- [ ] Real NCRB records for chosen `state`, `districtA`, and `districtB` extracted to `assets/ncrb-data.json`: `UNVERIFIED`
+- [ ] `IPC 2021–2023` fields strictly separated from `BNS 2024` fields: `UNVERIFIED`
+- [ ] Zero population-adjusted rates, safety labels, or continuous IPC→BNS trends present: `UNVERIFIED`
+
+## 4. Demonstration Flow Verification
+- [ ] India map renders & accepts state click? `UNVERIFIED`
+- [ ] State selection reveals district list/map interaction? `UNVERIFIED`
+- [ ] District click opens profile panel with real charts? `UNVERIFIED`
+- [ ] Real side-by-side comparison feature exists and confirmed in code? `UNVERIFIED`
+- [ ] Features present in README but absent in code (exclude from film): `UNVERIFIED`
+3. crimescope-launch-film/package.json
+JSON
+
+Tree
+
+Code
+
+{
+
+Copy path
+name
+:
+"crimescope-launch-film"
+
+Copy path
+private
+:
+true
+
+Copy path
+type
+:
+"module"
+
+Copy path
+
+scripts
+:
+{
+
+Copy path
+audio
+:
+"node src/audio.js"
+
+Copy path
+render
+:
+"node scripts/render.js"
+
+Copy path
+render:landscape
+:
+"node scripts/render.js --format=landscape"
+
+Copy path
+render:portrait
+:
+"node scripts/render.js --format=portrait"
+
+Copy path
+verify
+:
+"node scripts/verify.js"
+
+Copy path
+
+dependencies
+:
+{
+
+Copy path
+playwright
+:
+"^1.49.0"
+
+Copy path
+4. crimescope-launch-film/src/config.js
+JavaScript
+// Single source of truth for timeline, copy, and repo-bound data hooks.
+// Replace UNVERIFIED placeholders strictly with values verified in PRODUCT_AUDIT.md.
+
+export const FILM = {
+  durationSec: 45,
+  fps: 60,
+  totalFrames: 45 * 60, // 2700 frames
+  sampleRate: 48000,
+  easing: [0.22, 1, 0.36, 1], // Single easing family
+  durations: {
+    fast: 0.4,
+    medium: 0.8,
+    slow: 1.4,
+  },
+  stagger: 0.06,
+  formats: {
+    landscape: { width: 1920, height: 1080 },
+    portrait: { width: 1080, height: 1920 },
+  },
+};
+
+export const BRAND = {
+  productName: "CrimeScope",
+  tagline: "Explore India's recorded crime data, district by district.",
+  hookLine: "Every district has a story in the data.",
+  turnLine: "Meet CrimeScope.",
+  closingLines: [
+    "See the record.",
+    "Explore the district.",
+    "Understand the pattern.",
+  ],
+  closingUrl: "https://kiran-8287.github.io/crimescope/",
+  urlVerified: false, // Flip to true only after HTTP verification in verify.js
+  logoPath: "./assets/crimescope-logo.svg",
+  geoJsonPath: "./assets/india-districts.geojson",
+  dataPath: "./assets/ncrb-data.json",
+  // Must match exact GeoJSON property keys discovered in PRODUCT_AUDIT.md
+  geoKeys: {
+    state: "ST_NM",
+    district: "DISTRICT",
+  },
+};
+
+// Replace labels/ids with the real selected state and two compared districts
+// present in assets/india-districts.geojson and assets/ncrb-data.json.
+export const DEMO_COPY = {
+  ipcTabLabel: "IPC (2021–2023)",
+  bnsTabLabel: "BNS (2024)",
+  compareButtonLabel: "Compare Districts",
+  frameworkNotice:
+    "IPC 2021–2023 and BNS 2024 are separate statutory frameworks and are not plotted as a continuous trend.",
+  fragmentLabels: ["YEARS", "CATEGORIES", "DISTRICTS"],
+  targetState: null,      // e.g., exact string from GeoJSON `ST_NM`
+  districtA: null,        // e.g., exact string from GeoJSON `DISTRICT`
+  districtB: null,        // e.g., exact string from GeoJSON `DISTRICT`
+};
+
+// Timeline cue timestamps (shared between animation.js and audio.js)
+export const CUES = {
+  hookStart: 0.0,
+  hookTextIn: 1.2,
+  hookTextOut: 5.2,
+  assembleStart: 4.6,
+  assembleEnd: 8.2,
+  turnReveal: 8.4,
+  turnOut: 10.9,
+  uiEnter: 10.8,
+  uiReady: 12.0,
+  hoverState: 13.4,
+  clickState: 13.8,
+  zoomStateStart: 14.0,
+  zoomStateEnd: 15.4,
+  hoverDistrictA: 16.0,
+  clickDistrictA: 16.4,
+  profileIn: 16.6,
+  bnsHover: 23.6,
+  bnsClick: 24.0,
+  compareHover: 28.8,
+  compareClick: 29.2,
+  compareSettled: 31.2,
+  payoffStart: 37.0,
+  morphStart: 38.2,
+  morphEnd: 39.8,
+  signoffStart: 41.0,
+  signoffSettled: 42.2,
+  end: 45.0,
+};
+5. crimescope-launch-film/src/index.html
+HTML
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CrimeScope — Launch Film Stage</title>
+    <!-- Repository-extracted design tokens & fonts (optional if not yet populated) -->
+    <link rel="stylesheet" href="./assets/tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-format="landscape">
+    <main id="stage" aria-label="CrimeScope product launch film stage">
+      <!-- Camera world wrapper: single stage transform driven purely by seek(t) -->
+      <div id="camera">
+        <!-- Beat 1 meta-labels around scattered district polygons -->
+        <div id="fragment-labels" aria-hidden="true">
+          <span class="frag-tag" data-idx="0"></span>
+          <span class="frag-tag" data-idx="1"></span>
+          <span class="frag-tag" data-idx="2"></span>
+        </div>
+
+        <!-- Real district boundary map SVG (projected cleanly from GeoJSON) -->
+        <svg id="map-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="India district boundaries map">
+          <g id="districts-layer"></g>
+          <g id="focus-layer"></g>
+        </svg>
+
+        <!-- Faint sign-off watermark layer uses same undistorted GeoJSON -->
+        <svg id="watermark-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g id="watermark-layer"></g>
+        </svg>
+      </div>
+
+      <!-- Product UI chrome (shares the same underlying map element) -->
+      <section id="app-chrome" aria-label="CrimeScope application interface">
+        <header id="app-header">
+          <div class="header-brand">
+            <div class="header-logo" data-logo-slot="header"></div>
+            <span id="header-title">CrimeScope</span>
+          </div>
+          <nav class="header-controls">
+            <span id="breadcrumb-state" class="crumb">India</span>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <span id="breadcrumb-district" class="crumb muted">All districts</span>
+            <button id="btn-compare" type="button" class="ui-btn" disabled>Compare Districts</button>
+          </nav>
+        </header>
+
+        <!-- District profile panel (Beat 3) -->
+        <aside id="profile-panel" class="panel" aria-label="Selected district profile">
+          <div class="panel-head">
+            <p class="eyebrow" id="profile-state">State</p>
+            <h2 id="profile-district">District</h2>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button id="tab-ipc" class="tab is-active" type="button" role="tab" aria-selected="true"></button>
+            <button id="tab-bns" class="tab" type="button" role="tab" aria-selected="false"></button>
+          </div>
+
+          <p class="framework-note" id="framework-note"></p>
+          <div id="profile-bars" class="bars"></div>
+          <p class="source-note">Recorded counts (NCRB). Counts reflect records filed, not crime prevalence or safety scores.</p>
+        </aside>
+
+        <!-- Side-by-side comparison panel (Beat 4) -->
+        <section id="compare-panel" class="panel" aria-label="District comparison">
+          <div class="compare-head">
+            <div>
+              <p class="eyebrow" id="compare-framework">IPC (2021–2023)</p>
+              <h2 id="compare-title">District Comparison</h2>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><i class="swatch swatch-a"></i><span id="legend-a">District A</span></span>
+              <span class="legend-item"><i class="swatch swatch-b"></i><span id="legend-b">District B</span></span>
+            </div>
+          </div>
+          <div id="compare-bars" class="compare-grid"></div>
+          <p class="source-note" id="compare-note"></p>
+        </section>
+
+        <!-- Diagnostic banner shown ONLY when real repo assets have not been populated -->
+        <div id="unverified-banner" hidden>
+          UNVERIFIED PREVIEW — Populate assets/crimescope-logo.svg, assets/india-districts.geojson, assets/ncrb-data.json, and assets/tokens.css
+        </div>
+      </section>
+
+      <!-- Narrative typography layers -->
+      <section id="hook-copy" class="overlay-copy">
+        <h1 id="hook-headline"></h1>
+      </section>
+
+      <section id="turn-copy" class="overlay-copy">
+        <div class="turn-lockup">
+          <div class="logo-mount" data-logo-slot="turn"></div>
+          <div class="turn-text">
+            <h1 id="turn-headline"></h1>
+            <p id="turn-tagline"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="payoff-copy" class="overlay-copy">
+        <div class="payoff-morph">
+          <div class="logo-mount" data-logo-slot="payoff"></div>
+        </div>
+        <div id="closing-lines">
+          <p class="closing-line" data-idx="0"></p>
+          <p class="closing-line" data-idx="1"></p>
+          <p class="closing-line" data-idx="2"></p>
+        </div>
+      </section>
+
+      <section id="signoff-copy" class="overlay-copy">
+        <div class="signoff-card">
+          <div class="logo-mount large" data-logo-slot="signoff"></div>
+          <h1 id="signoff-name"></h1>
+          <p id="signoff-tagline"></p>
+          <p id="signoff-closing"></p>
+          <div id="signoff-url"></div>
+        </div>
+      </section>
+
+      <!-- Deliberate visible pointer + click ripple (purely positioned by seek(t)) -->
+      <div id="pointer" aria-hidden="true">
+        <div id="pointer-ripple"></div>
+        <svg viewBox="0 0 28 28" width="28" height="28">
+          <path d="M5 3L23 13.5L14.5 15.8L10.8 24.5L5 3Z" fill="var(--cs-ink)" stroke="var(--cs-surface)" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </main>
+
+    <script type="module" src="./animation.js"></script>
+  </body>
+</html>
+6. crimescope-launch-film/src/styles.css
+CSS
+/* Default neutral editorial fallback tokens.
+   Repository-extracted tokens in assets/tokens.css override these :root variables. */
+:root {
+  --cs-bg: #f6f7f5;
+  --cs-surface: #ffffff;
+  --cs-surface-subtle: #eff1ee;
+  --cs-ink: #111618;
+  --cs-ink-muted: #556168;
+  --cs-border: #d5dcda;
+  --cs-map-fill: #e3e8e6;
+  --cs-map-stroke: #8e9ca0;
+  --cs-accent: #1d4f6e;
+  --cs-accent-soft: #d7e5ee;
+  --cs-accent-b: #9a5b32;
+  --cs-accent-b-soft: #f0e2d8;
+  --cs-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --cs-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Zero CSS transitions/animations: every pixel is a pure function of seek(t). */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: none !important;
+  animation: none !important;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cs-bg);
+  color: var(--cs-ink);
+  font-family: var(--cs-font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--cs-bg);
+}
+
+#camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+#map-svg, #watermark-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#watermark-svg {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.district-poly {
+  fill: var(--cs-map-fill);
+  stroke: var(--cs-map-stroke);
+  stroke-width: 0.75;
+  vector-effect: non-scaling-stroke;
+}
+
+#fragment-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.frag-tag {
+  position: absolute;
+  font-family: var(--cs-font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--cs-ink-muted);
+  border: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+
+/* App chrome */
+#app-chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#app-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  padding: 0 40px;
+  background: var(--cs-surface);
+  border-bottom: 1px solid var(--cs-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.header-logo {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-logo svg, .logo-mount svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+}
+
+.crumb.muted {
+  color: var(--cs-ink-muted);
+}
+
+.crumb-sep {
+  color: var(--cs-border);
+}
+
+.ui-btn {
+  margin-left: 16px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  color: var(--cs-ink);
+}
+
+.ui-btn:disabled {
+  opacity: 0.45;
+}
+
+.ui-btn.is-active {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: #ffffff;
+}
+
+/* Panels */
+.panel {
+  position: absolute;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: 10px;
+  padding: 28px 32px;
+  box-shadow: 0 12px 32px rgba(17, 22, 24, 0.06);
+  opacity: 0;
+}
+
+.eyebrow {
+  font-family: var(--cs-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cs-ink-muted);
+  margin-bottom: 6px;
+}
+
+.panel h2 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--cs-border);
+  margin-bottom: 16px;
+}
+
+.tab {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--cs-ink-muted);
+}
+
+.tab.is-active {
+  color: var(--cs-ink);
+  border-bottom-color: var(--cs-accent);
+}
+
+.framework-note, .source-note {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--cs-ink-muted);
+}
+
+.framework-note {
+  background: var(--cs-surface-subtle);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.source-note {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cs-border);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.bar-val {
+  font-family: var(--cs-font-mono);
+  color: var(--cs-ink-muted);
+}
+
+.bar-track {
+  width: 100%;
+  height: 10px;
+  background: var(--cs-surface-subtle);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--cs-accent);
+  transform-origin: left center;
+}
+
+.bar-fill.b {
+  background: var(--cs-accent-b);
+}
+
+/* Comparison */
+.compare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.legend {
+  display: flex;
+  gap: 20px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.swatch-a { background: var(--cs-accent); }
+.swatch-b { background: var(--cs-accent-b); }
+
+.compare-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cmp-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cmp-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.cmp-values {
+  font-family: var(--cs-font-mono);
+  font-size: 14px;
+  color: var(--cs-ink-muted);
+}
+
+/* Narrative Overlays */
+.overlay-copy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#hook-headline {
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-align: center;
+  max-width: 1120px;
+  line-height: 1.08;
+}
+
+.turn-lockup {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background: rgba(246, 247, 245, 0.9);
+  padding: 28px 40px;
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+}
+
+.logo-mount {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.logo-mount.large {
+  width: 108px;
+  height: 108px;
+}
+
+.logo-missing {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed var(--cs-ink-muted);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--cs-font-mono);
+  font-size: 10px;
+  color: var(--cs-ink-muted);
+  padding: 4px;
+}
+
+#turn-headline {
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+#turn-tagline {
+  font-size: 22px;
+  color: var(--cs-ink-muted);
+  margin-top: 8px;
+}
+
+#closing-lines {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.closing-line {
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.signoff-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: 48px;
+  max-width: 1200px;
+}
+
+#signoff-name {
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+#signoff-tagline {
+  font-size: 28px;
+  color: var(--cs-ink-muted);
+}
+
+#signoff-closing {
+  font-size: 24px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+#signoff-url {
+  margin-top: 14px;
+  font-family: var(--cs-font-mono);
+  font-size: 22px;
+  padding: 12px 24px;
+  border: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  border-radius: 99px;
+}
+
+#unverified-banner {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--cs-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #6b240b;
+  background: #fde8e1;
+  border: 1px solid #e7b5a5;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+/* Pointer */
+#pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 5px 3px;
+}
+
+#pointer-ripple {
+  position: absolute;
+  top: -16px;
+  left: -14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--cs-accent);
+  opacity: 0;
+}
+
+/* === Dedicated 16:9 Landscape Composition === */
+body[data-format="landscape"] #profile-panel {
+  top: 112px;
+  right: 48px;
+  width: 580px;
+  bottom: 52px;
+}
+
+body[data-format="landscape"] #compare-panel {
+  top: 112px;
+  right: 48px;
+  width: 820px;
+  bottom: 52px;
+}
+
+body[data-format="landscape"] #hook-copy {
+  padding: 0 120px;
+  justify-content: flex-end;
+  padding-bottom: 120px;
+}
+
+/* === Dedicated 9:16 Portrait Composition (Mobile-readable, no crop) === */
+body[data-format="portrait"] #app-header {
+  height: 116px;
+  padding: 0 36px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+}
+
+body[data-format="portrait"] .header-brand {
+  font-size: 28px;
+}
+
+body[data-format="portrait"] .header-controls {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 20px;
+}
+
+body[data-format="portrait"] .ui-btn {
+  margin-left: auto;
+  font-size: 18px;
+  padding: 10px 18px;
+}
+
+body[data-format="portrait"] #profile-panel,
+body[data-format="portrait"] #compare-panel {
+  left: 36px;
+  right: 36px;
+  bottom: 84px;
+  height: 820px;
+  padding: 36px;
+}
+
+body[data-format="portrait"] .panel h2 { font-size: 40px; }
+body[data-format="portrait"] .tab { font-size: 22px; padding: 14px 18px; }
+body[data-format="portrait"] .framework-note,
+body[data-format="portrait"] .source-note { font-size: 19px; }
+body[data-format="portrait"] .bar-meta,
+body[data-format="portrait"] .cmp-label { font-size: 22px; }
+body[data-format="portrait"] .cmp-values,
+body[data-format="portrait"] .bar-val { font-size: 20px; }
+body[data-format="portrait"] .bar-track { height: 14px; }
+body[data-format="portrait"] .compare-head { flex-direction: column; align-items: flex-start; }
+
+body[data-format="portrait"] #hook-headline {
+  font-size: 62px;
+  padding: 0 64px;
+}
+
+body[data-format="portrait"] .turn-lockup {
+  flex-direction: column;
+  text-align: center;
+  margin: 0 56px;
+  padding: 40px;
+}
+
+body[data-format="portrait"] #turn-headline { font-size: 62px; }
+body[data-format="portrait"] #turn-tagline { font-size: 28px; }
+body[data-format="portrait"] .closing-line { font-size: 52px; padding: 0 64px; }
+body[data-format="portrait"] #signoff-name { font-size: 80px; }
+body[data-format="portrait"] #signoff-tagline { font-size: 32px; }
+body[data-format="portrait"] #signoff-closing { font-size: 28px; }
+body[data-format="portrait"] #signoff-url { font-size: 24px; }
+body[data-format="portrait"] .frag-tag { font-size: 22px; }
+7. crimescope-launch-film/src/animation.js
+JavaScript
+import { BRAND, CUES, DEMO_COPY, FILM } from "./config.js";
+
+// Deterministic Mulberry32 PRNG (no Math.random anywhere)
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Exact cubic-bezier evaluator (single easing family throughout)
+function makeCubicBezier(p1x, p1y, p2x, p2y) {
+  const cx = 3 * p1x;
+  const bx = 3 * (p2x - p1x) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * p1y;
+  const by = 3 * (p2y - p1y) - cy;
+  const ay = 1 - cy - by;
+
+  const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+  const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+  const derivX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+
+  return (t) => {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    let u = t;
+    for (let i = 0; i < 6; i++) {
+      const dx = sampleX(u) - t;
+      const d = derivX(u);
+      if (Math.abs(d) < 1e-6) break;
+      u -= dx / d;
+    }
+    return Math.min(1, Math.max(0, sampleY(Math.min(1, Math.max(0, u)))));
+  };
+}
+
+const ease = makeCubicBezier(...FILM.easing);
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const progress = (t, start, end) => ease(clamp01((t - start) / (end - start)));
+const lerp = (a, b, p) => a + (b - a) * p;
+
+// Web Mercator projection preserving India's true proportions
+function mercator([lon, lat]) {
+  const clampedLat = Math.max(-85, Math.min(85, lat));
+  const x = (lon * Math.PI) / 180;
+  const y = Math.log(Math.tan(Math.PI / 4 + (clampedLat * Math.PI) / 360));
+  return [x, -y];
+}
+
+function geometryRings(geometry) {
+  if (!geometry) return [];
+  if (geometry.type === "Polygon") return geometry.coordinates;
+  if (geometry.type === "MultiPolygon") return geometry.coordinates.flat();
+  return [];
+}
+
+function buildState() {
+  const params = new URLSearchParams(window.location.search);
+  const format = params.get("format") === "portrait" ? "portrait" : "landscape";
+  document.body.dataset.format = format;
+  const { width, height } = FILM.formats[format];
+  return {
+    format,
+    width,
+    height,
+    features: [],
+    bounds: null,
+    data: null,
+    logoSvg: null,
+    missingAssets: [],
+    stateCentroid: { x: width * 0.4, y: height * 0.5 },
+    districtACentroid: { x: width * 0.42, y: height * 0.48 },
+    districtBCentroid: { x: width * 0.46, y: height * 0.52 },
+  };
+}
+
+const STATE = buildState();
+
+async function fetchOptional(path, kind = "text") {
+  try {
+    const res = await fetch(path);
+    if (!res.ok) return null;
+    return kind === "json" ? await res.json() : await res.text();
+  } catch {
+    return null;
+  }
+}
+
+function mountLogos(svgText) {
+  const slots = document.querySelectorAll("[data-logo-slot]");
+  for (const slot of slots) {
+    if (svgText) {
+      slot.innerHTML = svgText; // Original unmodified SVG markup
+    } else {
+      slot.innerHTML = `<div class="logo-missing">MISSING<br/>logo.svg</div>`;
+    }
+  }
+}
+
+function populateStaticText() {
+  document.getElementById("hook-headline").textContent = BRAND.hookLine;
+  document.getElementById("turn-headline").textContent = BRAND.turnLine;
+  document.getElementById("turn-tagline").textContent = BRAND.tagline;
+  document.getElementById("signoff-name").textContent = BRAND.productName;
+  document.getElementById("signoff-tagline").textContent = BRAND.tagline;
+  document.getElementById("signoff-closing").textContent = BRAND.closingLines.join(" ");
+  document.getElementById("signoff-url").textContent = BRAND.urlVerified
+    ? BRAND.closingUrl
+    : `${BRAND.closingUrl} (VERIFY BEFORE RELEASE)`;
+
+  document.getElementById("tab-ipc").textContent = DEMO_COPY.ipcTabLabel;
+  document.getElementById("tab-bns").textContent = DEMO_COPY.bnsTabLabel;
+  document.getElementById("btn-compare").textContent = DEMO_COPY.compareButtonLabel;
+  document.getElementById("framework-note").textContent = DEMO_COPY.frameworkNotice;
+  document.getElementById("compare-note").textContent = DEMO_COPY.frameworkNotice;
+
+  document.querySelectorAll(".closing-line").forEach((el, i) => {
+    el.textContent = BRAND.closingLines[i] || "";
+  });
+
+  document.querySelectorAll(".frag-tag").forEach((el, i) => {
+    el.textContent = DEMO_COPY.fragmentLabels[i] || "";
+    const pos =
+      STATE.format === "landscape"
+        ? [
+            { x: 260, y: 220 },
+            { x: 1460, y: 260 },
+            { x: 860, y: 810 },
+          ][i]
+        : [
+            { x: 110, y: 280 },
+            { x: 740, y: 420 },
+            { x: 400, y: 1290 },
+          ][i];
+    el.style.left = `${pos.x}px`;
+    el.style.top = `${pos.y}px`;
+  });
+}
+
+function projectFeatures(geo) {
+  const rawFeatures = geo.features || [];
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+
+  for (const f of rawFeatures) {
+    for (const ring of geometryRings(f.geometry)) {
+      for (const pt of ring) {
+        const [mx, my] = mercator(pt);
+        if (mx < minX) minX = mx;
+        if (mx > maxX) maxX = mx;
+        if (my < minY) minY = my;
+        if (my > maxY) maxY = my;
+      }
+    }
+  }
+
+  // Fit inside safe region respecting dedicated 16:9 / 9:16 composition
+  const padBox =
+    STATE.format === "landscape"
+      ? { x: 120, y: 110, w: STATE.width * 0.56, h: STATE.height - 200 }
+      : { x: 90, y: 170, w: STATE.width - 180, h: STATE.height * 0.48 };
+
+  const spanX = Math.max(1e-6, maxX - minX);
+  const spanY = Math.max(1e-6, maxY - minY);
+  const scale = Math.min(padBox.w / spanX, padBox.h / spanY);
+  const offsetX = padBox.x + (padBox.w - spanX * scale) / 2 - minX * scale;
+  const offsetY = padBox.y + (padBox.h - spanY * scale) / 2 - minY * scale;
+
+  const project = ([lon, lat]) => {
+    const [mx, my] = mercator([lon, lat]);
+    return [mx * scale + offsetX, my * scale + offsetY];
+  };
+
+  const layer = document.getElementById("districts-layer");
+  const wmLayer = document.getElementById("watermark-layer");
+  const mapSvg = document.getElementById("map-svg");
+  const wmSvg = document.getElementById("watermark-svg");
+  mapSvg.setAttribute("viewBox", `0 0 ${STATE.width} ${STATE.height}`);
+  wmSvg.setAttribute("viewBox", `0 0 ${STATE.width} ${STATE.height}`);
+
+  const statePts = [];
+  STATE.features = rawFeatures.map((f, idx) => {
+    const rings = geometryRings(f.geometry);
+    let sx = 0, sy = 0, n = 0;
+    const d = rings
+      .map((ring) =>
+        ring
+          .map((pt, i) => {
+            const [x, y] = project(pt);
+            sx += x; sy += y; n += 1;
+            return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+          })
+          .join(" ") + " Z"
+      )
+      .join(" ");
+
+    const cx = n ? sx / n : STATE.width / 2;
+    const cy = n ? sy / n : STATE.height / 2;
+
+    const rng = mulberry32(idx * 9973 + 42);
+    const scatterAngle = rng() * Math.PI * 2;
+    const scatterDist = 140 + rng() * 340;
+    const dx = Math.cos(scatterAngle) * scatterDist;
+    const dy = Math.sin(scatterAngle) * scatterDist;
+    const rot = (rng() - 0.5) * 44;
+
+    const props = f.properties || {};
+    const stName = String(props[BRAND.geoKeys.state] ?? "");
+    const distName = String(props[BRAND.geoKeys.district] ?? "");
+    if (DEMO_COPY.targetState && stName === DEMO_COPY.targetState) {
+      statePts.push([cx, cy]);
+    }
+    if (DEMO_COPY.districtA && distName === DEMO_COPY.districtA) {
+      STATE.districtACentroid = { x: cx, y: cy };
+    }
+    if (DEMO_COPY.districtB && distName === DEMO_COPY.districtB) {
+      STATE.districtBCentroid = { x: cx, y: cy };
+    }
+
+    const pathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    pathEl.setAttribute("d", d);
+    pathEl.setAttribute("class", "district-poly");
+    layer.appendChild(pathEl);
+
+    const wmPath = pathEl.cloneNode(false);
+    wmPath.setAttribute("fill", "none");
+    wmPath.setAttribute("stroke", "var(--cs-map-stroke)");
+    wmLayer.appendChild(wmPath);
+
+    return {
+      el: pathEl,
+      stName,
+      distName,
+      cx,
+      cy,
+      dx,
+      dy,
+      rot,
+      isTargetState: Boolean(DEMO_COPY.targetState && stName === DEMO_COPY.targetState),
+      isDistrictA: Boolean(DEMO_COPY.districtA && distName === DEMO_COPY.districtA),
+      isDistrictB: Boolean(DEMO_COPY.districtB && distName === DEMO_COPY.districtB),
+    };
+  });
+
+  if (statePts.length) {
+    const avg = statePts.reduce((acc, [x, y]) => [acc[0] + x, acc[1] + y], [0, 0]);
+    STATE.stateCentroid = { x: avg[0] / statePts.length, y: avg[1] / statePts.length };
+  }
+}
+
+function renderBars(container, rows, barProgress, valueClass = "") {
+  container.innerHTML = "";
+  const maxVal = Math.max(1, ...rows.map((r) => Number(r.count) || 0));
+  rows.forEach((row, i) => {
+    const p = progress(barProgress, i * FILM.stagger, i * FILM.stagger + 0.55);
+    const wrap = document.createElement("div");
+    wrap.className = "bar-row";
+    const pct = Math.max(0, Math.min(100, ((Number(row.count) || 0) / maxVal) * 100));
+    wrap.innerHTML = `
+      <div class="bar-meta">
+        <span>${row.category}</span>
+        <span class="bar-val">${row.count ?? "—"}</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill ${valueClass}" style="width:${pct.toFixed(2)}%;transform:scaleX(${p.toFixed(4)})"></div>
+      </div>`;
+    container.appendChild(wrap);
+  });
+}
+
+function renderCompare(container, rowsA, rowsB, p) {
+  container.innerHTML = "";
+  const maxVal = Math.max(
+    1,
+    ...rowsA.map((r) => Number(r.count) || 0),
+    ...rowsB.map((r) => Number(r.count) || 0)
+  );
+  rowsA.forEach((rA, i) => {
+    const rB = rowsB[i] || { category: rA.category, count: null };
+    const lp = progress(p, i * FILM.stagger, i * FILM.stagger + 0.6);
+    const wA = ((Number(rA.count) || 0) / maxVal) * 100;
+    const wB = ((Number(rB.count) || 0) / maxVal) * 100;
+    const el = document.createElement("div");
+    el.className = "cmp-row";
+    el.innerHTML = `
+      <div class="cmp-label">
+        <span>${rA.category}</span>
+        <span class="cmp-values">${rA.count ?? "—"} vs ${rB.count ?? "—"}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${wA.toFixed(2)}%;transform:scaleX(${lp.toFixed(4)})"></div></div>
+      <div class="bar-track"><div class="bar-fill b" style="width:${wB.toFixed(2)}%;transform:scaleX(${lp.toFixed(4)})"></div></div>`;
+    container.appendChild(el);
+  });
+}
+
+function getTargetRectCenter(id) {
+  const el = document.getElementById(id);
+  if (!el) return { x: STATE.width / 2, y: STATE.height / 2 };
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+
+function updatePointer(t) {
+  const pointer = document.getElementById("pointer");
+  const ripple = document.getElementById("pointer-ripple");
+  const active = t >= CUES.uiReady && t < CUES.payoffStart;
+  if (!active) {
+    pointer.style.opacity = "0";
+    return;
+  }
+
+  const bnsPos = getTargetRectCenter("tab-bns");
+  const cmpPos = getTargetRectCenter("btn-compare");
+  const waypoints = [
+    { t: 12.2, x: STATE.width * 0.25, y: STATE.height * 0.72 },
+    { t: CUES.hoverState, x: STATE.stateCentroid.x, y: STATE.stateCentroid.y },
+    { t: CUES.clickState, x: STATE.stateCentroid.x, y: STATE.stateCentroid.y },
+    { t: CUES.hoverDistrictA, x: STATE.districtACentroid.x, y: STATE.districtACentroid.y },
+    { t: CUES.clickDistrictA, x: STATE.districtACentroid.x, y: STATE.districtACentroid.y },
+    { t: CUES.bnsHover, x: bnsPos.x, y: bnsPos.y },
+    { t: CUES.bnsClick, x: bnsPos.x, y: bnsPos.y },
+    { t: CUES.compareHover, x: cmpPos.x, y: cmpPos.y },
+    { t: CUES.compareClick, x: cmpPos.x, y: cmpPos.y },
+    { t: 33.0, x: STATE.width * 0.56, y: STATE.height * 0.52 },
+  ];
+
+  let px = waypoints[0].x;
+  let py = waypoints[0].y;
+  for (let i = 0; i < waypoints.length - 1; i++) {
+    const a = waypoints[i];
+    const b = waypoints[i + 1];
+    if (t >= a.t && t <= b.t) {
+      const p = progress(t, a.t, b.t);
+      px = lerp(a.x, b.x, p);
+      py = lerp(a.y, b.y, p);
+      break;
+    } else if (t > b.t) {
+      px = b.x;
+      py = b.y;
+    }
+  }
+
+  const clicks = [CUES.clickState, CUES.clickDistrictA, CUES.bnsClick, CUES.compareClick];
+  let rippleOpacity = 0;
+  let rippleScale = 0.6;
+  let ptrScale = 1;
+  for (const ct of clicks) {
+    if (t >= ct - 0.05 && t <= ct + 0.45) {
+      const rp = clamp01((t - ct) / 0.45);
+      rippleOpacity = t >= ct ? (1 - rp) * 0.85 : 0;
+      rippleScale = lerp(0.45, 1.85, ease(rp));
+      ptrScale = t < ct + 0.1 ? 0.86 : 1;
+    }
+  }
+
+  const fadeIn = progress(t, 12.2, 12.8);
+  const fadeOut = 1 - progress(t, 36.2, 36.9);
+  pointer.style.opacity = (fadeIn * fadeOut).toFixed(4);
+  pointer.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${ptrScale})`;
+  ripple.style.opacity = rippleOpacity.toFixed(4);
+  ripple.style.transform = `scale(${rippleScale.toFixed(3)})`;
+}
+
+// Pure deterministic render entry point: zero state carried across frames
+window.seek = function seek(rawTime) {
+  const t = Math.max(0, Math.min(FILM.durationSec, Number(rawTime) || 0));
+
+  // 1. Assembly progress & district transforms
+  const assemble = progress(t, CUES.assembleStart, CUES.assembleEnd);
+  const stateSelected = t >= CUES.clickState;
+  const distASelected = t >= CUES.clickDistrictA;
+  const compareMode = t >= CUES.compareClick;
+  const payoffFade = progress(t, CUES.payoffStart, CUES.payoffStart + FILM.durations.medium);
+
+  for (const f of STATE.features) {
+    const inv = 1 - assemble;
+    const tx = f.dx * inv;
+    const ty = f.dy * inv;
+    const rot = f.rot * inv;
+    f.el.style.transformOrigin = `${f.cx.toFixed(1)}px ${f.cy.toFixed(1)}px`;
+    f.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+
+    let fill = "var(--cs-map-fill)";
+    let stroke = "var(--cs-map-stroke)";
+    let opacity = lerp(0.55, 1, assemble);
+
+    if (stateSelected && !compareMode) {
+      if (f.isDistrictA && distASelected) {
+        fill = "var(--cs-accent)";
+        stroke = "var(--cs-ink)";
+      } else if (f.isTargetState) {
+        fill = "var(--cs-accent-soft)";
+        stroke = "var(--cs-accent)";
+      } else {
+        opacity *= 0.45;
+      }
+    } else if (compareMode) {
+      if (f.isDistrictA) {
+        fill = "var(--cs-accent)";
+        stroke = "var(--cs-ink)";
+      } else if (f.isDistrictB) {
+        fill = "var(--cs-accent-b)";
+        stroke = "var(--cs-ink)";
+      } else if (f.isTargetState) {
+        fill = "var(--cs-accent-soft)";
+        stroke = "var(--cs-accent)";
+      } else {
+        opacity *= 0.35;
+      }
+    }
+
+    if (t >= CUES.payoffStart) {
+      opacity *= f.isDistrictA ? 1 - progress(t, CUES.morphStart, CUES.morphEnd) : 1 - payoffFade;
+    }
+
+    f.el.setAttribute("fill", fill);
+    f.el.setAttribute("stroke", stroke);
+    f.el.style.opacity = opacity.toFixed(4);
+  }
+
+  // 2. Fragment meta-labels
+  const fragAlpha =
+    progress(t, 0.3, 1.0) * (1 - progress(t, CUES.assembleStart, CUES.assembleStart + 1.0));
+  document.getElementById("fragment-labels").style.opacity = fragAlpha.toFixed(4);
+
+  // 3. Camera transform calculated purely from t
+  let camScale = lerp(1.06, 1.0, progress(t, CUES.assembleStart, CUES.assembleEnd));
+  let camX = 0;
+  let camY = 0;
+  if (t >= CUES.zoomStateStart && t < CUES.compareClick) {
+    const zp = progress(t, CUES.zoomStateStart, CUES.zoomStateEnd);
+    camScale = lerp(1.0, STATE.format === "landscape" ? 1.48 : 1.32, zp);
+    camX = (STATE.width * (STATE.format === "landscape" ? 0.34 : 0.5) - STATE.stateCentroid.x) * zp * 0.45;
+    camY = (STATE.height * (STATE.format === "landscape" ? 0.52 : 0.35) - STATE.stateCentroid.y) * zp * 0.45;
+  } else if (t >= CUES.compareClick && t < CUES.payoffStart) {
+    const cp = progress(t, CUES.compareClick, CUES.compareSettled);
+    const startScale = STATE.format === "landscape" ? 1.48 : 1.32;
+    camScale = lerp(startScale, STATE.format === "landscape" ? 1.12 : 1.08, cp);
+    camX = lerp(
+      (STATE.width * (STATE.format === "landscape" ? 0.34 : 0.5) - STATE.stateCentroid.x) * 0.45,
+      0,
+      cp
+    );
+    camY = lerp(
+      (STATE.height * (STATE.format === "landscape" ? 0.52 : 0.35) - STATE.stateCentroid.y) * 0.45,
+      0,
+      cp
+    );
+  }
+  document.getElementById("camera").style.transform =
+    `translate3d(${camX.toFixed(2)}px, ${camY.toFixed(2)}px, 0) scale(${camScale.toFixed(4)})`;
+
+  // 4. Watermark on Sign-off
+  document.getElementById("watermark-svg").style.opacity =
+    (progress(t, CUES.signoffStart, CUES.signoffSettled) * 0.14).toFixed(4);
+
+  // 5. Narrative overlay beats
+  const hookOp =
+    progress(t, CUES.hookTextIn, CUES.hookTextIn + FILM.durations.medium) *
+    (1 - progress(t, CUES.hookTextOut, CUES.hookTextOut + 0.6));
+  const hookEl = document.getElementById("hook-copy");
+  hookEl.style.opacity = hookOp.toFixed(4);
+  hookEl.style.transform = `translate3d(0, ${(1 - progress(t, CUES.hookTextIn, CUES.hookTextIn + 0.8)) * 22}px, 0)`;
+
+  const turnOp =
+    progress(t, CUES.turnReveal, CUES.turnReveal + FILM.durations.medium) *
+    (1 - progress(t, CUES.turnOut, CUES.turnOut + 0.6));
+  const turnEl = document.getElementById("turn-copy");
+  turnEl.style.opacity = turnOp.toFixed(4);
+  turnEl.style.transform = `translate3d(0, ${(1 - progress(t, CUES.turnReveal, CUES.turnReveal + 0.8)) * 20}px, 0)`;
+
+  // 6. Product chrome & panels
+  const chromeOp =
+    progress(t, CUES.uiEnter, CUES.uiReady) * (1 - payoffFade);
+  document.getElementById("app-chrome").style.opacity = chromeOp.toFixed(4);
+
+  document.getElementById("breadcrumb-state").textContent =
+    stateSelected && DEMO_COPY.targetState ? DEMO_COPY.targetState : "India";
+  document.getElementById("breadcrumb-district").textContent =
+    compareMode && DEMO_COPY.districtA && DEMO_COPY.districtB
+      ? `${DEMO_COPY.districtA} vs ${DEMO_COPY.districtB}`
+      : distASelected && DEMO_COPY.districtA
+      ? DEMO_COPY.districtA
+      : "All districts";
+
+  const cmpBtn = document.getElementById("btn-compare");
+  cmpBtn.disabled = !distASelected;
+  cmpBtn.classList.toggle("is-active", compareMode);
+
+  // District Profile (Beat 3)
+  const profileOp =
+    progress(t, CUES.profileIn, CUES.profileIn + FILM.durations.medium) *
+    (1 - progress(t, CUES.compareClick, CUES.compareClick + FILM.durations.fast));
+  const profileEl = document.getElementById("profile-panel");
+  profileEl.style.opacity = profileOp.toFixed(4);
+  profileEl.style.transform = `translate3d(${(1 - progress(t, CUES.profileIn, CUES.profileIn + 0.8)) * 40}px, 0, 0)`;
+
+  const isBns = t >= CUES.bnsClick;
+  document.getElementById("tab-ipc").classList.toggle("is-active", !isBns);
+  document.getElementById("tab-bns").classList.toggle("is-active", isBns);
+  document.getElementById("profile-state").textContent = DEMO_COPY.targetState || "State (unverified)";
+  document.getElementById("profile-district").textContent = DEMO_COPY.districtA || "District A (unverified)";
+
+  const rowsA = STATE.data
+    ? (isBns ? STATE.data.districtA.bns2024 : STATE.data.districtA.ipc2021_2023)
+    : [{ category: "Awaiting assets/ncrb-data.json", count: null }];
+  const barLocalT = isBns ? t - CUES.bnsClick : t - (CUES.profileIn + 0.3);
+  renderBars(document.getElementById("profile-bars"), rowsA, barLocalT);
+
+  // Comparison Panel (Beat 4)
+  const cmpOp =
+    progress(t, CUES.compareClick + 0.25, CUES.compareSettled) * (1 - payoffFade);
+  const cmpEl = document.getElementById("compare-panel");
+  cmpEl.style.opacity = cmpOp.toFixed(4);
+  cmpEl.style.transform = `translate3d(0, ${(1 - progress(t, CUES.compareClick + 0.25, CUES.compareSettled)) * 28}px, 0)`;
+  document.getElementById("compare-framework").textContent = DEMO_COPY.ipcTabLabel;
+  document.getElementById("legend-a").textContent = DEMO_COPY.districtA || "District A";
+  document.getElementById("legend-b").textContent = DEMO_COPY.districtB || "District B";
+
+  const cmpRowsA = STATE.data?.districtA?.ipc2021_2023 || [
+    { category: "Awaiting assets/ncrb-data.json", count: null },
+  ];
+  const cmpRowsB = STATE.data?.districtB?.ipc2021_2023 || [
+    { category: "Awaiting assets/ncrb-data.json", count: null },
+  ];
+  renderCompare(
+    document.getElementById("compare-bars"),
+    cmpRowsA,
+    cmpRowsB,
+    t - (CUES.compareClick + 0.5)
+  );
+
+  // 7. Beat 5 Payoff
+  const payoffOp =
+    progress(t, CUES.morphStart, CUES.morphEnd) *
+    (1 - progress(t, CUES.signoffStart - 0.1, CUES.signoffStart + 0.5));
+  const payoffEl = document.getElementById("payoff-copy");
+  payoffEl.style.opacity = payoffOp.toFixed(4);
+  document.querySelectorAll(".closing-line").forEach((el, i) => {
+    const start = CUES.payoffStart + 0.4 + i * 0.55;
+    const lp = progress(t, start, start + 0.6);
+    el.style.opacity = lp.toFixed(4);
+    el.style.transform = `translate3d(0, ${(1 - lp) * 18}px, 0)`;
+  });
+
+  // 8. Beat 6 Sign-off
+  const signOp = progress(t, CUES.signoffStart, CUES.signoffSettled);
+  const signEl = document.getElementById("signoff-copy");
+  signEl.style.opacity = signOp.toFixed(4);
+  signEl.style.transform = `translate3d(0, ${(1 - signOp) * 16}px, 0)`;
+
+  // 9. Visible Pointer
+  updatePointer(t);
+};
+
+async function init() {
+  populateStaticText();
+
+  const [logoSvg, geoJson, dataJson] = await Promise.all([
+    fetchOptional(BRAND.logoPath, "text"),
+    fetchOptional(BRAND.geoJsonPath, "json"),
+    fetchOptional(BRAND.dataPath, "json"),
+  ]);
+
+  if (!logoSvg) STATE.missingAssets.push(BRAND.logoPath);
+  if (!geoJson) STATE.missingAssets.push(BRAND.geoJsonPath);
+  if (!dataJson) STATE.missingAssets.push(BRAND.dataPath);
+
+  mountLogos(logoSvg);
+  STATE.data = dataJson;
+  if (geoJson) projectFeatures(geoJson);
+
+  if (STATE.missingAssets.length > 0) {
+    document.getElementById("unverified-banner").hidden = false;
+  }
+
+  await document.fonts.ready;
+  window.seek(0);
+  window.__READY__ = true;
+}
+
+window.__READY__ = false;
+window.__MISSING_ASSETS__ = () => STATE.missingAssets;
+init();
+8. crimescope-launch-film/src/audio.js
+JavaScript
+// Programmatic deterministic audio synthesizer (48 kHz, 16-bit stereo PCM WAV)
+// Shares exact timeline cues from config.js. No external audio assets required.
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { CUES, FILM } from "./config.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const OUT_WAV = path.resolve(__dirname, "../assets/launch-score.wav");
+
+const sr = FILM.sampleRate;
+const totalSamples = FILM.durationSec * sr;
+const left = new Float32Array(totalSamples);
+const right = new Float32Array(totalSamples);
+
+function addTone(startSec, durSec, freqHz, amp, pan = 0, attack = 0.01, decayExp = 4.5) {
+  const s0 = Math.floor(startSec * sr);
+  const len = Math.floor(durSec * sr);
+  const lGain = amp * Math.cos(((pan + 1) * Math.PI) / 4);
+  const rGain = amp * Math.sin(((pan + 1) * Math.PI) / 4);
+
+  for (let i = 0; i < len; i++) {
+    const idx = s0 + i;
+    if (idx < 0 || idx >= totalSamples) continue;
+    const t = i / sr;
+    const atk = t < attack ? t / attack : 1;
+    const env = atk * Math.exp((-decayExp * t) / durSec);
+    const val = Math.sin(2 * Math.PI * freqHz * t) * env;
+    left[idx] += val * lGain;
+    right[idx] += val * rGain;
+  }
+}
+
+function addClick(startSec, amp = 0.14) {
+  // Subtle crisp UI detent (two short damped impulses, zero harshness)
+  addTone(startSec, 0.035, 1180, amp * 0.7, 0.05, 0.001, 9);
+  addTone(startSec + 0.004, 0.05, 390, amp * 0.45, -0.05, 0.001, 7);
+}
+
+// 1. Subtle editorial pulse bed (0.2s–43s, 60 BPM)
+for (let sec = 0.5; sec < 40.5; sec += 1.0) {
+  const fade = sec < 4 ? sec / 4 : sec > 38 ? (40.5 - sec) / 2.5 : 1;
+  addTone(sec, 0.65, 110, 0.032 * fade, 0, 0.03, 5.5);
+  addTone(sec + 0.5, 0.35, 165, 0.016 * fade, 0.15, 0.02, 7.0);
+}
+
+// 2. Fragment ticks during Beat 1
+for (let i = 0; i < 6; i++) {
+  addTone(0.8 + i * 0.6, 0.06, 520 + i * 35, 0.025, (i % 2 ? 0.3 : -0.3), 0.004, 10);
+}
+
+// 3. Map assembly swell & lock chord (Beat 2)
+addTone(CUES.assembleStart, 3.6, 220, 0.055, -0.2, 1.4, 2.2);
+addTone(CUES.assembleStart + 0.4, 3.2, 330, 0.045, 0.2, 1.2, 2.2);
+addTone(CUES.turnReveal, 1.8, 440, 0.06, -0.1, 0.05, 3.8);
+addTone(CUES.turnReveal + 0.08, 1.8, 554.37, 0.05, 0.1, 0.05, 3.8);
+
+// 4. Synchronized pointer clicks & geo selection chimes (Beats 3–4)
+[CUES.clickState, CUES.clickDistrictA, CUES.bnsClick, CUES.compareClick].forEach((ct, i) => {
+  addClick(ct, 0.14);
+  addTone(ct + 0.02, 0.55, 392 * Math.pow(1.06, i), 0.038, i % 2 ? 0.18 : -0.18, 0.01, 5.5);
+});
+
+// 5. Payoff lift (Beat 5)
+addTone(CUES.payoffStart, 3.4, 293.66, 0.05, -0.25, 0.6, 2.8);
+addTone(CUES.morphStart, 2.4, 440, 0.05, 0.25, 0.35, 3.2);
+
+// 6. Brand signature chord (Beat 6) — clean A major add9 resolving silently before 45.0s
+const chordStart = CUES.signoffStart + 0.1;
+[220.0, 277.18, 329.63, 493.88].forEach((freq, i) => {
+  addTone(chordStart + i * 0.045, 3.6, freq, 0.052, (i - 1.5) * 0.18, 0.04, 3.4);
+});
+
+// Soft limit + peak normalize to -1.5 dBFS (no clipping)
+let peak = 1e-6;
+for (let i = 0; i < totalSamples; i++) {
+  left[i] = Math.tanh(left[i]);
+  right[i] = Math.tanh(right[i]);
+  peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
+}
+const targetPeak = 0.84;
+const norm = targetPeak / peak;
+
+// Write standard 44-byte RIFF/WAVE header + interleaved PCM16 LE
+const dataSize = totalSamples * 4;
+const buf = Buffer.alloc(44 + dataSize);
+buf.write("RIFF", 0);
+buf.writeUInt32LE(36 + dataSize, 4);
+buf.write("WAVE", 8);
+buf.write("fmt ", 12);
+buf.writeUInt32LE(16, 16);
+buf.writeUInt16LE(1, 20); // PCM
+buf.writeUInt16LE(2, 22); // Stereo
+buf.writeUInt32LE(sr, 24);
+buf.writeUInt32LE(sr * 4, 28);
+buf.writeUInt16LE(4, 32);
+buf.writeUInt16LE(16, 34);
+buf.write("data", 36);
+buf.writeUInt32LE(dataSize, 40);
+
+for (let i = 0; i < totalSamples; i++) {
+  const lv = Math.max(-1, Math.min(1, left[i] * norm));
+  const rv = Math.max(-1, Math.min(1, right[i] * norm));
+  buf.writeInt16LE(Math.round(lv * 32767), 44 + i * 4);
+  buf.writeInt16LE(Math.round(rv * 32767), 44 + i * 4 + 2);
+}
+
+fs.mkdirSync(path.dirname(OUT_WAV), { recursive: true });
+fs.writeFileSync(OUT_WAV, buf);
+console.log(`Wrote ${OUT_WAV} (${FILM.durationSec}s, ${sr} Hz, stereo, peak=-1.5 dBFS)`);
+console.log("NOTE: Audio was generated mathematically and NOT subjectively auditioned.");
+9. crimescope-launch-film/scripts/render.js
+JavaScript
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { FILM } from "../src/config.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
+  ".png": "image/png",
+};
+
+function startStaticServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const reqUrl = new URL(req.url, "http://127.0.0.1");
+      if (reqUrl.pathname.startsWith("/assets/")) {
+        const assetPath = path.join(ROOT, reqUrl.pathname);
+        if (fs.existsSync(assetPath) && fs.statSync(assetPath).isFile()) {
+          res.writeHead(200, { "Content-Type": MIME[path.extname(assetPath)] || "application/octet-stream" });
+          fs.createReadStream(assetPath).pipe(res);
+          return;
+        }
+        res.writeHead(404);
+        res.end("Not found");
+        return;
+      }
+      const filePath = path.join(ROOT, "src", reqUrl.pathname === "/" ? "index.html" : reqUrl.pathname);
+      if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+        res.writeHead(200, { "Content-Type": MIME[path.extname(filePath)] || "application/octet-stream" });
+        fs.createReadStream(filePath).pipe(res);
+      } else {
+        res.writeHead(404);
+        res.end("Not found");
+      }
+    });
+    server.listen(0, "127.0.0.1", () => {
+      const { port } = server.address();
+      resolve({ server, url: `http://127.0.0.1:${port}` });
+    });
+  });
+}
+
+function backupIfExists(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const ext = path.extname(filePath);
+  const backup = `${filePath.slice(0, -ext.length)}.backup-${stamp}${ext}`;
+  fs.renameSync(filePath, backup);
+  console.log(`Preserved previous render -> ${backup}`);
+}
+
+function runFfmpeg(args) {
+  return new Promise((resolve, reject) => {
+    const proc = spawn("ffmpeg", args, { stdio: "inherit" });
+    proc.on("close", (code) => (code === 0 ? resolve() : reject(new Error(`ffmpeg exited ${code}`))));
+  });
+}
+
+async function renderFormat(browser, baseUrl, format) {
+  const { width, height } = FILM.formats[format];
+  const outDir = path.join(ROOT, format);
+  const framesDir = path.join(outDir, "frames");
+  const outMp4 = path.join(outDir, format === "landscape" ? "crimescope-launch-16x9.mp4" : "crimescope-launch-9x16.mp4");
+  const wavPath = path.join(ROOT, "assets", "launch-score.wav");
+
+  fs.mkdirSync(framesDir, { recursive: true });
+  backupIfExists(outMp4);
+
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  await page.goto(`${baseUrl}/?format=${format}`, { waitUntil: "networkidle" });
+  await page.waitForFunction(() => window.__READY__ === true, { timeout: 30000 });
+
+  const missing = await page.evaluate(() => window.__MISSING_ASSETS__());
+  if (missing.length) {
+    console.warn(`[${format}] WARNING: Unverified missing assets:`, missing.join(", "));
+  }
+
+  const hasAudio = fs.existsSync(wavPath);
+  const ffArgs = [
+    "-y",
+    "-f", "image2pipe",
+    "-vcodec", "png",
+    "-r", String(FILM.fps),
+    "-i", "-",
+    ...(hasAudio ? ["-i", wavPath, "-c:a", "aac", "-b:a", "192k", "-shortest"] : []),
+    "-c:v", "libx264",
+    "-preset", "slow",
+    "-crf", "16",
+    "-pix_fmt", "yuv420p",
+    "-movflags", "+faststart",
+    outMp4,
+  ];
+
+  const ffmpeg = spawn("ffmpeg", ffArgs, { stdio: ["pipe", "inherit", "inherit"] });
+  const ffDone = new Promise((res, rej) =>
+    ffmpeg.on("close", (code) => (code === 0 ? res() : rej(new Error(`ffmpeg exited ${code}`))))
+  );
+
+  let stillIdx = 0;
+  for (let i = 0; i < FILM.totalFrames; i++) {
+    const t = i / FILM.fps;
+    await page.evaluate((time) => window.seek(time), t);
+    const png = await page.screenshot({ type: "png", animations: "disabled" });
+
+    // Save still every 0.5s for contact-sheet visual QA
+    if (i % 30 === 0) {
+      fs.writeFileSync(path.join(framesDir, `still_${String(stillIdx++).padStart(3, "0")}.png`), png);
+    }
+
+    if (!ffmpeg.stdin.write(png)) {
+      await new Promise((res) => ffmpeg.stdin.once("drain", res));
+    }
+    if (i % 300 === 0) console.log(`[${format}] frame ${i}/${FILM.totalFrames} (${t.toFixed(1)}s)`);
+  }
+
+  ffmpeg.stdin.end();
+  await ffDone;
+
+  // Save final frame at full resolution
+  await page.evaluate((time) => window.seek(time), FILM.durationSec);
+  const finalPng = await page.screenshot({ type: "png", animations: "disabled" });
+  fs.writeFileSync(path.join(outDir, "final-frame.png"), finalPng);
+
+  // Build 0.5s contact sheet (90 frames)
+  const tileSpec = format === "landscape" ? "scale=320:180,tile=9x10" : "scale=180:320,tile=10x9";
+  await runFfmpeg([
+    "-y",
+    "-framerate", "2",
+    "-i", path.join(framesDir, "still_%03d.png"),
+    "-vf", tileSpec,
+    "-frames:v", "1",
+    path.join(outDir, "contact-sheet.jpg"),
+  ]);
+
+  await page.close();
+  console.log(`[${format}] Completed -> ${outMp4}`);
+}
+
+const argFormat = process.argv.find((a) => a.startsWith("--format="))?.split("=")[1];
+const targets = argFormat ? [argFormat] : ["landscape", "portrait"];
+
+const { server, url } = await startStaticServer();
+const browser = await chromium.launch();
+try {
+  for (const fmt of targets) {
+    await renderFormat(browser, url, fmt);
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
+10. crimescope-launch-film/scripts/verify.js
+JavaScript
+import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { BRAND, FILM } from "../src/config.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+
+const MIME = {
+  ".html": "text/html",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+};
+
+function startServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const u = new URL(req.url, "http://127.0.0.1");
+      const target = u.pathname.startsWith("/assets/")
+        ? path.join(ROOT, u.pathname)
+        : path.join(ROOT, "src", u.pathname === "/" ? "index.html" : u.pathname);
+      if (fs.existsSync(target) && fs.statSync(target).isFile()) {
+        res.writeHead(200, { "Content-Type": MIME[path.extname(target)] || "application/octet-stream" });
+        fs.createReadStream(target).pipe(res);
+      } else {
+        res.writeHead(404);
+        res.end();
+      }
+    });
+    server.listen(0, "127.0.0.1", () => resolve({ server, url: `http://127.0.0.1:${server.address().port}` }));
+  });
+}
+
+async function checkDeterminism(url) {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  await page.goto(`${url}/?format=landscape`, { waitUntil: "networkidle" });
+  await page.waitForFunction(() => window.__READY__ === true);
+
+  const sequence = [0.0, 14.2, 29.8, 42.5, 14.2, 0.0];
+  const hashes = {};
+  let passed = true;
+
+  for (const t of sequence) {
+    await page.evaluate((time) => window.seek(time), t);
+    const png = await page.screenshot({ type: "png", animations: "disabled" });
+    const h = crypto.createHash("sha256").update(png).digest("hex");
+    if (hashes[t] && hashes[t] !== h) {
+      console.error(`FAIL determinism at t=${t}: ${hashes[t]} !== ${h}`);
+      passed = false;
+    } else {
+      hashes[t] = h;
+      console.log(`OK t=${t.toFixed(1)}s sha256=${h.slice(0, 12)}...`);
+    }
+  }
+
+  await browser.close();
+  if (!passed) process.exitCode = 1;
+}
+
+function checkMp4(filePath, expectedW, expectedH) {
+  if (!fs.existsSync(filePath)) {
+    console.warn(`SKIP (not rendered yet): ${filePath}`);
+    return;
+  }
+  const probe = spawnSync("ffprobe", [
+    "-v", "error",
+    "-show_entries", "stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,nb_frames:format=duration",
+    "-of", "json",
+    filePath,
+  ], { encoding: "utf8" });
+
+  console.log(`\n=== FFprobe: ${path.basename(filePath)} ===`);
+  console.log(probe.stdout.trim());
+
+  const json = JSON.parse(probe.stdout || "{}");
+  const v = (json.streams || []).find((s) => s.codec_type === "video");
+  const a = (json.streams || []).find((s) => s.codec_type === "audio");
+  const dur = Number(json.format?.duration || 0);
+  const ok =
+    v &&
+    v.codec_name === "h264" &&
+    v.width === expectedW &&
+    v.height === expectedH &&
+    v.pix_fmt === "yuv420p" &&
+    v.r_frame_rate === `${FILM.fps}/1` &&
+    Math.abs(dur - FILM.durationSec) < 0.2 &&
+    Boolean(a);
+
+  console.log(ok ? "PASS: Video + audio specs match brief." : "WARN: Check stream parameters above.");
+  if (!ok) process.exitCode = 1;
+
+  // Extract midpoint frame from actual encoded MP4 for visual check
+  const sampleOut = filePath.replace(/\.mp4$/, ".encoded-sample-22s.jpg");
+  spawnSync("ffmpeg", ["-y", "-ss", "22", "-i", filePath, "-frames:v", "1", sampleOut]);
+}
+
+async function checkClosingUrl() {
+  try {
+    const res = await fetch(BRAND.closingUrl, { method: "HEAD" });
+    console.log(`\nClosing URL check (${BRAND.closingUrl}): HTTP ${res.status}`);
+  } catch (err) {
+    console.warn(`\nClosing URL check failed (${BRAND.closingUrl}): ${err.message}`);
+  }
+}
+
+const { server, url } = await startServer();
+try {
+  await checkDeterminism(url);
+} finally {
+  server.close();
+}
+
+checkMp4(path.join(ROOT, "landscape", "crimescope-launch-16x9.mp4"), 1920, 1080);
+checkMp4(path.join(ROOT, "portrait", "crimescope-launch-9x16.mp4"), 1080, 1920);
+await checkClosingUrl();
+11. crimescope-launch-film/README.md
+Markdown
+# CrimeScope Launch Film — Reproducible Rendering Pipeline
+
+Builds two deterministic 45-second, 60 fps H.264 launch films (`1920×1080` and `1080×1920`) entirely inside `crimescope-launch-film/` without modifying the parent CrimeScope repository.
+
+## Prerequisites
+- Node.js 20+
+- FFmpeg & FFprobe in `PATH`
+- Playwright Chromium
+
+## Setup
+```bash
+cd crimescope-launch-film
+npm install
+npx playwright install chromium
+Wire Real Repository Assets First
+Do not skip PRODUCT_AUDIT.md. Copy verified assets from the parent repo into crimescope-launch-film/assets/:
+
+assets/crimescope-logo.svg — exact unmodified SVG logo
+
+assets/india-districts.geojson — real district boundaries
+
+assets/ncrb-data.json — extracted genuine NCRB district data with strict separation:
+
+JSON
+
+Tree
+
+Code
+
+{
+
+Copy path
+
+districtA
+:
+{
+
+Copy path
+
+ipc2021_2023
+:
+[
+
+Copy path
+
+0
+:
+{ … }
+2 keys
+
+Copy path
+
+bns2024
+:
+[
+
+Copy path
+
+0
+:
+{ … }
+2 keys
+
+Copy path
+
+districtB
+:
+{
+
+Copy path
+
+ipc2021_2023
+:
+[
+
+Copy path
+
+0
+:
+{ … }
+2 keys
+
+Copy path
+
+bns2024
+:
+[
+
+Copy path
+
+0
+:
+{ … }
+2 keys
+
+Copy path
+assets/tokens.css — real :root color/font CSS variables extracted from the app.
+
+Update BRAND.geoKeys, DEMO_COPY.targetState, DEMO_COPY.districtA, DEMO_COPY.districtB, and BRAND.urlVerified in src/config.js.
+
+Generate Audio + Render Both Films
+Bash
+npm run audio
+npm run render
+npm run verify
+Outputs (existing MP4s are auto-backed up with timestamps before overwriting):
+
+landscape/crimescope-launch-16x9.mp4 + contact-sheet.jpg + final-frame.png + frames/
+
+portrait/crimescope-launch-9x16.mp4 + contact-sheet.jpg + final-frame.png + frames/
+
+Where to Edit Copy & Timing
+All copy, URLs, GeoJSON keys, easing, durations, and cue timestamps live in src/config.js (shared by both src/animation.js and src/audio.js).
+
+Visually inspect contact-sheet.jpg, final-frame.png, and *.encoded-sample-22s.jpg before shipping, and subjectively audition assets/launch-score.wav.
+
+
+---
+
+### Current Status & Disclosures
+* **Not yet executed locally:** I have not rendered the MP4s, generated contact sheets, run FFprobe, cloned the repo, or checked `[https://kiran-8287.github.io/crimescope/](https://kiran-8287.github.io/crimescope/)` live.
+* **No fabricated product data:** All logo, GeoJSON, token, and NCRB values are cleanly externalized in `assets/` and `src/config.js`; running the stage without wiring them displays explicit `MISSING` / `UNVERIFIED PREVIEW` markers rather than fake UI.
+* **Audio:** `src/audio.js` synthesizes a clean -1.5 dBFS WAV score synced to `CUES`, but it has not been subjectively auditioned.
+
+<ElicitationsGroup message="How would you like to proceed from here?">
+  <Elicitation label="Paste CrimeScope repo files to wire real tokens and data" query="Here are the real CrimeScope repository files, logo SVG, design tokens, and sample NCRB data — update src/config.js, assets/, PRODUCT_AUDIT.md, and STORY.md to match them exactly."/>
+  <Elicitation label="Add a 0.1-second transition inspection script to QA" query="Add a scripts/inspect-transitions.js script to crimescope-launch-film that captures 0.1-second frames around every beat transition and tiles them into transition strip sheets."/>
+  <Elicitation label="Retry generating an AI concept preview video" query="Try generating the CrimeScope cinematic launch film preview video again based on the storyboard in STORY.md."/>
+</ElicitationsGroup>
