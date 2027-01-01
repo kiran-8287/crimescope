@@ -2,6 +2,8 @@
 
 **Explore recorded crime across India, district by district.** CrimeScope is a lightweight, open web dashboard for exploring district-wise crime records published by the National Crime Records Bureau (NCRB). It brings maps, district profiles, comparisons, rankings, and a reproducible data science pipeline into one project.
 
+**Live demo:** [crimescope-india.vercel.app](https://crimescope-india.vercel.app/)
+
 The dashboard covers **IPC (2021–2023)**, **BNS (2024)**, and **Special & Local Laws (SLL, 2021–2024)**. IPC and BNS are kept separate because India changed its criminal code in 2024.
 
 ![CrimeScope home page](screenshots/01_home_hero.png)
