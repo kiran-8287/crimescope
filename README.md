@@ -77,6 +77,17 @@ The repository includes a GitHub Actions workflow that publishes the static fron
 
 To enable the first deployment, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Push the workflow to `master`; GitHub Actions will publish the site at [https://kiran-8287.github.io/crimescope/](https://kiran-8287.github.io/crimescope/). Future pushes to `master` deploy automatically. The root page redirects to the dashboard at `frontend/index.html`.
 
+## Deploy to Vercel
+
+The repository includes `vercel.json` and `scripts/prepare_vercel.sh`. Vercel runs the script to publish the static frontend and the precomputed files under `analysis/output/`; it does not run the Python analysis pipeline. No environment variables or database are required.
+
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project**, import the GitHub repository, and authorize access if prompted.
+3. Keep the project root at the repository root. Vercel reads `vercel.json`; no framework preset or extra build settings are needed.
+4. Select **Deploy**. When the first deployment finishes, open the generated `*.vercel.app` URL. The root URL redirects to the dashboard.
+
+Vercel deploys new commits from the connected production branch automatically. You can change that branch in **Project Settings → Git**. To use a custom domain, open **Project Settings → Domains**, add the domain, and apply the DNS records Vercel shows.
+
 ## Rebuild the data
 
 To download the source tables and regenerate analysis and map data, create a Python environment and install the dependencies:
